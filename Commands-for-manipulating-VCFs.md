@@ -1,5 +1,5 @@
 **************************
-**Author(s)**: Christine Tranchant
+**Author(s)**: Christine Tranchant-Dubreuil (UMR DIADE - IRD)
 
 **Date**: 06/03/2017
 
@@ -12,26 +12,16 @@
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Example](#example)
-- [User account](#user-account)
+- [How to extract subset of samples from multigenome vcf file](#example)
+
 
 
 <!-- /TOC -->
 
 
-## Example
-|  TAG NAME |  TAG VALUE |
-|---|---|
-|  &lt;GR&gt; | mg  |
+## How to extract subset of samples from multigenome vcf file?
 
-## User account
 
-Only for sudoers
+    ....
 
-    ssh -Y <SUDOER_NAME>@fagne.cirad.fr
-    sudo useradd <USER_NAME>
-    sudo passwd <USER_NAME>
 
-To add a user on a specific group see below (e.g. wheel, `<GROUP_NAME>`, www-`<GROUP_NAME>`)
-
-The wheel group is a special user group used on some Unix systems to control access to the sudo command, which allows a user to masquerade as another user (usually the super user).
