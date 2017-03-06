@@ -1,4 +1,4 @@
-##### Author(s) : Christine Tranchant-Dubreuil (UMR DIADE - IRD)
+##### Author(s) : Christine Tranchant-Dubreuil (UMR DIADE - IRD ![](http://toggle.ird.fr/images/logo_ird.png))
 ##### Description :
 ##### Keywords : gatk
 ##### Date : 06/03/2017
@@ -54,3 +54,14 @@ java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R 
 `
 
 ###### Rk : if you get the following error message : "_Bad input: Samples entered on command line (through -sf or -sn)) that are not present in the VCF_", run with --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
+
+
+
+## How to calculate nucleotide diversity from a vcf file ?
+
+`     vcftools --vcf inputFilename.vcf  --out outputFilename.PI  --window-pi 100000 --remove-filtered-all
+`
+
+`
+grep "PI" OgOb-all-MSU7-CHR2.GATKSV.VCFTOOLS.stats-100000.windowed.pi -v | awk '{ sum+=$5; print $5,"; ",sum , "* ", NR ; } END { print "PI average :", sum / NR; }'
+`
