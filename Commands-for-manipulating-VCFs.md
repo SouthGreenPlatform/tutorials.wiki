@@ -17,7 +17,7 @@
 
 ### How to extract subset of samples from a vcf file with many samples ?
 
-* Select two samples out of a vcf with many samples
+Select two samples out of a vcf with many samples
 
 `     java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
 `
