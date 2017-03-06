@@ -1,27 +1,22 @@
-**************************
-**Author(s)**: Christine Tranchant-Dubreuil (UMR DIADE - IRD)
+##### Author(s) : Christine Tranchant-Dubreuil (UMR DIADE - IRD)
+##### Description :
+##### Keywords : gatk
+##### Date : 06/03/2017
 
-**Date**: 06/03/2017
+***
 
-**Keywords**: 
-
-**Description**: 
-**********
-
-## Summary
+### Summary
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [How to extract subset of samples from multigenome vcf file](#example)
 
-
-
 <!-- /TOC -->
 
 
-## How to extract subset of samples from multigenome vcf file?
+### How to extract subset of samples from a vcf file with many samples ?
 
-> two samples
+> Select two samples out of a vcf with many samples
 
      java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
 
