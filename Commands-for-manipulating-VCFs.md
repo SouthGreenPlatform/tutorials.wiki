@@ -15,6 +15,14 @@
 
 ***
 
+## How to quickly extract list of samples from a vcf file ?
+
+one line with all samples 
+` grep "#CHROM" output | cut -f 10- `
+
+one line by sample
+` grep "#CHROM" output | cut -f 10- | xargs -n 1 `
+
 ## How to extract subset of samples from a vcf file with many samples ?
 
 ### Select two samples out of a vcf with many samples
