@@ -9,8 +9,8 @@
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [How to quickly extract list of samples from a vcf file](#example)
-- [How to extract subset of samples from multigenome vcf file](#example)
+- [How to quickly extract list of samples from a vcf file](#How to quickly extract list of samples from a vcf file)
+- [How to extract subset of samples from multigenome vcf file](#How to extract subset of samples from multigenome vcf file)
 
 <!-- /TOC -->
 
