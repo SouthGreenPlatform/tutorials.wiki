@@ -34,6 +34,8 @@ java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R 
 
 ###### Rk : if you get the following error message : "_Bad input: Samples entered on command line (through -sf or -sn)) that are not present in the VCF_", run with --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
 
+` bcftools view -S barthii.only.RG.list inputFileName.vcf --force-samples -o outputFilename.vcf`
+
 ### Select genotypes from a file containing a list of samples to exclude
 
 `
