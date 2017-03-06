@@ -5,7 +5,7 @@
 
 ***
 
-### Summary
+## Summary
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
@@ -15,15 +15,21 @@
 
 ***
 
-### How to extract subset of samples from a vcf file with many samples ?
+## How to extract subset of samples from a vcf file with many samples ?
 
-Select two samples out of a vcf with many samples
+### Select two samples out of a vcf with many samples
 
 `     java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
 `
 
-###### Note 1 : if you get the following error message ( Fasta dict file ... for reference ... does not exist ), please see https://www.broadinstitute.org/gatk/guide/article?id=1601 for help creating in.
+###### Rk1 : if you get the following error message "_Fasta dict file ... for reference ... does not exist_", please see https://www.broadinstitute.org/gatk/guide/article?id=1601 for help creating in.
 
-###### Note 2 : https://software.broadinstitute.org/gatk/documentation/tooldocs/current/org_broadinstitute_gatk_tools_walkers_variantutils_SelectVariants.php
+###### Rk2 : more informations about GATK SelectVariants https://software.broadinstitute.org/gatk/documentation/tooldocs/current/org_broadinstitute_gatk_tools_walkers_variantutils_SelectVariants.php
 
-* Select two samples out of a vcf with many samples
+### Select genotypes from a file containing a list of samples to include
+
+`
+java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFileName.vcf --sample_file barthii.only.RG.list  --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
+`
+
+###### Rk : if you get the following error message : "_Bad input: Samples entered on command line (through -sf or -sn)) that are not present in the VCF_", run with --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
