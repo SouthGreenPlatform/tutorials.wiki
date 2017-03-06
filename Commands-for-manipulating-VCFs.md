@@ -13,6 +13,7 @@
 
 <!-- /TOC -->
 
+***
 
 ### How to extract subset of samples from a vcf file with many samples ?
 
