@@ -21,7 +21,10 @@
 
 ## How to extract subset of samples from multigenome vcf file?
 
+> two samples
 
-    ....
+     java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
 
+
+Rq : if you get the following error message ( Fasta dict file ... for reference ... does not exist ), please see https://www.broadinstitute.org/gatk/guide/article?id=1601 for help creating in.
 
