@@ -16,21 +16,24 @@
 
 ***
 
-## clone
+## clone & branch
 
-Pour cloner le repertoire à partir de github
+### Pour cloner le repertoire à partir de github
 
 ` git clone https://github.com/SouthGreenPlatform/TOGGLE-DEV.git /Path/to/new/directory `
 
-## branch ?
+### branch ?
 
-* Pour lister les branches locales (branche où on est apparait avec une *)
+Pour lister les branches locales (branche où on est apparait avec une *)
+
 ` git branch `
 
-* Pour lister les branches distantes
+Pour lister les branches distantes
+
  ` git branch -r `
 
-* Pour ajouter un fichier au dépot git local
+Pour ajouter un fichier au dépot git local
+
 ` git add nom_fichier
 git commit -m "message" nom_fichier
 git push dépôt branche `
@@ -38,11 +41,13 @@ git push dépôt branche `
 
 ## RECUPERER UNE BRANCHE DISTANTE EN LOCALE+ 
 
-* Pour recuperer une branche distante et la creer en locale si elle n existe pas encore en locale - METHODE 1
+Pour recuperer une branche distante et la creer en locale si elle n existe pas encore en locale - METHODE 1
+
 ` git checkout nom_branche_distante
 git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche_distante `
 
-* Pour recuperer une branche distante et la creer en locale - METHODE 2
+Pour recuperer une branche distante et la creer en locale - METHODE 2
+
 ` git branch nom_branche_distante
 git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche_distante
 git checkout nom_branche_distante `
