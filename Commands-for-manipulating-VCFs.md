@@ -1,4 +1,4 @@
-##### Author(s) : Christine Tranchant-Dubreuil (UMR DIADE - IRD ![](http://toggle.ird.fr/images/logo_ird.png))
+##### Author(s) : Christine Tranchant-Dubreuil UMR DIADE <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=10%>
 ##### Description :
 ##### Keywords : gatk
 ##### Date : 06/03/2017
