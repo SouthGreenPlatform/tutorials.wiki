@@ -8,7 +8,7 @@
 
 ### Bioanalysis
 
-#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Commands for detecting polymorphism]]   ---> Christine
+#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Commands for detecting polymorphism]]
 
 #### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
 
