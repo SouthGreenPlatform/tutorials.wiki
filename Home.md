@@ -8,7 +8,7 @@
 
 ### Bioanalysis
 
-* SNP (jusqu a la detection SNP) : ligne de commande et linux ---> Christine
+#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Commands for detecting polymorphism]]   ---> Christine
 
 #### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
 
@@ -21,7 +21,9 @@
 * toggle ---> Christine
 
 ### Dev
-* Git ----> Christine
+
+#### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]]
+
 * Jekyll
 * Gbrowse
 
