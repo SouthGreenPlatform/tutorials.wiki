@@ -1,24 +1,29 @@
-Welcome to the tutorials wiki!
+![](http://www.southgreen.fr/sites/southgreen.fr/themes/southgreen/logo.png)
+# Welcome on the SG tutorials wiki
 
-# Cluster
-SGE
-Linux
+### Cluster
+* SGE
+* Linux ---> Christine, ?
 
-# Bioanalysis
-SNP (jusqu a la detection SNP) : ligne de commande et linux
-SNP post analysis : vcftools / snpeff / bedtools 
-
+### Bioanalysis
+* SNP (jusqu a la detection SNP) : ligne de commande et linux ---> Christine
+* SNP post analysis : vcftools / snpeff / bedtools 
 * **SNP post analysis"** -
 
-### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
+#### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
 
-Expression gene RNASeq scripts R
-GBS
-3000 genomes (plink)
-Galaxy
-toggle
+* Expression gene RNASeq scripts R
+* GBS
+* 3000 genomes (plink)
+* Galaxy
+* toggle ---> Christine
 
-# Dev
-Git
-Jekyll
-Gbrowse
+### Dev
+* Git ----> Christine
+* Jekyll
+* Gbrowse
+
+### License
+The resource material is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+
+![http://creativecommons.org/licenses/by-nc-sa/4.0/](http://creativecommons.org.nz/wp-content/uploads/2012/05/by-nc-sa1.png)
