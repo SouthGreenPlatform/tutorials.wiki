@@ -2,7 +2,8 @@
 # Welcome on the SG tutorials wiki
 
 ### Cluster
-* SGE
+* How to work on the linux SG server ? (logiciels à installer (mobaxterm), configuration) ----> Ndomassi 
+* SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
 * Linux ---> Christine, ?
 
 ### Bioanalysis
