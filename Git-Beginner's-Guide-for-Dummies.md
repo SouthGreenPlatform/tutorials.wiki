@@ -39,91 +39,121 @@ git commit -m "message" nom_fichier
 git push dépôt branche `
 
 
-## RECUPERER UNE BRANCHE DISTANTE EN LOCALE+ 
+## Récuperer une branche distante en locale
 
 Pour recuperer une branche distante et la creer en locale si elle n existe pas encore en locale - METHODE 1
 
 ` git checkout nom_branche_distante
 git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche_distante `
 
-Pour recuperer une branche distante et la creer en locale - METHODE 2
+Pour récuperer une branche distante et la créer en locale - METHODE 2
 
 ` git branch nom_branche_distante
 git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche_distante
 git checkout nom_branche_distante `
 
-##  +CREER UNE NOUVELLE BRANCHE EN LOCALE PUIS LA TRANSFERER SUR LE SERVEUR DISTANT+
+## Créer une nouvelle branche en locale puis la transférer sur le serveur distant
 
-* Pour créer sur une branche 
+Pour créer sur une branche 
+
 ` git branch nom_branche `
 
-* Pour se déplacer sur la branche
+Pour se déplacer sur la branche
+
 ` git checkout nom_branche `
 
-* Apres modification d'un fichier faire un commit
+Apres modification d'un fichier faire un commit
+
 ` git commit -m "mon commentaire" `
 
-* Apres push sur le serveur distant de la branche locale
+Apres push sur le serveur distant de la branche locale
+
 ` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche `
 
-##  +FUSIONNER UNE BRANCHE (ex: pairanalysisArchitecture) AVEC UNE AUTRE BRANCHE (ex: master)+
+##  Fusionner une branche (ex: pairanalysisArchitecture) avec une autre branche (ex: master)
 
-* Sélectionner la branche avec laquelle on va fusionner
+Sélectionner la branche avec laquelle on va fusionner
+
 ` git checkout master `
 
-* Rapatrier la dernière version du serveur distant en local
+Rapatrier la dernière version du serveur distant en local
+
 ` git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git master `
 
-* Faire le merge en local avec la branche master
+Faire le merge en local avec la branche master
+
 ` git merge pairanalysisArchitecture `
 
-* Verifier que le merge n a pas de soucis 
+Verifier que le merge n a pas de soucis 
+
 ` git status `
 
-* Faire le commit en local
+Faire le commit en local
+
 ` git commit -m "Merge de la branche pairanalysisArchitecture" -a `
 
-* Transferer le merge local sur le serveur distant
+Transferer le merge local sur le serveur distant
+
 ` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git master `
 
-##  +SUPPRIMER UNE BRANCHE+
 
-* 1 - à distance : ` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git :nom_branche_a_suppr `
+## Supprimer une branche 
 
-* 2 - en local : ` git branch nom-branche_a_suppr -d `
+1 - à distance
 
-##  +REVENIR AU COMMIT PRECEDENT SANS PERDRE LE TRAVAIL FAIT (genre je me suis gourré j'ai commité au mauvais endroit)+
+` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git :nom_branche_a_suppr `
 
-* On commence par créer la branche correcte
+2 - en local
+
+ ` git branch nom-branche_a_suppr -d `
+
+##  Revenir au commit précédent sans perdre le travail fait (genre je me suis gourré j'ai commité au mauvais endroit)
+
+On commence par créer la branche correcte
+
 ` git branch readDir `
-* On se déplace dessus
+
+On se déplace dessus
+
 ` git checkout readDir `
-* On pousse sur le répertoire 
+
+On pousse sur le répertoire 
+
 ` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git readDir `
-* On revient sur la branche initiale
+
+On revient sur la branche initiale
+
 ` git checkout dev `
-* On revient sur le commit (le numéro est donné sur la sortie terminale du commit)
+
+On revient sur le commit (le numéro est donné sur la sortie terminale du commit)
+
 ` git revert d10a97d `
-* On push sur le github
+
+On push sur le github
+
 ` git push `
-* On revient sur sa branche
+
+On revient sur sa branche
+
 ` git checkout readDir `
 
 
  
 ##  +DIVERSES COMMANDES+
 
-* Pour avoir le statut (modified/untracked) de tous les fichiers ou un fichier entre le repertoire local et courant
+Pour avoir le statut (modified/untracked) de tous les fichiers ou un fichier entre le repertoire local et courant
+
 ` git status `
 
-* Pour avoir le log des commits de tous les fichiers ou un fichier
+Pour avoir le log des commits de tous les fichiers ou un fichier
+
 ` git log `
 
-* Pour avoir un log plus zoli
+Pour avoir un log plus zoli
 
 ` git log --graph --pretty=format:'%C(red)%h%Creset -%C(yellow)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit `
 
-* Pour mettre la commande du dessus en alias dans git (exemple avec git lg)
+Pour mettre la commande du dessus en alias dans git (exemple avec git lg)
 
 ` git config --global alias.lg "log --color --graph --pretty=format:'%C(red)%h%Creset -%C(yellow)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit" `
 
