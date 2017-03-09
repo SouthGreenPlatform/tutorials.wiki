@@ -1,10 +1,10 @@
 ***
 
-#### Description 
+### Description 
 
 This page describe a serie of linux commands to detect polymorphism from raw data (fastq files) to polymorphism file (vcf).  
 
-#### Author
+### Author(s)
 
 | Authors  | Christine Tranchant-Dubreuil  | 
 | :------------- | :------------- |
@@ -13,13 +13,13 @@ This page describe a serie of linux commands to detect polymorphism from raw dat
 
 #### Keywords 
 
-#### Date 
+### Date 
 
 07/03/2017
 
 ***
 
-##  Getting basic informations about fastq files
+##  Getting basic informations about fastq files : fastq file size, sequences number
 
 ### how to get fastq file size 
 
@@ -29,8 +29,7 @@ du -sh *fastq
 525M    C3KB2ACXX_5_12_12_debar.fastq
 ```
 
-
-### sequences number
+### How to get sequences number by fastq files  (uncompressed files only)
 
 ```ruby
 wc -l *.fastq | awk '{ print $2" \t "$1/4}'
@@ -42,84 +41,108 @@ C3KB2ACXX_5_12_7_debar.fastq 	 3144855
 C3KB2ACXX_5_13_2_debar.fastq 	 0
 ```
 
+##  Getting basic informations about sequences (uncompressed) : sequences number, length etc. -  ea-utils software --> very fast
 
-> Sequence informations with ea-utils 
+#### url : https://code.google.com/p/ea-utils/
 
-https://code.google.com/p/ea-utils/
+#### To display the manual
 
-<pre>
-fastq-stats -D /data/projects/coffea-can/GBS/ftp.solgenomics.net/mixed_samples/GBS/fastq/C3KB2ACXX_7_10_11_debar.fastq
-reads	3139441
-len	93
-len mean	93.0000
+```smalltalk
+[tranchant@master0 ~]$ fastq-stats -help
+
+Usage: fastq-stats [options] <fastq-file>
+
+Version: 1.01 $Id$
+
+Produces lots of easily digested statistics for the files listed
+
+Options
+
+-c     cyclemax: max cycles for which following quality stats are produced [35]
+-w INT window: max window size for generating duplicate read statistics [2000000]
+-d     debug: prints out debug statements
+-D     don't do duplicate read statistics
+-s INT number of top duplicate reads to display
+-x FIL output fastx statistics (requires an output filename)
+-b FIL output base breakdown by per phred quality at every cycle.
+       It sets cylemax to longest read length
+-L FIL Output length counts 
+
+
+The following data are printed to stdout:
+
+  reads			: #reads in the fastq file
+  len 	                : read length. mean and stdev are provided for variable read lengths
+  phred			: phred scale used
+  window-size		: Number of reads used to generate duplicate read statistics
+  cycle-max		: Number of bases to assess for duplicity
+  dups			: Number of reads that are duplicates
+  %dup			: Pct reads that are duplcate
+  unique-dup seq	: Number sequences that are duplicated
+  min dup count		: Smallest duplicate tally for any duplicate sequence
+  dup seq <rank> <count> <sequence> 
+  			: Lists top 10 most frequent duplicate reads along with count mean and stdev
+  qual			: Base Quality min, max and mean
+  %A,%T,%C,%G		: base percentages
+  total bases		: total number of bases
+
+```
+
+#### Command example
+
+```ruby
+[tranchant@node11 FASTQ]$fastq-stats -D PdFIE94_R1.fq.gz 
+reads	15034838
+len	144
+len mean	144.0000
 len stdev	0.0000
-len min	93
+len min	144
 phred	33
 window-size	2000000
 cycle-max	35
 qual min	2
-qual max	41
-qual mean	35.8426
-qual stdev	9.4216
-%A	24.5623
-%C	26.8162
-%G	23.9754
-%T	24.4093
-%N	0.2367
-total bases	291968013
-
-</pre>
-
-<pre>
-[tranchant@node12 ~]$ fastq-stats /data/projects/coffea-can/GBS/ftp.solgenomics.net/mixed_samples/GBS/fastq/C3KB2ACXX_7_10_11_debar.fastq 
-reads	3139441
-len	93
-len mean	93.0000
-len stdev	0.0000
-len min	93
-phred	33
-window-size	2000000
-cycle-max	35
-dups	1839623
-%dup	58.5972
-unique-dup seq	235189
-min dup count	2
-dup seq 	1	13508	CAGCACGACACTTGTATTGCTCTCCCACAACCCCG
-dup seq 	2	13106	CAGCCTAAACCGTGAAAACGGGGTTGTGGGAGAGC
-dup seq 	3	7948	CTGCGTTCGGGAAGGATGAATCGCTCCCGAAAAGG
-dup seq 	4	7884	CTGCGTCTCTCCCGAGGCCGGGACCTTTTATCATG
-dup seq 	5	7839	CAGCATTCCGAGTAACTCCTCAACCGGGAGTTCCA
-dup seq 	6	7618	CAGCTACCGCGGCCCCCGCTTCTTCAGGTGGAACT
-dup seq 	7	7508	CTGCTGGATTGGCTGTAGGGCTTGCTTCTATTGGA
-dup seq 	8	7055	CTGCTGGCACAGAGTTAGCCGATGCTTATTCCCCA
-dup seq 	9	5667	CTGCTGAGGGTAATGAAATTATCCGCGAGGCTAGT
-dup seq 	10	5577	CAGCGCCCAATACACCGGCAACTCCCATCATATGA
-dup mean	8.8219
-dup stddev	75.7727
-qual min	2
-qual max	41
-qual mean	35.8426
-qual stdev	9.4216
-%A	24.5623
-%C	26.8162
-%G	23.9754
-%T	24.4093
-%N	0.2367
-total bases	291968013
-</pre>
+qual max	42
+qual mean	40.2191
+qual stdev	4.8129
+%A	25.5314
+%C	26.3730
+%G	22.4570
+%T	25.6209
+%N	0.0178
+total bases	2165016672
 
 
-<pre>
-ls *fastq  | cut -f1 | sed 's/^C/fastq-stats -D C/'  | sh
-</pre>
-
-<pre>
 cut -f1 C3KB2ACXX_5_CCCA8_debar.fastq.fastq-stats | paste -s - - > all.stats
-</pre>
+```
 
-<pre>
+
+#### Command example to execute fastq-stats on several fq file
+
+```ruby
+[tranchant@node11 FASTQ]$ls *fq.gz  | cut -f1 | sed 's/^\(.*\)$/fastq-stats \1/'  
+
+#terminal
+[tranchant@node11 FASTQ]$
+fastq-stats PdFIE94_R1.fq.gz
+fastq-stats PdFIE94_R2.fq.gz
+fastq-stats PdFIE95_R1.fq.gz
+fastq-stats PdFIE95_R2.fq.gz
+fastq-stats PdFIE96_R1.fq.gz
+fastq-stats PdFIE96_R2.fq.gz
+fastq-stats PdFIE98_R1.fq.gz
+fastq-stats PdFIE98_R2.fq.gz
+fastq-stats PdFIE99b_R1.fq.gz
+fastq-stats PdFIE99b_R2.fq.gz
+fastq-stats PdFIE99_R1.fq.gz
+fastq-stats PdFIE99_R2.fq.gz
+
+# If your output is similar, you can execute the command by adding | sh
+[tranchant@node11 FASTQ]$ls *fq.gz  | cut -f1 | sed 's/^\(.*\)$/fastq-stats \1/'  
+
+#terminal
+
 awk 'BEGIN { num=0;  }  { num++; if (num == 1) { print FILENAME }  print $NF; if (num == 18) {print "\n"; num=0; } } END {  } ' *stats  |  awk ' BEGIN { RS="\n\n"; ;} { print $1,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19;}' >> all.stats
-</pre>
+```
 
 ## fastqc
 
