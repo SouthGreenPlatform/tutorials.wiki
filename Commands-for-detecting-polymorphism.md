@@ -1,9 +1,19 @@
-##### Author(s) : Christine Tranchant-Dubreuil UMR DIADE <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=10%>
-##### Description :
-##### Keywords : 
-##### Date : 07/03/2017
-
 ***
+
+#### Author(s)
+
+| Authors  | Christine Tranchant-Dubreuil  | 
+| :------------- | :------------- |
+| Research Unit | UMR DIADE   |  
+| Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=10%>  |
+
+#### Description 
+
+#### Keywords 
+
+#### Date 
+
+07/03/2017
 
 ***
 
@@ -19,8 +29,7 @@ du -sh *fastq
 
 
 > sequences number
-
-<pre>
+```ruby
 wc -l *.fastq | awk '{ print $2" \t "$1/4}'
 C3KB2ACXX_5_12_11_debar.fastq 	 1354891
 C3KB2ACXX_5_12_12_debar.fastq 	 2249353
@@ -28,7 +37,7 @@ C3KB2ACXX_5_12_1_debar.fastq 	 1231436
 C3KB2ACXX_5_12_3_debar.fastq 	 953312
 C3KB2ACXX_5_12_7_debar.fastq 	 3144855
 C3KB2ACXX_5_13_2_debar.fastq 	 0
-</pre>
+```
 
 
 > Sequence informations with ea-utils 
