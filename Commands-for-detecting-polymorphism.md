@@ -1,13 +1,15 @@
 ***
 
-#### Author(s)
+#### Description 
+
+This page describe a serie of linux commands to detect polymorphism from raw data (fastq files) to polymorphism file (vcf).  
+
+#### Author
 
 | Authors  | Christine Tranchant-Dubreuil  | 
 | :------------- | :------------- |
 | Research Unit | UMR DIADE   |  
-| Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=10%>  |
-
-#### Description 
+| Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
 
 #### Keywords 
 
@@ -19,16 +21,17 @@
 
 ##  Getting basic informations about fastq files
 
-> file size 
+### how to get fastq file size 
 
-<pre>
+```ruby
 du -sh *fastq 
 311M    C3KB2ACXX_5_12_11_debar.fastq
 525M    C3KB2ACXX_5_12_12_debar.fastq
-</pre>
+```
 
 
-> sequences number
+### sequences number
+
 ```ruby
 wc -l *.fastq | awk '{ print $2" \t "$1/4}'
 C3KB2ACXX_5_12_11_debar.fastq 	 1354891
