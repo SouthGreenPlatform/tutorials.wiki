@@ -80,9 +80,32 @@ qual stdev	4.8129
 %T	25.6209
 %N	0.0178
 total bases	2165016672
+```
 
-# To save the result into one file
-[tranchant@node11 FASTQ]$cut -f1 C3KB2ACXX_5_CCCA8_debar.fastq.fastq-stats | paste -s - - > all.stats
+### How to use fastq-stats with one fastq file and to save results into one file 
+
+```ruby
+[tranchant@node11 FASTQ]$fastq-stats -D PdFIE94_R1.fq.gz > PdFIE94_R1.fq.gz.fastq-stats 
+
+[tranchant@node11 FASTQ]$ cat PdFIE94_R1.fq.gz.fastq-stats 
+reads	15034838
+len	144
+len mean	144.0000
+len stdev	0.0000
+len min	144
+phred	33
+window-size	2000000
+cycle-max	35
+qual min	2
+qual max	42
+qual mean	40.2191
+qual stdev	4.8129
+%A	25.5314
+%C	26.3730
+%G	22.4570
+%T	25.6209
+%N	0.0178
+total bases	2165016672
 
 ```
 
@@ -111,6 +134,9 @@ fastq-stats PdFIE99_R2.fq.gz
 [tranchant@node11 FASTQ]$ls *fq.gz  | cut -f1 | sed 's/^\(.*\)$/fastq-stats \1/'  
 
 #terminal
+
+# To save the result into one file (data by column)
+[tranchant@node11 FASTQ]$cut -f1 PdFIE94_R1.fq.gz.fastq-stats | paste -s - - > PdFIE94_R1.fq.gz.fastq-stats.column
 
 awk 'BEGIN { num=0;  }  { num++; if (num == 1) { print FILENAME }  print $NF; if (num == 18) {print "\n"; num=0; } } END {  } ' *stats  |  awk ' BEGIN { RS="\n\n"; ;} { print $1,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19;}' >> all.stats
 ```
