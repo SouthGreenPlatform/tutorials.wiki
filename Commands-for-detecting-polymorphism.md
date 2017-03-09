@@ -204,6 +204,9 @@ http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 ```ruby
 [tranchant@master0 ~]$ fastqc *.fastq -o .
 [tranchant@master0 ~]$ ls 
+total 543577236
+drwxr-xr-x 4 tranchant ggr                4096  9 mars  22:11 PdFIE94_R1.fq_fastqc
+-rw-r--r-- 1 tranchant ggr              225516  9 mars  22:11 PdFIE94_R1.fq_fastqc.zip
 ```
 
 ## Using cutadapt to remove adapters and to trim reads based on quality 
