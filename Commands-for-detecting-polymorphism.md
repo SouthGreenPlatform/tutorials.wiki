@@ -19,9 +19,9 @@ This page describe a serie of linux commands to detect polymorphism from raw dat
 
 ***
 
-##  Getting basic informations about fastq files : fastq file size, sequences number
+##  Getting basic informations about fastq files (file size, sequences number)
 
-### how to get fastq file size 
+### How to get fastq file size 
 
 ```ruby
 du -sh *fastq 
@@ -41,14 +41,14 @@ C3KB2ACXX_5_12_7_debar.fastq 	 3144855
 C3KB2ACXX_5_13_2_debar.fastq 	 0
 ```
 
-##  Getting basic informations about sequences (uncompressed) : sequences number, length etc. -  ea-utils software 
+##  Getting basic informations about sequences (number, length etc.) with ea-utils 
 
 #### Why to use ea-utils
 
 This software runs quickly, more rapid than fastqc and we can quickly parse the output with some basics linux command
 https://code.google.com/p/ea-utils/
 
-#### To display the manual
+#### How to display help manual
 
 ```smalltalk
 [tranchant@master0 ~]$ fastq-stats -help
@@ -58,7 +58,7 @@ Usage: fastq-stats [options] <fastq-file>
 
 ```
 
-#### Command example
+#### How to use fastq-stats with one fastq file
 
 ```ruby
 [tranchant@node11 FASTQ]$fastq-stats -D PdFIE94_R1.fq.gz 
@@ -81,12 +81,13 @@ qual stdev	4.8129
 %N	0.0178
 total bases	2165016672
 
+# To save the result into one file
+[tranchant@node11 FASTQ]$cut -f1 C3KB2ACXX_5_CCCA8_debar.fastq.fastq-stats | paste -s - - > all.stats
 
-cut -f1 C3KB2ACXX_5_CCCA8_debar.fastq.fastq-stats | paste -s - - > all.stats
 ```
 
 
-#### Command example to execute fastq-stats on several fq file
+#### How to use fastq-stats on several fq files
 
 ```ruby
 [tranchant@node11 FASTQ]$ls *fq.gz  | cut -f1 | sed 's/^\(.*\)$/fastq-stats \1/'  
