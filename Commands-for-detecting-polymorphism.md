@@ -43,12 +43,12 @@ C3KB2ACXX_5_13_2_debar.fastq 	 0
 
 ##  Getting basic informations about sequences (number, length etc.) with ea-utils 
 
-#### Why to use ea-utils
+### Why to use ea-utils
 
 This software runs quickly, more rapid than fastqc and we can quickly parse the output with some basics linux command
 https://code.google.com/p/ea-utils/
 
-#### How to display help manual
+### How to display help manual
 
 ```smalltalk
 [tranchant@master0 ~]$ fastq-stats -help
@@ -58,7 +58,7 @@ Usage: fastq-stats [options] <fastq-file>
 
 ```
 
-#### How to use fastq-stats with one fastq file
+### How to use fastq-stats with one fastq file
 
 ```ruby
 [tranchant@node11 FASTQ]$fastq-stats -D PdFIE94_R1.fq.gz 
@@ -87,7 +87,7 @@ total bases	2165016672
 ```
 
 
-#### How to use fastq-stats on several fq files
+### How to use fastq-stats on several fq files
 
 ```ruby
 [tranchant@node11 FASTQ]$ls *fq.gz  | cut -f1 | sed 's/^\(.*\)$/fastq-stats \1/'  
