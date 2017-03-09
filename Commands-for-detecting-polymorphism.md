@@ -189,10 +189,19 @@ PdFIE98_R1.fq.gz.fastq-stats 143 143.0000 0.0000 143 33 2000000 35 2 42 40.2191 
 PdFIE98_R2.fq.gz.fastq-stats 151 151.0000 0.0000 151 33 2000000 35 2 42 35.0267 10.3824 26.6316 23.8662 22.8668 26.2791 0.3564 1524556400
 ```
 
-## fastqc
+## Getting basic informations about sequences (number, length etc.) with fastqc
+
+### Why to use fastqc
+
+FastQC perform some simple quality control checks to ensure that the raw data looks good and there are no problems or biases in data which may affect how user can usefully use it.
 
 http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
-* <pre>fastqc *.fastq -o </tt>.</pre>
+
+### fastqc command
+
+```ruby
+fastqc *.fastq -o .
+```
 
 
 ##  cutadapt
