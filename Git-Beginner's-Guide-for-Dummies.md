@@ -151,13 +151,14 @@ Branches are used to develop new features or modify codes isolated from each oth
 #### View all branches that were ever checked out on your local copy using ` git branch `
 
 ```ruby
-git branch -r
+git branch 
 ```
 
 ```smalltalk
 [tranchant@master0 TOGGLE-ON-THE-FLY]$ git branch
 * master
 ```
+* indicates the branch used actually
 
 #### View all distant branches using ` git branch `
 
@@ -175,133 +176,143 @@ git branch -r
   origin/tgicl
   origin/transabyss
   origin/trinity
-```smalltalk
+```
 
 ### Create your own branch on your local copy then transfer it on remote server
 
-Pour créer sur une branche 
+Create the branch
+```ruby
+git branch <branch name>
+```
 
-` git branch nom_branche `
+Move into this branch
+```ruby
+git checkout <branch name>
+```
 
-Pour se déplacer sur la branche
+Commit the changes
 
-` git checkout nom_branche `
+```ruby
+git commit -m "mon commentaire" 
+```
 
-Apres modification d'un fichier faire un commit
+Push this local branch on the remote server 
 
-` git commit -m "mon commentaire" `
-
-Apres push sur le serveur distant de la branche locale
-
-` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche `
-
-You can view all branches that were ever checked out on your local copy using
-
-
-
+```ruby
+ git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche
+```
 
 
+### Get a distant branch on the local repository if the branch don't exist locally
 
+#### Method 1
 
-## Récuperer une branche distante en locale
-
-Pour recuperer une branche distante et la creer en locale si elle n existe pas encore en locale - METHODE 1
-
-` git checkout nom_branche_distante
+```ruby 
+git checkout <remote branch name>
 git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche_distante `
+```
 
-Pour récuperer une branche distante et la créer en locale - METHODE 2
+#### Method 2
 
-` git branch nom_branche_distante
-git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git nom_branche_distante
-git checkout nom_branche_distante `
-
-
-##  Fusionner une branche (ex: pairanalysisArchitecture) avec une autre branche (ex: master)
-
-Sélectionner la branche avec laquelle on va fusionner
-
-` git checkout master `
-
-Rapatrier la dernière version du serveur distant en local
-
-` git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git master `
-
-Faire le merge en local avec la branche master
-
-` git merge pairanalysisArchitecture `
-
-Verifier que le merge n a pas de soucis 
-
-` git status `
-
-Faire le commit en local
-
-` git commit -m "Merge de la branche pairanalysisArchitecture" -a `
-
-Transferer le merge local sur le serveur distant
-
-` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git master `
+```ruby 
+git branch <remote branch name>
+git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git <remote branch name>
+git checkout <remote branch name>
+```
 
 
-## Supprimer une branche 
+###  To merge another branch  (ex: samtoolsBlock)  into your active branch (e.g. master)
 
-1 - à distance
 
-` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git :nom_branche_a_suppr `
+#### Move into the "active" branch (e.g. master)
 
-2 - en local
+```ruby  
+git checkout master
+```
 
- ` git branch nom-branche_a_suppr -d `
+#### Update your local repository to the newest commit,
 
-##  Revenir au commit précédent sans perdre le travail fait (genre je me suis gourré j'ai commité au mauvais endroit)
+```ruby  
+git pull https://github.com/SouthGreenPlatform/TOGGLE-DEV.git master
+```
 
-On commence par créer la branche correcte
+#### Merging
 
-` git branch readDir `
+```ruby  
+git merge samtoolsBlock
+````
 
-On se déplace dessus
+#### Check and resolve the conflicts generated
+ 
+You are responsible to merge those conflicts manually by editing the files shown by `git status`.
 
-` git checkout readDir `
+```ruby
+ git status
+```
 
-On pousse sur le répertoire 
+#### Commit and push the changes and the merge on the distant server
 
-` git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git readDir `
+```ruby
+ git commit -m "Branch merging samtoolsBlock-master" -a 
+ git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git master `
+```
 
-On revient sur la branche initiale
+### Remove a branche 
 
-` git checkout dev `
+#### on the remote server
 
-On revient sur le commit (le numéro est donné sur la sortie terminale du commit)
+```ruby
+ git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git :nom_branche_a_suppr `
+````
 
-` git revert d10a97d `
+#### on our local copy
 
-On push sur le github
+```ruby
+git branch nom-branche_a_suppr -d 
+````
 
-` git push `
+## Back to the change just before the last commit without losing the work done  
 
-On revient sur sa branche
+```ruby
+# create one branch 
+git branch readDir
 
-` git checkout readDir `
+# move on this branch
+git checkout readDir
 
+# push 
+git push https://github.com/SouthGreenPlatform/TOGGLE-DEV.git readDir `
+
+# back to the former branch
+git checkout dev
+
+# Revert the commit (number given on the terminal)
+git revert d10a97d
+
+# Push
+git push
+
+# Back to the branch 
+git checkout readDir
+```
 
  
 ##  +DIVERSES COMMANDES+
 
-Pour avoir le statut (modified/untracked) de tous les fichiers ou un fichier entre le repertoire local et courant
+To get status
 
-` git status `
+```ruby
+git status 
+```
 
-Pour avoir le log des commits de tous les fichiers ou un fichier
+To get log
 
-` git log `
-
-Pour avoir un log plus zoli
-
-` git log --graph --pretty=format:'%C(red)%h%Creset -%C(yellow)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit `
+```ruby
+git log
+git log --graph --pretty=format:'%C(red)%h%Creset -%C(yellow)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+```
 
 Pour mettre la commande du dessus en alias dans git (exemple avec git lg)
-
 ` git config --global alias.lg "log --color --graph --pretty=format:'%C(red)%h%Creset -%C(yellow)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit" `
 
 * pour virer un fichier du git quand il est trop gros (et qu'on ne peut plus pusher)
