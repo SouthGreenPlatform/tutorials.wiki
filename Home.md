@@ -15,6 +15,7 @@
 * 3000 genomes (plink)
 * Galaxy
 * toggle ---> Christine
+* tools ---> cd
 
 ## Cluster
 
