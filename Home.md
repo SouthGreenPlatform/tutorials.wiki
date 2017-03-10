@@ -6,7 +6,7 @@
 
 ### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]]
 
-### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
+### Some commands to manipulate VCF files and to extract informations [[on linux terminal|Commands to manipulate VCF files]]
 
 * SNP post analysis : vcftools / snpeff / bedtools 
 * **SNP post analysis"** -
