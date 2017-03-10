@@ -276,20 +276,26 @@ bwa index -a is
 
 ```is``` for short genome and ```bwtsw``` for genome >2Gb
 
-#### bwa aln
+### Performing mapping with bwa aln and bwa sampe
 
-* <pre>
+Getting sai files with bwa aln
+
+```ruby
 bwa aln reference file_forward.fastq > file_forward.sai
-
 bwa aln reference file_reverse.fastq > file_reverse.sai
-</pre> 
+```
 
-#### bwa sampe / samse
+Getting sam file with bwa sampe (paired)
 
-* <pre>bwa sampe reference file_forward.sai file_reverse.sai  file_forward.fastq file_reverse.fastq -f file.sam  -r '@RG        ID:RG  SM:RG  PL:Illumina'
+```ruby
+bwa sampe reference file_forward.sai file_reverse.sai  file_forward.fastq file_reverse.fastq -f file.sam  -r '@RG        ID:RG  SM:RG  PL:Illumina'
+```
 
+Getting sam file with bwa samse (single)
+
+```ruby
 bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG        ID:RG  SM:RG  PL:Illumina'</pre>
-
+```
 
 ## picardtools
 
