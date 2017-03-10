@@ -268,9 +268,6 @@ There are several steps involved in mapping sequence reads/
 
 ### To make an index of the reference genome with bwa index
 
-%% bwa index dmel-all-chromosome-r5.37.fasta
-Note: This step takes several minutes. If you run it, it will overwrite the index files we have already made, so don’t run the above line exactly; instead, create a copy of the reference genome and then index the copy instead, so that we can preserve our pre-computed reference index:
-
 ```ruby
 bwa index -a is
 ```
