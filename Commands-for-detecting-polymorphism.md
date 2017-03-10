@@ -28,6 +28,7 @@ fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 - [Getting basic informations about sequences and performing a quality control check with fastqc](#fastqc)
 - [Using cutadapt to remove adapters and to trim reads based on quality ](#cutadapt)
 - [Mapping reads with bwa](#bwa)
+- [Mapping reads with bwa](#picardtools)
 
 <!-- /TOC -->
 
