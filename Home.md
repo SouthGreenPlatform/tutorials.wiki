@@ -4,11 +4,11 @@
 
 ## Bioanalysis
 
-#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]] - C. Dubreuil-Tranchant
+#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]] - _C. Dubreuil-Tranchant_
 
-#### Some commands to manipulate VCF files and to extract informations [[on linux terminal|Commands to manipulate VCF files]] - C. Dubreuil-Tranchant
+#### Some commands to manipulate VCF files and to extract informations [[on linux terminal|Commands to manipulate VCF files]] - _C. Dubreuil-Tranchant_
 
-#### [[Bioinformatics tools list|Bioinformatics tools]] - C. Dubreuil-Tranchant
+#### [[Bioinformatics tools list|Bioinformatics tools]] - _C. Dubreuil-Tranchant_
 
 
 * SNP post analysis : vcftools / snpeff / bedtools 
@@ -30,7 +30,7 @@
 
 ## Dev
 
-#### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]] - C. Dubreuil-Tranchant
+#### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]] - _C. Dubreuil-Tranchant_
 
 
 
