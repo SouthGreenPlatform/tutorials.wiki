@@ -26,7 +26,8 @@ fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 - [Getting basic informations about fastq files](#Getting-basic-informations-about-fastq-files)
 - [Getting basic informations about sequences (number, length etc.) with ea-utils](#ea-utils)
 - [Getting basic informations about sequences and performing a quality control check with fastqc](#fastqc)
-- [Using cutadapt to remove adapters and to trim reads based on quality ](#cutdadapt)
+- [Using cutadapt to remove adapters and to trim reads based on quality ](#cutadapt)
+- [Mapping reads with bwa](#bwa)
 
 <!-- /TOC -->
 
@@ -257,15 +258,23 @@ Cutadapt supports trimming of multiple types of adapters:
 
 
 
-## bwa
+<a name="bwa"></a>
+## Mapping reads with bwa
 
 http://bio-bwa.sourceforge.net/
 
-#### bwa index
+There are several steps involved in mapping sequence reads/
 
-* <pre>bwa index -a is</pre>
+### To make an index of the reference genome with bwa index
 
-Rk : ??is for short genome and bwtsw  is for genome >2Gb??
+%% bwa index dmel-all-chromosome-r5.37.fasta
+Note: This step takes several minutes. If you run it, it will overwrite the index files we have already made, so don’t run the above line exactly; instead, create a copy of the reference genome and then index the copy instead, so that we can preserve our pre-computed reference index:
+
+```ruby
+bwa index -a is
+```
+
+```is``` for short genome and ```bwtsw``` for genome >2Gb
 
 #### bwa aln
 
