@@ -4,10 +4,10 @@
 
 ### Description 
 
-This page describes a some tools to manipulate and extract easily informations from _vcf_ file.  
+This page describes some tools to manipulate and to extract easily informations from _vcf_ file.  
 
 We need, in this tutorial:
-* vcf file
+* a vcf file
 * a reference file used for the mapping step.
 
 ### Author(s)
@@ -18,7 +18,7 @@ We need, in this tutorial:
 | Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
 
 ### Keywords 
- gatk, vcftools
+ `gatk`, `bcftools`, `vcftools`
 
 ### Files format
 vcf
@@ -32,15 +32,16 @@ vcf
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [How to quickly extract list of samples from a vcf file](#sample-list)
-- [How to extract subset of samples from multigenome vcf file](#Hsample-from-vcf)
+- [Extracting list of samples from a vcf file with `grep`and `cut`commands](#sample-list)
+- [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf)
+- [Calculating the nucleotide diversity from a vcf file with `vcftools`](#calculating-pi)
 
 <!-- /TOC -->
 
 ***
 
-<a name="samples-list"></a>
-## How to quickly extract list of samples from a vcf file ?
+<a name="sample-list"></a>
+## Extracting list of samples from a vcf file with `grep`and `cut`commands
 
 one line with all samples 
 
@@ -54,42 +55,48 @@ one line by sample
 grep "#CHROM" output | cut -f 10- | xargs -n 1
 ```
 
-### How to extract subset of samples from a vcf file with many samples ?
+<a name="sample-from-vcf"></a>
+## Extracting a subset of samples from a multigenome vcf file 
 
-### Select two samples out of a vcf with many samples
+https://software.broadinstitute.org/gatk/documentation/tooldocs/current/org_broadinstitute_gatk_tools_walkers_variantutils_SelectVariants.php
 
-`     java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
-`
+### Select two samples out of a vcf with many samples with `GATK selectVariants`
 
-###### Rk1 : if you get the following error message "_Fasta dict file ... for reference ... does not exist_", please see https://www.broadinstitute.org/gatk/guide/article?id=1601 for help creating in.
+```ruby
+java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
+```
 
-###### Rk2 : more informations about GATK SelectVariants https://software.broadinstitute.org/gatk/documentation/tooldocs/current/org_broadinstitute_gatk_tools_walkers_variantutils_SelectVariants.php
+###### Rk : if you get the following error message "_Fasta dict file ... for reference ... does not exist_", please see https://www.broadinstitute.org/gatk/guide/article?id=1601 for help creating in.
 
-### Select genotypes from a file containing a list of samples to include
 
-`
+### Select genotypes from a file containing a list of samples to include with `GATK selectVariants`
+
+```ruby
 java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFileName.vcf --sample_file barthii.only.RG.list  --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
-`
-
-###### Rk : if you get the following error message : "_Bad input: Samples entered on command line (through -sf or -sn)) that are not present in the VCF_", run with --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
-
-` bcftools view -S barthii.only.RG.list inputFileName.vcf --force-samples -o outputFilename.vcf`
+```
 
 ### Select genotypes from a file containing a list of samples to exclude
 
-`
+```ruby
 java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFileName.vcf --exclude_sample_file barthii.only.RG.list  --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
-`
+```
 
 ###### Rk : if you get the following error message : "_Bad input: Samples entered on command line (through -sf or -sn)) that are not present in the VCF_", run with --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
 
+### Select genotypes from a file containing a list of samples to include with `bcftools`
+
+```ruby
+bcftools view -S barthii.only.RG.list inputFileName.vcf --force-samples -o outputFilename.vcf`
+```
 
 
-## How to calculate nucleotide diversity from a vcf file ?
+<a name="calculating-pi"></a>
+## Calculating the nucleotide diversity from a vcf file with `vcftools`
 
-`     vcftools --vcf inputFilename.vcf  --out outputFilename.PI  --window-pi 100000 --remove-filtered-all
-`
+```ruby
+vcftools --vcf inputFilename.vcf  --out outputFilename.PI  --window-pi 100000 --remove-filtered-all
+```
 
-`
+```ruby
 grep "PI" OgOb-all-MSU7-CHR2.GATKSV.VCFTOOLS.stats-100000.windowed.pi -v | awk '{ sum+=$5; print $5,"; ",sum , "* ", NR ; } END { print "PI average :", sum / NR; }'
-`
+```
