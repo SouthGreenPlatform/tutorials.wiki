@@ -4,6 +4,8 @@
 
 ## Bioanalysis
 
+#### Executing a blast against its own sequences database [[on linux terminal | Executing a blast against its own sequences database]] - _C. Dubreuil-Tranchant_
+
 #### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]] - _C. Dubreuil-Tranchant_
 
 #### Some commands to manipulate VCF files and to extract informations [[on linux terminal|Commands to manipulate VCF files]] - _C. Dubreuil-Tranchant_
