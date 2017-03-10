@@ -206,11 +206,7 @@ drwxr-xr-x 4 tranchant ggr                4096  9 mars  22:11 PdFIE94_R1.fq_fast
 <a name="cutadapt"></a>
 ## Using cutadapt to remove adapters and to trim reads based on quality 
 
-Cutadapt is tool specifically designed to remove adapters from NGS data. To see the full list of help and options, type:
-
-```smalltalk
-cutadapt -h
-````
+Cutadapt is tool specifically designed to remove adapters from NGS data. 
 https://code.google.com/p/cutadapt/
 
 ### cutadadapt command
