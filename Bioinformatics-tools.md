@@ -42,33 +42,30 @@ This page lists the softwares cited in this wiki.
 | :------------- | :------------- | :------------- |
 
 <a name="sam-bam"></a>
-## _sam_, _bam_ files manipulating
+## _Sam_, _bam_ files manipulating
 
-| Software Name | Included | Description |
+| [[ gatk | https://www.broadinstitute.org/gatk/ ]] | _RealignerTargetCreator_ <br /> _IndelRealigner_ | Genome Analysis Toolkit - A package to analyse next-generation re-sequencing data, primary focused on variant discovery and genotyping.|  
 | :------------- | :------------- | :------------- |
-| [[ gatk | https://www.broadinstitute.org/gatk/ ]] | _RealignerTargetCreator_<br />_IndelRealigner_ | Genome Analysis Toolkit - A package to analyse next-generation re-sequencing data, primary focused on variant discovery and genotyping.  |  |
 | [[ picardtools | http://broadinstitute.github.io/picard/ ]] | _createDictionary_ <br />_MarkDuplicates_<br /> _sortSam_| comprises Java-based command-line utilities that manipulate SAM files, and a Java API (SAM-JDK) for creating new programs that read and write SAM files.  |
 | [[ samtools | http://samtools.sourceforge.net/ ]] | _samtools inde__<br /> _samtools view_<br \> _samtools flagstat_, _samtools idxstats_ |  provide various utilities for manipulating alignments in the SAM format, including sorting, merging, indexing and generating alignments in a per-position format.
 
 <a name="variant-calling"></a>
 ## Variant calling
 
-| Software Name | Included | Description |
+
+| [[ gatk | https://www.broadinstitute.org/gatk/ ]] | _unifiedGenotyper_ <br /> _haplotypeCaller_ | Genome Analysis Toolkit - A package to analyse next-generation re-sequencing data, primary focused on variant discovery and genotyping.  |
 | :------------- | :------------- | :------------- |
-| [[ gatk | https://www.broadinstitute.org/gatk/ ]] | _unifiedGenotyper_ <br /> _haplotypeCaller_ | desc  |
 
 <a name="vcf-parsing"></a>
 ## Vcf manipulating
 
-| Software Name | Included | Description |
+| [[ gatk | https://www.broadinstitute.org/gatk/ ]] |  _SelectVariants_ <br/> _VariantFiltration_  | Genome Analysis Toolkit - A package to analyse next-generation re-sequencing data, primary focused on variant discovery and genotyping.  |
 | :------------- | :------------- | :------------- |
-| [[ gatk | https://www.broadinstitute.org/gatk/ ]] |  _SelectVariants_ <br/> _VariantFiltration_  | desc  |
-| [[ vcftools | http://vcftools.sourceforge.net/ ]] |   | desc  |
+| [[ vcftools | http://vcftools.sourceforge.net/ ]] |   | vcftools is a suite of functions for use on genetic variation data in the form of VCF and BCF files. The tools provided will be used mainly to summarize data, run calculations on data, filter out data, and convert data into other useful file formats.  |
 
 <a name="viewer"></a>
 ## Viewer
 
-| Software Name | Included | Description |
+| [[ igv | http://www.broadinstitute.org/igv/ ]] | _bam, vcf_  | The Integrative Genomics Viewer (IGV) from the Broad Center allows you to view several types of data files involved in any NGS analysis that employs a reference genome, including how reads from a dataset are mapped, gene annotations, and predicted genetic variants.  |
 | :------------- | :------------- | :------------- |
-| [[ igv | http://www.broadinstitute.org/igv/ ]] |   | _bam, vcf_ |
-| [[ tablet | https://ics.hutton.ac.uk/tablet/ ]] |   | _bam, vcf_  |
+| [[ tablet | https://ics.hutton.ac.uk/tablet/ ]] | _bam, vcf_   | Tablet is a lightweight, high-performance graphical viewer for next generation sequence assemblies and alignments. |
