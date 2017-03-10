@@ -1,4 +1,3 @@
-![](http://www.southgreen.fr/sites/southgreen.fr/themes/southgreen/logo.png)
 # Welcome on the SG tutorials wiki
 
 ### Cluster
