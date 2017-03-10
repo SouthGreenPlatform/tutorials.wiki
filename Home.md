@@ -10,7 +10,7 @@
 
 #### [[Bioinformatics tools list|Bioinformatics tools]] - _C. Dubreuil-Tranchant_
 
-
+`
 * SNP post analysis : vcftools / snpeff / bedtools 
 * **SNP post analysis"** -
 * Expression gene RNASeq scripts R
@@ -19,6 +19,7 @@
 * Galaxy
 * toggle ---> Christine
 * tools ---> cd
+`
 
 ## Cluster
 
@@ -32,7 +33,7 @@
 
 #### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]] - _C. Dubreuil-Tranchant_
 
-
-
+`
 * Jekyll
 * Gbrowse
+`
