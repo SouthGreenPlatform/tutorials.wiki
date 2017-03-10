@@ -386,13 +386,11 @@ https://www.broadinstitute.org/gatk/
 /usr/bin/java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -rf BadCigar  -T HaplotypeCaller  -R reference -I file-ind1.PICARDTOOLSMARKDUPLICATES.bam -I  file-ind2.PICARDTOOLSMARKDUPLICATES.bam  -o file.GATKHAPLOTYPECALLER.vcf
 ```
 
-Add option `--filter_mismatching_base_and_quals`if error msg following : `error= is malformed: BAM file has a read with mismatching number of bases and base qualities.``
-http://gatkforums.broadinstitute.org/discussion/1429/error-bam-file-has-a-read-with-mismatching-number-of-bases-and-base-qualities
-
-## Variant calling using `GATK unifiedGenotyper` 
+### `GATK unifiedGenotyper` 
 
 ```ruby
 /usr/bin/java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -rf BadCigar   -T UnifiedGenotyper -R reference -I file.bam  -o file.GATKUNIFIEDGENOTYPER.vcf
+````
 
 <a name="gatk-filters"></a>
 ## Basic Filters vcf files using `GATK`
@@ -401,18 +399,17 @@ http://gatkforums.broadinstitute.org/discussion/1429/error-bam-file-has-a-read-w
 
 ```ruby
 /usr/bin/java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T VariantFiltration --filterName 'FILTER-DP' --filterExpression 'DP<10 || DP>600' --filterName 'LowQual' --filterExpression 'QUAL<30'   -R /reference -o file.GATKVARIANTFILTRATION.vcf --variant file.GATKHAPLOTYPECALLER.vcf
-
 ```
 
 ### gatk selectVariants
 
 ```ruby
 /usr/bin/java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -selectType SNP -T SelectVariants  -R reference --variant file.GATKVARIANTFILTRATION.vcf -o file.GATKSELECTVARIANT.vcf
-
 ````
 
 *** 
-More informations : cf. NGS trainings and linux trainings
+## More informations
+cf. NGS trainings and linux trainings
 ***
 
 LICENSE: This documentation and all textual/graphic site content is licensed under the Creative Commons blabaa
