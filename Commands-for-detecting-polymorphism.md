@@ -251,7 +251,7 @@ http://samtools.sourceforge.net/
 ### Creating Reference dictionary with picardtools CreateSequenceDictionary
 
 ```ruby
-/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-2.5.0/picard.jar CreateSequenceDictionary REFERENCE=Reference.fasta OUTPUT=Reference.dict
+/usr/bin/java -Xmx8g  -jar /us/local/picard-tools-2.5.0/picard.jar CreateSequenceDictionary REFERENCE=Reference.fasta OUTPUT=Reference.dict
 ```
 
 ### Creating Reference indexes with samtools faidx 
@@ -260,16 +260,32 @@ http://samtools.sourceforge.net/
 samtools faidx Rreference.fasta
 ```
 
-### Convert the sam file to a bam file and sort the bam file 
+### Converting the sam file to a bam file and sorting the bam file 
 
 ```ruby
 /usr/bin/java -Xmx12g -jar /usr/local/picard-tools-2.5.0/picard.jar SortSam  CREATE_INDEX=TRUE VALIDATION_STRINGENCY=SILENT SORT_ORDER=coordinate  INPUT=file.BWASAMPE.sam OUTPUT=file.PICARDTOOLSSORT.bam
 ```
-Le fichier bam est indexé automatiquement
+The bam index (.bai) is created by picardtooms (samtools index command unecessary
 
 ### Getting some stats from bam file
 ```ruby
 samtools flagstat file.PICARDTOOLSSORT.bam
+```
+
+```smaltalk
+14524094 + 0 in total (QC-passed reads + QC-failed reads)
+0 + 0 secondary
+0 + 0 supplimentary
+0 + 0 duplicates
+11219302 + 0 mapped (77.25%:-nan%)
+0 + 0 paired in sequencing
+0 + 0 read1
+0 + 0 read2
+0 + 0 properly paired (-nan%:-nan%)
+0 + 0 with itself and mate mapped
+0 + 0 singletons (-nan%:-nan%)
+0 + 0 with mate mapped to a different chr
+0 + 0 with mate mapped to a different chr (mapQ>=5)
 ```
 
 ```ruby
@@ -284,7 +300,6 @@ https://ppotato.wordpress.com/2010/08/25/samtool-bitwise-flag-paired-reads/
 ```ruby
 # Reads correctly mapped extracted
 samtools view -h -b -f=0*02 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.bam
-samtools view -h -b -F=4 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.bam</pre>
 
 # Unmapped reads extracted
 samtools view -h -b -F=0*02 -o file.SAMTOOLSVIEW-UNMAPPED.bam file.PICARDTOOLSSORT.bam
