@@ -410,6 +410,3 @@ https://www.broadinstitute.org/gatk/
 *** 
 ## More informations
 cf. NGS trainings and linux trainings
-***
-
-LICENSE: This documentation and all textual/graphic site content is licensed under the Creative Commons blabaa
