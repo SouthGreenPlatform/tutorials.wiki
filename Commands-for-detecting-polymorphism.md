@@ -332,8 +332,11 @@ if the RG haven't been added during the mapping step
 ```
 
 RGPL= Read Group Platform (i.e. Illumina)
+
 RGLB= Read Group Library (i.e. DNA preparation library identity i.e "HG19")
+
 RGPU= Read Group Platform Unit (i.e Barcode)
+
 RGSM= Read Group Sample Name (i.e. Sample Name)
  
 ## gatk
