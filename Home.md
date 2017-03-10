@@ -8,7 +8,7 @@
 
 #### Some commands to manipulate VCF files and to extract informations [[on linux terminal|Commands to manipulate VCF files]] - C. Dubreuil-Tranchant
 
-#### [[Bioinformatics tools list|Bioinformatics tools]] - C. Dubreuil-Tranchant
+#### [[Bioinformatics tools list|Bioinformatics tools]]
 
 
 * SNP post analysis : vcftools / snpeff / bedtools 
