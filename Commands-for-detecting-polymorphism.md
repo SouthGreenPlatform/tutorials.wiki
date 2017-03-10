@@ -248,13 +248,15 @@ bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG 
 https://broadinstitute.github.io/picard/
 http://samtools.sourceforge.net/
 
-### Creating Reference dictionary with picardtools CreateSequenceDictionary
+### Creating Reference dictionary and indexes
+
+with picardtools CreateSequenceDictionary
 
 ```ruby
 /usr/bin/java -Xmx8g  -jar /us/local/picard-tools-2.5.0/picard.jar CreateSequenceDictionary REFERENCE=Reference.fasta OUTPUT=Reference.dict
 ```
 
-### Creating Reference indexes with samtools faidx 
+with samtools faidx 
 
 ```ruby
 samtools faidx Rreference.fasta
@@ -265,7 +267,7 @@ samtools faidx Rreference.fasta
 ```ruby
 /usr/bin/java -Xmx12g -jar /usr/local/picard-tools-2.5.0/picard.jar SortSam  CREATE_INDEX=TRUE VALIDATION_STRINGENCY=SILENT SORT_ORDER=coordinate  INPUT=file.BWASAMPE.sam OUTPUT=file.PICARDTOOLSSORT.bam
 ```
-The bam index (.bai) is created by picardtooms (samtools index command unecessary
+The bam index (.bai) is created auomtically by picardtools (samtools index command unecessary)
 
 ### Getting some stats from bam file
 ```ruby
@@ -292,8 +294,9 @@ samtools flagstat file.PICARDTOOLSSORT.bam
 samtools idxstats file.PICARDTOOLSSORT.bam
 ```
 
-```smalltalk
 The output is TAB-delimited with each line consisting of reference sequence name, sequence length, # mapped reads and # unmapped reads. It is written to stdout.
+
+```smalltalk
 Chromosome_8.1	7978604	2274010	0
 Chromosome_8.2	8319966	2274086	0
 Chromosome_8.3	6606598	1774006	0
@@ -331,13 +334,10 @@ if the RG haven't been added during the mapping step
 /usr/bin/java -Xmx12g -jar /usr/local/picard-tools-2.5.0/picard.jar AddOrReplaceReadGroups INPUT=20135.SAMTOOLSVIEW-MAPPED.bam OUTPUT=20135.PICARDTOOLSADDORREPLACEREADGROUPS.bam RGPL=Illumina RGLB=20135 RGPU=20135 RGSM=20135 CREATE_INDEX=True VALIDATION_STRINGENCY=LENIENT > 20135.PICARDTOOLSADDORREPLACEREADGROUPS.log
 ```
 
-RGPL= Read Group Platform (i.e. Illumina)
-
-RGLB= Read Group Library (i.e. DNA preparation library identity i.e "HG19")
-
-RGPU= Read Group Platform Unit (i.e Barcode)
-
-RGSM= Read Group Sample Name (i.e. Sample Name)
+- RGPL= Read Group Platform (i.e. Illumina)
+- RGLB= Read Group Library (i.e. DNA preparation library identity i.e "HG19")
+- RGPU= Read Group Platform Unit (i.e Barcode)
+- RGSM= Read Group Sample Name (i.e. Sample Name)
  
 ## gatk
  
