@@ -2,11 +2,6 @@
 
 # Welcome on the SG tutorials wiki
 
-### Cluster
-* How to work on the linux SG server ? (logiciels à installer (mobaxterm), configuration) ----> Ndomassi 
-* SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
-* Linux ---> Christine, ?
-
 ### Bioanalysis
 
 #### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Commands for detecting polymorphism]]
@@ -20,6 +15,11 @@
 * 3000 genomes (plink)
 * Galaxy
 * toggle ---> Christine
+
+### Cluster
+* How to work on the linux SG server ? (logiciels à installer (mobaxterm), configuration) ----> Ndomassi 
+* SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
+* Linux ---> Christine, ?
 
 ### Dev
 
