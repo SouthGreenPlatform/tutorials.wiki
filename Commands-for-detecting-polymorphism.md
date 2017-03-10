@@ -62,16 +62,6 @@ C3KB2ACXX_5_12_12_debar.fastq 	 2249353
 This software runs quickly, faster than fastqc and the output can be parsed and formatted with some basics linux command
 https://code.google.com/p/ea-utils/
 
-### How to display help manual
-
-```smalltalk
-[tranchant@master0 ~]$ fastq-stats -help
-
-Usage: fastq-stats [options] <fastq-file>
-...
-
-```
-
 ### How to use fastq-stats with one fastq file
 
 ```ruby
