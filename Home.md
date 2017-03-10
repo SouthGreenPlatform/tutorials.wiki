@@ -17,8 +17,7 @@
 * GBS
 * 3000 genomes (plink)
 * Galaxy
-* toggle ---> Christine
-* tools ---> cd
+* toggle ---> sebastien
 ```
 
 ## Cluster
