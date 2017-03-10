@@ -284,6 +284,7 @@ bwa aln reference file_reverse.fastq > file_reverse.sai
 ```
 
 Getting sam file with bwa sampe (paired)
+Here is a description for the contents of the SAM file: https://samtools.github.io/hts-specs/SAMv1.pdf
 
 ```ruby
 bwa sampe reference file_forward.sai file_reverse.sai  file_forward.fastq file_reverse.fastq -f file.sam  -r '@RG        ID:RG  SM:RG  PL:Illumina'
@@ -303,36 +304,37 @@ bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG 
 
 <a name="picardtools-samtools"></a>
 ## Processing sam file with picardtools and samtools
-### CreateSequenceDictionary
-
-* <pre>/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-1.83/CreateSequenceDictionary.jar REFERENCE=../Reference.fasta OUTPUT=../Reference.dict</pre>
-
-#### SortSam
-
-* <pre>
-/usr/local/java/latest/bin/java -Xmx12g -jar /home/sabotf/sources/picard-tools/SortSam.jar SORT_ORDER=coordinate VALIDATION_STRINGENCY=SILENT INPUT=file.BWASAMPE.sam OUTPUT=file.PICARDTOOLSSORT.bam
-</pre>
-
-??Do the createSequenceDictionnary on the reference before??
-
-
-## samtools
-
+https://broadinstitute.github.io/picard/
 http://samtools.sourceforge.net/
 
-#### samtools index
+### Create indexes with picardtools CreateSequenceDictionary
 
-* <pre>samtools index file.bam</pre>
+```ruby
+/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-1.83/CreateSequenceDictionary.jar REFERENCE=../Reference.fasta OUTPUT=../Reference.dict
+```
 
-#### samtools view
 
-* <pre>samtools view -h -b -f=0*02 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.bam</pre>
+#### Convert the sam file to a bam file and sort the bam file 
 
-* <pre>samtools view -h -b -F=0*02 -o file.SAMTOOLSVIEW-UNMAPPED.bam file.PICARDTOOLSSORT.bam</pre>
+```ruby
+/usr/bin/java -Xmx12g -jar /usr/local/picard-tools-2.5.0/picard.jar SortSam  CREATE_INDEX=TRUE VALIDATION_STRINGENCY=SILENT SORT_ORDER=coordinate  INPUT=file.BWASAMPE.sam OUTPUT=file.PICARDTOOLSSORT.bam
+```
+Le fichier bam est indexé automatiquement
 
-* <pre>samtools view -h -b -F=4 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.bam</pre>
+### Getting some stats
+flagstat
+idxstats
 
-* <pre>samtools view -b BCU_EMOSW_5_1_C387VACXX.GATKINDELREALIGNER.bam 'Chr6:1,990,000-2,800,000' > BCU_EMOSW_5_1_C387VACXX.GATKINDELREALIGNER-Chr6:1990000-2800000-msu7.bam</pre>
+### Remove multimapping and improperly paired reads with samtools view
+
+```ruby
+# Reads correctly mapped extracted
+samtools view -h -b -f=0*02 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.bam
+samtools view -h -b -F=4 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.bam</pre>
+
+# Unmapped reads extracted
+samtools view -h -b -F=0*02 -o file.SAMTOOLSVIEW-UNMAPPED.bam file.PICARDTOOLSSORT.bam
+```
 
 > h3.  _%{color:#82B6E1} samtools index%_  
 
@@ -340,16 +342,6 @@ http://samtools.sourceforge.net/
 
 * <pre>samtools faidx reference.fasta</pre>
 
-
-## picardToold reorder
-
-http://broadinstitute.github.io/picard/command-line-overview.html#ReorderSam
-
-* <pre>/usr/local/java/latest/bin/java -Xmx12g -jar /home/sabotf/sources/picard-tools/ReorderSam.jar INPUT=20135.SAMTOOLSVIEW-REHEADER.bam OUTPUT=20135.PICARDTOOLSREORDER.bam REFERENCE=Coffea_pseudomolecules.fa
-</pre>
-
-Rk: indispensable if you have the error message with gatk realignerTargetCreator
-_input file reads and reference have incompatible contigs_
 
 
 ## picardtools AddOrReplaceReadGroups
