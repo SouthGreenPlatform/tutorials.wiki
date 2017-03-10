@@ -3,6 +3,7 @@
 ### Description 
 
 This page describe a serie of linux commands to detect polymorphism from raw data (fastq files) to polymorphism file (vcf).  
+We used in this tutorial 2 fastq files paired, reference file used for the mapping step.
 
 ### Author(s)
 
