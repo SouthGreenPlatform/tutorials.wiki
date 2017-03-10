@@ -230,6 +230,7 @@ bwa aln reference file_reverse.fastq > file_reverse.sai
 ```
 
 Getting _sam_ file with `bwa sampe` (paired)
+
 Here is a description for the contents of the SAM file: https://samtools.github.io/hts-specs/SAMv1.pdf
 
 ```ruby
@@ -372,12 +373,6 @@ https://www.broadinstitute.org/gatk/
 
 /usr/bin/java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T IndelRealigner  -R reference -I file.bam -targetIntervals file.GATKREALIGNERTARGETCREATOR.intervals -o file.GATKINDELREALIGNER.bam
 ```
-
-??Rk : Change --fix_misencoded_quality_scores -fixMisencodedQuals  for  --read_filter NotPrimaryAlignment => error :1.	Error caching SAM record, ..., which is usually caused by malformed SAM/BAMfiles in which multiple identical copies of a read are present.??
-
-## picardtools markDuplicates
-
-* <pre>usr/local/java/latest/bin/java -Xmx12g  -jar /home/sabotf/sources/picard-tools/MarkDuplicates.jar INPUT=../RC3.GATKINDELREALIGNER.bam OUTPUT=../RC3.PICARDTOOLSMARKDUPLICATES.bam METRICS_FILE=../RC3.PICARDTOOLSMARKDUPLICATES.bamDuplicates VALIDATION_STRINGENCY=SILENT</pre>
 
 
 ## GATK
