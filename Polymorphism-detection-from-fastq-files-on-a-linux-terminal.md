@@ -24,7 +24,7 @@ fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 fastq, sam, bam, vcf
 
 ### Date 
-07/03/2017
+10/03/2017
 
 ***
 
