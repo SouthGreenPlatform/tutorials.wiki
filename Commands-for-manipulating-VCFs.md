@@ -1,7 +1,30 @@
-##### Author(s) : Christine Tranchant-Dubreuil UMR DIADE <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=10%>
-##### Description :
-##### Keywords : gatk
-##### Date : 06/03/2017
+![](http://www.southgreen.fr/sites/southgreen.fr/themes/southgreen/logo.png)
+
+***
+
+### Description 
+
+This page describes a some tools to manipulate and extract easily informations from _vcf_ file.  
+
+We need, in this tutorial:
+* vcf file
+* a reference file used for the mapping step.
+
+### Author(s)
+
+| Authors  | Christine Tranchant-Dubreuil  | 
+| :------------- | :------------- |
+| Research Unit | UMR DIADE   |  
+| Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
+
+### Keywords 
+ gatk, vcftools
+
+### Files format
+vcf
+
+### Date 
+07/03/2017
 
 ***
 
@@ -9,24 +32,29 @@
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [How to quickly extract list of samples from a vcf file](#How to quickly extract list of samples from a vcf file)
-- [How to extract subset of samples from multigenome vcf file](#How to extract subset of samples from multigenome vcf file)
+- [How to quickly extract list of samples from a vcf file](#sample-list)
+- [How to extract subset of samples from multigenome vcf file](#Hsample-from-vcf)
 
 <!-- /TOC -->
 
 ***
 
+<a name="samples-list"></a>
 ## How to quickly extract list of samples from a vcf file ?
 
 one line with all samples 
 
-` grep "#CHROM" output | cut -f 10- `
+```ruby
+grep "#CHROM" output | cut -f 10- 
+```
 
 one line by sample
 
-` grep "#CHROM" output | cut -f 10- | xargs -n 1 `
+```ruby
+grep "#CHROM" output | cut -f 10- | xargs -n 1
+```
 
-## How to extract subset of samples from a vcf file with many samples ?
+### How to extract subset of samples from a vcf file with many samples ?
 
 ### Select two samples out of a vcf with many samples
 
