@@ -24,9 +24,9 @@ fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Getting basic informations about fastq files](#Getting-basic-informations-about-fastq-files)
-- [Getting basic informations about sequences (number, length etc.) with ea-utils](# Getting basic informations about sequences (number, length etc.) with ea-utils)
-- [Getting basic informations about sequences and performing a quality control check with fastqc](# Getting basic informations about sequences and performing a quality control check with fastqc)
-
+- [Getting basic informations about sequences (number, length etc.) with ea-utils](#ea-utils)
+- [Getting basic informations about sequences and performing a quality control check with fastqc](#fastqc)
+- [Using cutadapt to remove adapters and to trim reads based on quality ](#cutdadapt)
 
 <!-- /TOC -->
 
@@ -55,6 +55,7 @@ C3KB2ACXX_5_12_7_debar.fastq 	 3144855
 C3KB2ACXX_5_13_2_debar.fastq 	 0
 ```
 
+<a name="ea-utils"></a>
 ##  Getting basic informations about sequences (number, length etc.) with ea-utils 
 
 ### Why to use ea-utils
@@ -205,6 +206,7 @@ PdFIE98_R1.fq.gz.fastq-stats 143 143.0000 0.0000 143 33 2000000 35 2 42 40.2191 
 PdFIE98_R2.fq.gz.fastq-stats 151 151.0000 0.0000 151 33 2000000 35 2 42 35.0267 10.3824 26.6316 23.8662 22.8668 26.2791 0.3564 1524556400
 ```
 
+<a name="fastqc"></a>
 ## Getting basic informations about sequences and performing a quality control check with fastqc
 
 ### Why to use fastqc
@@ -223,6 +225,7 @@ drwxr-xr-x 4 tranchant ggr                4096  9 mars  22:11 PdFIE94_R1.fq_fast
 -rw-r--r-- 1 tranchant ggr              225516  9 mars  22:11 PdFIE94_R1.fq_fastqc.zip
 ```
 
+<a name="cutadapt"></a>
 ## Using cutadapt to remove adapters and to trim reads based on quality 
 
 ### Why to use cutadapt
