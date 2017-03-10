@@ -18,13 +18,13 @@ We need, in this tutorial:
 | Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
 
 ### Keywords 
- `gatk`, `bcftools`, `vcftools`
+ `gatk`, `bcftools`
 
 ### Files format
 vcf
 
 ### Date 
-07/03/2017
+10/03/2017
 
 ***
 
