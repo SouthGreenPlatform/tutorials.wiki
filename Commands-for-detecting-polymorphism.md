@@ -23,9 +23,9 @@ fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Getting basic informations about fastq files](#Getting basic informations about fastq files)
-- [Getting basic informations about sequences (number, length etc.) with ea-utils](#Getting basic informations about sequences (number, length etc.) with ea-utils)
-- [Getting basic informations about sequences and performing a quality control check with fastqc](#GGetting basic informations about sequences and performing a quality control check with fastqc)
+- [Getting basic informations about fastq files](# Getting basic informations about fastq files)
+- [Getting basic informations about sequences (number, length etc.) with ea-utils](# Getting basic informations about sequences (number, length etc.) with ea-utils)
+- [Getting basic informations about sequences and performing a quality control check with fastqc](# Getting basic informations about sequences and performing a quality control check with fastqc)
 
 
 <!-- /TOC -->
