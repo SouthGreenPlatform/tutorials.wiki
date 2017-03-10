@@ -33,7 +33,8 @@ vcf
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Extracting list of samples from a vcf file with `grep`and `cut`commands](#sample-list)
-- [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf)
+- [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf-gatk)
+- [Extracting a subset of samples from a multigenome vcf file with `bcftools`](#sample-from-vcf-bcftools)
 - [Calculating the nucleotide diversity from a vcf file with `vcftools`](#calculating-pi)
 
 <!-- /TOC -->
@@ -55,10 +56,10 @@ one line by sample
 grep "#CHROM" output | cut -f 10- | xargs -n 1
 ```
 
-<a name="sample-from-vcf"></a>
-## Extracting a subset of samples from a multigenome vcf file 
+<a name="sample-from-vcf-gatk"></a>
+## Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`
 
-#### Select two samples out of a vcf with many samples with `GATK selectVariants`
+#### Select two samples out of a vcf with many samples 
 
 ```ruby
 java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
@@ -67,7 +68,7 @@ java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R 
 ###### Rk : if you get the following error message "_Fasta dict file ... for reference ... does not exist_", please see https://www.broadinstitute.org/gatk/guide/article?id=1601 for help creating in.
 
 
-#### Select genotypes from a file containing a list of samples to include with `GATK selectVariants`
+#### Select genotypes from a file containing a list of samples to include 
 
 ```ruby
 java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFileName.vcf --sample_file barthii.only.RG.list  --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
@@ -81,6 +82,9 @@ java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R 
 
 ###### Rk : if you get the following error message : "_Bad input: Samples entered on command line (through -sf or -sn)) that are not present in the VCF_", run with --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
 
+
+<a name="sample-from-vcf-bcftools"></a>
+## Extracting a subset of samples from a multigenome vcf file with `bcftools`
 #### Select genotypes from a file containing a list of samples to include with `bcftools`
 
 ```ruby
