@@ -28,7 +28,7 @@ fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 - [Getting basic informations about sequences and performing a quality control check with fastqc](#fastqc)
 - [Using cutadapt to remove adapters and to trim reads based on quality ](#cutadapt)
 - [Mapping reads with bwa](#bwa)
-- [Mapping reads with bwa](#picardtools)
+- [Processing sam file with picardtools and samtools](#picardtools-samtools)
 
 <!-- /TOC -->
 
@@ -301,14 +301,11 @@ bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG 
 /bwa mem  reference file.fastq  file_reverse.fastq  -R '@RG\tID:RC3\tSM:RC3\tPL:Illumina' > file.sam 
 ```
 
-<a name="picardtools"></a>
-## picardtools
-
-http://broadinstitute.github.io/picard/
-
+<a name="picardtools-samtools"></a>
+## Processing sam file with picardtools and samtools
 ### CreateSequenceDictionary
 
-* <pre>/usr/local/java/latest/bin/java -Xmx8g  -jar /usr/local/picard-tools-1.83/CreateSequenceDictionary.jar REFERENCE=../Reference.fasta OUTPUT=../Reference.dict</pre>
+* <pre>/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-1.83/CreateSequenceDictionary.jar REFERENCE=../Reference.fasta OUTPUT=../Reference.dict</pre>
 
 #### SortSam
 
