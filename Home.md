@@ -22,13 +22,15 @@
 
 ## Cluster
 
-### How to work on the linux SG server ? (logiciels à installer (mobaxterm), configuration) ----> Ndomassi 
-### SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
-### Linux ---> Christine, ?
+#### How to work on the linux SG server ? (logiciels à installer (mobaxterm), configuration) ----> Ndomassi 
+
+#### SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
+
+#### Linux ---> Christine, ?
 
 ## Dev
 
-### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]]
+#### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]]
 
 
 
