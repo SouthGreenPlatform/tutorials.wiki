@@ -308,12 +308,17 @@ bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG 
 https://broadinstitute.github.io/picard/
 http://samtools.sourceforge.net/
 
-### Create indexes with picardtools CreateSequenceDictionary
+### Create Reference indexes with picardtools CreateSequenceDictionary
 
 ```ruby
-/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-2.5.0/picard.jar CreateSequenceDictionary REFERENCE=../Reference.fasta OUTPUT=../Reference.dict
+/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-2.5.0/picard.jar CreateSequenceDictionary REFERENCE=Reference.fasta OUTPUT=Reference.dict
 ```
 
+### Create Reference indexes with samtools faidx 
+
+```ruby
+samtools faidxRreference.fasta
+```
 
 ### Convert the sam file to a bam file and sort the bam file 
 
@@ -322,11 +327,19 @@ http://samtools.sourceforge.net/
 ```
 Le fichier bam est indexé automatiquement
 
-### Getting some stats
-samtools flagstat
-samtools idxstats
+### Getting some stats from bam file
+```ruby
+samtools flagstat file.PICARDTOOLSSORT.bam
+```
+
+```ruby
+samtools idxstats file.PICARDTOOLSSORT.bam
+```
 
 ### Remove multimapping and improperly paired reads with samtools view
+
+https://broadinstitute.github.io/picard/explain-flags.html
+https://ppotato.wordpress.com/2010/08/25/samtool-bitwise-flag-paired-reads/
 
 ```ruby
 # Reads correctly mapped extracted
@@ -337,48 +350,39 @@ samtools view -h -b -F=4 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.ba
 samtools view -h -b -F=0*02 -o file.SAMTOOLSVIEW-UNMAPPED.bam file.PICARDTOOLSSORT.bam
 ```
 
-samtools index
-
-samtools faidx
-
-samtools faidx reference.fasta
-
-
-
-## picardtools AddOrReplaceReadGroups
+### Create index of the last bam generated
 
 ```ruby
-/usr/local/java/latest/bin/java -Xmx12g -jar /home/sabotf/sources/picard-tools/AddOrReplaceReadGroups.jar INPUT=20135.SAMTOOLSVIEW-MAPPED.bam OUTPUT=20135.PICARDTOOLSADDORREPLACEREADGROUPS.bam RGPL=Illumina RGLB=20135 RGPU=20135 RGSM=20135 CREATE_INDEX=True VALIDATION_STRINGENCY=LENIENT > 20135.PICARDTOOLSADDORREPLACEREADGROUPS.log
-</pre>
+samtools index file.SAMTOOLSVIEW-MAPPED.bam
+```
 
->RGPL= Read Group Platform (i.e. Illumina)
->RGLB= Read Group Library (i.e. DNA preparation library identity i.e "HG19")
->RGPU= Read Group Platform Unit (i.e Barcode)
->RGSM= Read Group Sample Name (i.e. Sample Name)
-````
-Rk: ?? picard error: Exception in thread "main" net.sf.samtools.SAMFormatException: SAM validation error: ERROR: Read name CIGAR M operator maps off end of reference ??
-http://seqanswers.com/forums/archive/index.php/t-16905.html
-Use option => VALIDATION_STRINGENCY=LENIENT
+### picardtools AddOrReplaceReadGroups
 
-Rk: ??indispensable for running gatk realignerTargetCreator??
+if the RG haven't been added during the mapping step
 
+```ruby
+/usr/bin/java -Xmx12g -jar /usr/local/picard-tools-2.5.0/picard.jar AddOrReplaceReadGroups INPUT=20135.SAMTOOLSVIEW-MAPPED.bam OUTPUT=20135.PICARDTOOLSADDORREPLACEREADGROUPS.bam RGPL=Illumina RGLB=20135 RGPU=20135 RGSM=20135 CREATE_INDEX=True VALIDATION_STRINGENCY=LENIENT > 20135.PICARDTOOLSADDORREPLACEREADGROUPS.log
+```
+
+RGPL= Read Group Platform (i.e. Illumina)
+RGLB= Read Group Library (i.e. DNA preparation library identity i.e "HG19")
+RGPU= Read Group Platform Unit (i.e Barcode)
+RGSM= Read Group Sample Name (i.e. Sample Name)
  
-## samtools index
-
 ## gatk
  
 https://www.broadinstitute.org/gatk/
 
 #### gatk realignerTargetCreator
 
-* <pre>/usr/local/java/latest/bin/java -Xmx12g -jar /home/sabotf/sources/GenomeAnalysisTK/GenomeAnalysisTK.jar -T RealignerTargetCreator --fix_misencoded_quality_scores -fixMisencodedQuals -R ../Reference.fasta -I ../RC3.SAMTOOLSVIEW.bam -o ../RC3.GATKREALIGNERTARGETCREATOR.intervals
+*  -T RealignerTargetCreator --fix_misencoded_quality_scores -fixMisencodedQuals -R ../Reference.fasta -I ../RC3.SAMTOOLSVIEW.bam -o ../RC3.GATKREALIGNERTARGETCREATOR.intervals
 
 /usr/java/jre1.7.0_51/bin/java -Xmx12g -jar /usr/local/GenomeAnalysisTK-3.3/GenomeAnalysisTK.jar -T RealignerTargetCreator -nt 4  -R ../Reference.fasta -I ../RC3.SAMTOOLSVIEW.bam -o ../RC3.GATKREALIGNERTARGETCREATOR.intervals
 </pre>
 
 #### gatk indelRealigner
 
-* <pre>/usr/local/java/latest/bin/java -Xmx12g -jar /home/sabotf/sources/GenomeAnalysisTK/GenomeAnalysisTK.jar -T IndelRealigner --fix_misencoded_quality_scores -fixMisencodedQuals -R ../Reference.fasta -I ../RC3.SAMTOOLSVIEW.bam -targetIntervals ../RC3.GATKREALIGNERTARGETCREATOR.intervals -o ../RC3.GATKINDELREALIGNER.bam
+*  -T IndelRealigner --fix_misencoded_quality_scores -fixMisencodedQuals -R ../Reference.fasta -I ../RC3.SAMTOOLSVIEW.bam -targetIntervals ../RC3.GATKREALIGNERTARGETCREATOR.intervals -o ../RC3.GATKINDELREALIGNER.bam
 
 /usr/java/jre1.7.0_51/bin/java -Xmx12g -jar /usr/local/GenomeAnalysisTK-3.3/GenomeAnalysisTK.jar -T IndelRealigner -R ../Reference.fasta -I ../RC3.SAMTOOLSVIEW.bam -targetIntervals ../RC3.GATKREALIGNERTARGETCREATOR.intervals -o ../RC3.GATKINDELREALIGNER.bam 
 </pre>
