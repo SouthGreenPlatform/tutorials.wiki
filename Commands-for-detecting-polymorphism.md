@@ -54,18 +54,12 @@ fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 [tranchant@master0 ~]$ wc -l *.fastq | awk '{ print $2" \t "$1/4}'
 C3KB2ACXX_5_12_11_debar.fastq 	 1354891
 C3KB2ACXX_5_12_12_debar.fastq 	 2249353
-C3KB2ACXX_5_12_1_debar.fastq 	 1231436
-C3KB2ACXX_5_12_3_debar.fastq 	 953312
-C3KB2ACXX_5_12_7_debar.fastq 	 3144855
-C3KB2ACXX_5_13_2_debar.fastq 	 0
 ```
 
 <a name="ea-utils"></a>
 ##  Getting basic informations about sequences (number, length etc.) with ea-utils 
 
-### Why to use ea-utils
-
-This software runs quickly, more rapid than fastqc and we can quickly parse the output with some basics linux command
+This software runs quickly, faster than fastqc and the output can be parsed and formatted with some basics linux command
 https://code.google.com/p/ea-utils/
 
 ### How to display help manual
@@ -140,12 +134,6 @@ fastq-stats PdFIE95_R1.fq.gz
 fastq-stats PdFIE95_R2.fq.gz
 fastq-stats PdFIE96_R1.fq.gz
 fastq-stats PdFIE96_R2.fq.gz
-fastq-stats PdFIE98_R1.fq.gz
-fastq-stats PdFIE98_R2.fq.gz
-fastq-stats PdFIE99b_R1.fq.gz
-fastq-stats PdFIE99b_R2.fq.gz
-fastq-stats PdFIE99_R1.fq.gz
-fastq-stats PdFIE99_R2.fq.gz
 
 # If you have the same print on your terminal, you can execute every fastq-stats command by adding _| sh_
 [tranchant@node11 FASTQ]$ ls *fq.gz  | cut -f1 | sed 's/^\(.*\)$/fastq-stats -D \1 > \1.fastq-stats/'  | sh
@@ -158,9 +146,6 @@ fastq-stats PdFIE99_R2.fq.gz
 -rw-r--r-- 1 tranchant ggr 881  9 mars  21:42 PdFIE95_R2.fq.gz.fastq-stats
 -rw-r--r-- 1 tranchant ggr 881  9 mars  21:43 PdFIE96_R1.fq.gz.fastq-stats
 -rw-r--r-- 1 tranchant ggr 881  9 mars  21:43 PdFIE96_R2.fq.gz.fastq-stats
--rw-r--r-- 1 tranchant ggr 883  9 mars  21:44 PdFIE98_R1.fq.gz.fastq-stats
--rw-r--r-- 1 tranchant ggr 881  9 mars  21:45 PdFIE98_R2.fq.gz.fastq-stats
--rw-r--r-- 1 tranchant ggr   0  9 mars  21:45 PdFIE99b_R1.fq.gz.fastq-stats
 
 #check one file
 [tranchant@node11 FASTQ]$ cat PdFIE94_R1.fq.gz.fastq-stats
@@ -212,9 +197,7 @@ PdFIE98_R2.fq.gz.fastq-stats 151 151.0000 0.0000 151 33 2000000 35 2 42 35.0267 
 ```
 
 <a name="fastqc"></a>
-## Getting basic informations about sequences and performing a quality control check with fastqc
-
-### Why to use fastqc
+## Getting basic informations and performing a quality control check with fastqc
 
 FastQC perform some simple quality control checks to ensure that the raw data looks good and there are no problems or biases in data which may affect how user can usefully use it.
 
@@ -233,7 +216,6 @@ drwxr-xr-x 4 tranchant ggr                4096  9 mars  22:11 PdFIE94_R1.fq_fast
 <a name="cutadapt"></a>
 ## Using cutadapt to remove adapters and to trim reads based on quality 
 
-### Why to use cutadapt
 Cutadapt is tool specifically designed to remove adapters from NGS data. To see the full list of help and options, type:
 
 ```smalltalk
@@ -242,7 +224,6 @@ cutadapt -h
 https://code.google.com/p/cutadapt/
 
 ### cutadadapt command
-
 
 ```ruby
 cutadapt  -q 30,30 -m 35  -B GATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATGCCGTCTTCTGCTTG -B GTTCGTCTTCTGCCGTATGCTCTAGCACTACACTGACCTCAAGTCTGCACACGAGAAGGCTAG -b GATCGGAAGAGCACACGTCTGAACTCCAGTCACATCACGATCTCGTATGCCGTCTTCTGCTTG -b GTTCGTCTTCTGCCGTATGCTCTAGCACTACACTGACCTCAAGTCTGCACACGAGAAGGCTAG-o P1_R1.CUTADAPT.fastq.gz -p P1_R2.CUTADAPT.fastq.gz P1_R1.fq.gz P1_R2.fq.gz
@@ -268,8 +249,7 @@ Cutadapt supports trimming of multiple types of adapters:
 http://bio-bwa.sourceforge.net/
 
 There are several steps involved in mapping sequence reads/
-
-### To make an index of the reference genome with bwa index
+### Creating an index of the reference genome with bwa index
 
 ```ruby
 bwa index -a is
@@ -310,16 +290,16 @@ bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG 
 https://broadinstitute.github.io/picard/
 http://samtools.sourceforge.net/
 
-### Create Reference indexes with picardtools CreateSequenceDictionary
+### Creating Reference dictionary with picardtools CreateSequenceDictionary
 
 ```ruby
 /usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-2.5.0/picard.jar CreateSequenceDictionary REFERENCE=Reference.fasta OUTPUT=Reference.dict
 ```
 
-### Create Reference indexes with samtools faidx 
+### Creating Reference indexes with samtools faidx 
 
 ```ruby
-samtools faidxRreference.fasta
+samtools faidx Rreference.fasta
 ```
 
 ### Convert the sam file to a bam file and sort the bam file 
