@@ -6,6 +6,11 @@
 
 This page lists the softwares cited in this wiki.
 
+| Authors  | Christine Tranchant-Dubreuil  | 
+| :------------- | :------------- |
+| Research Unit | UMR DIADE   |  
+| Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
+
 ### Date 
 10/03/2017
 
