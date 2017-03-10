@@ -2,11 +2,11 @@
 
 # Welcome on the SG tutorials wiki
 
-### Bioanalysis
+## Bioanalysis
 
-#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]]
+### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]]
 
-#### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
+### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
 
 * SNP post analysis : vcftools / snpeff / bedtools 
 * **SNP post analysis"** -
@@ -16,14 +16,17 @@
 * Galaxy
 * toggle ---> Christine
 
-### Cluster
-* How to work on the linux SG server ? (logiciels à installer (mobaxterm), configuration) ----> Ndomassi 
-* SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
-* Linux ---> Christine, ?
+## Cluster
 
-### Dev
+### How to work on the linux SG server ? (logiciels à installer (mobaxterm), configuration) ----> Ndomassi 
+### SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
+### Linux ---> Christine, ?
 
-#### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]]
+## Dev
+
+### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]]
+
+
 
 * Jekyll
 * Gbrowse
