@@ -276,7 +276,7 @@ bwa index -a is
 
 ```is``` for short genome and ```bwtsw``` for genome >2Gb
 
-### Performing mapping with bwa aln and bwa sampe
+### Performing mapping with bwa aln and bwa sampe/samse
 
 Getting sai files with bwa aln
 
@@ -294,14 +294,21 @@ bwa sampe reference file_forward.sai file_reverse.sai  file_forward.fastq file_r
 Getting sam file with bwa samse (single)
 
 ```ruby
-bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG        ID:RG  SM:RG  PL:Illumina'</pre>
+bwa samse reference file.sai file.fastq file_reverse.fastq -f file.sam  -r '@RG        ID:RG  SM:RG  PL:Illumina'
 ```
 
+### Performing mapping with bwa mem
+
+```ruby
+/bwa mem  reference file.fastq  file_reverse.fastq  -R '@RG\tID:RC3\tSM:RC3\tPL:Illumina' > file.sam 
+```
+
+<a name="picardtools"></a>
 ## picardtools
 
 http://broadinstitute.github.io/picard/
 
-#### CreateSequenceDictionary
+### CreateSequenceDictionary
 
 * <pre>/usr/local/java/latest/bin/java -Xmx8g  -jar /usr/local/picard-tools-1.83/CreateSequenceDictionary.jar REFERENCE=../Reference.fasta OUTPUT=../Reference.dict</pre>
 
