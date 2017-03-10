@@ -15,6 +15,8 @@ We used in this tutorial 2 fastq files paired, reference file used for the mappi
 ### Keywords 
 fastq-stats, fastqc, cutadapt, bwa, samtools, gatk, picardtools
 
+### Files format : fastq, sam, bam, vcf
+
 ### Date 
 07/03/2017
 
