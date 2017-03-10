@@ -86,34 +86,6 @@ qual stdev	4.8129
 total bases	2165016672
 ```
 
-### How to use fastq-stats with one fastq file and to save results into one file 
-
-```ruby
-[tranchant@node11 FASTQ]$ fastq-stats -D PdFIE94_R1.fq.gz > PdFIE94_R1.fq.gz.fastq-stats 
-
-[tranchant@node11 FASTQ]$ cat PdFIE94_R1.fq.gz.fastq-stats 
-reads	15034838
-len	144
-len mean	144.0000
-len stdev	0.0000
-len min	144
-phred	33
-window-size	2000000
-cycle-max	35
-qual min	2
-qual max	42
-qual mean	40.2191
-qual stdev	4.8129
-%A	25.5314
-%C	26.3730
-%G	22.4570
-%T	25.6209
-%N	0.0178
-total bases	2165016672
-
-```
-
-
 ### How to use fastq-stats on several fq files
 
 ```ruby
