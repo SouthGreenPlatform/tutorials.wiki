@@ -58,9 +58,7 @@ grep "#CHROM" output | cut -f 10- | xargs -n 1
 <a name="sample-from-vcf"></a>
 ## Extracting a subset of samples from a multigenome vcf file 
 
-https://software.broadinstitute.org/gatk/documentation/tooldocs/current/org_broadinstitute_gatk_tools_walkers_variantutils_SelectVariants.php
-
-### Select two samples out of a vcf with many samples with `GATK selectVariants`
+#### Select two samples out of a vcf with many samples with `GATK selectVariants`
 
 ```ruby
 java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFilename.vcf -sn sample1 -sn sample2
@@ -69,13 +67,13 @@ java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R 
 ###### Rk : if you get the following error message "_Fasta dict file ... for reference ... does not exist_", please see https://www.broadinstitute.org/gatk/guide/article?id=1601 for help creating in.
 
 
-### Select genotypes from a file containing a list of samples to include with `GATK selectVariants`
+#### Select genotypes from a file containing a list of samples to include with `GATK selectVariants`
 
 ```ruby
 java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFileName.vcf --sample_file barthii.only.RG.list  --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
 ```
 
-### Select genotypes from a file containing a list of samples to exclude
+#### Select genotypes from a file containing a list of samples to exclude
 
 ```ruby
 java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R reference.fa -V inputFileName.vcf -o outputFileName.vcf --exclude_sample_file barthii.only.RG.list  --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
@@ -83,7 +81,7 @@ java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T SelectVariants -R 
 
 ###### Rk : if you get the following error message : "_Bad input: Samples entered on command line (through -sf or -sn)) that are not present in the VCF_", run with --ALLOW_NONOVERLAPPING_COMMAND_LINE_SAMPLES
 
-### Select genotypes from a file containing a list of samples to include with `bcftools`
+#### Select genotypes from a file containing a list of samples to include with `bcftools`
 
 ```ruby
 bcftools view -S barthii.only.RG.list inputFileName.vcf --force-samples -o outputFilename.vcf`
