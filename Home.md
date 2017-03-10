@@ -4,7 +4,7 @@
 
 ### Bioanalysis
 
-#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Commands for detecting polymorphism]]
+#### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]]
 
 #### Commands for manipulating VCFs [[more|Commands for manipulating VCFs ]]
 
