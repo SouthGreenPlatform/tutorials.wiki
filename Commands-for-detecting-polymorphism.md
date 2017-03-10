@@ -310,11 +310,11 @@ http://samtools.sourceforge.net/
 ### Create indexes with picardtools CreateSequenceDictionary
 
 ```ruby
-/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-1.83/CreateSequenceDictionary.jar REFERENCE=../Reference.fasta OUTPUT=../Reference.dict
+/usr/local/java/latest/bin/java -Xmx8g  -jar /us/local/picard-tools-2.5.0/picard.jar CreateSequenceDictionary REFERENCE=../Reference.fasta OUTPUT=../Reference.dict
 ```
 
 
-#### Convert the sam file to a bam file and sort the bam file 
+### Convert the sam file to a bam file and sort the bam file 
 
 ```ruby
 /usr/bin/java -Xmx12g -jar /usr/local/picard-tools-2.5.0/picard.jar SortSam  CREATE_INDEX=TRUE VALIDATION_STRINGENCY=SILENT SORT_ORDER=coordinate  INPUT=file.BWASAMPE.sam OUTPUT=file.PICARDTOOLSSORT.bam
@@ -322,8 +322,8 @@ http://samtools.sourceforge.net/
 Le fichier bam est indexé automatiquement
 
 ### Getting some stats
-flagstat
-idxstats
+samtools flagstat
+samtools idxstats
 
 ### Remove multimapping and improperly paired reads with samtools view
 
@@ -336,17 +336,17 @@ samtools view -h -b -F=4 -o file.SAMTOOLSVIEW-MAPPED.bam file.PICARDTOOLSSORT.ba
 samtools view -h -b -F=0*02 -o file.SAMTOOLSVIEW-UNMAPPED.bam file.PICARDTOOLSSORT.bam
 ```
 
-> h3.  _%{color:#82B6E1} samtools index%_  
+samtools index
 
-> h3.  _%{color:#82B6E1} samtools faidx%_
+samtools faidx
 
-* <pre>samtools faidx reference.fasta</pre>
+samtools faidx reference.fasta
 
 
 
 ## picardtools AddOrReplaceReadGroups
 
-* <pre>
+```ruby
 /usr/local/java/latest/bin/java -Xmx12g -jar /home/sabotf/sources/picard-tools/AddOrReplaceReadGroups.jar INPUT=20135.SAMTOOLSVIEW-MAPPED.bam OUTPUT=20135.PICARDTOOLSADDORREPLACEREADGROUPS.bam RGPL=Illumina RGLB=20135 RGPU=20135 RGSM=20135 CREATE_INDEX=True VALIDATION_STRINGENCY=LENIENT > 20135.PICARDTOOLSADDORREPLACEREADGROUPS.log
 </pre>
 
@@ -354,7 +354,7 @@ samtools view -h -b -F=0*02 -o file.SAMTOOLSVIEW-UNMAPPED.bam file.PICARDTOOLSSO
 >RGLB= Read Group Library (i.e. DNA preparation library identity i.e "HG19")
 >RGPU= Read Group Platform Unit (i.e Barcode)
 >RGSM= Read Group Sample Name (i.e. Sample Name)
-
+````
 Rk: ?? picard error: Exception in thread "main" net.sf.samtools.SAMFormatException: SAM validation error: ERROR: Read name CIGAR M operator maps off end of reference ??
 http://seqanswers.com/forums/archive/index.php/t-16905.html
 Use option => VALIDATION_STRINGENCY=LENIENT
