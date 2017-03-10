@@ -432,3 +432,7 @@ http://gatkforums.broadinstitute.org/discussion/1429/error-bam-file-has-a-read-w
 /usr/java/jre1.7.0_51/bin/java -Xmx12g -jar /usr/local/GenomeAnalysisTK-3.3/GenomeAnalysisTK.jar -T SelectVariants -R ../Reference.fasta --variant ../GATKVARIANTFILTRATION.vcf -o ../GATKSELECTVARIANTS.vcf
 
 </pre>
+
+***
+
+LICENSE: This documentation and all textual/graphic site content is licensed under the Creative Commons blabaa
