@@ -30,7 +30,7 @@
 
 ## Dev
 
-#### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]]
+#### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]] - C. Dubreuil-Tranchant
 
 
 
