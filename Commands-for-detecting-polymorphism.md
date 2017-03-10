@@ -36,6 +36,10 @@ fastq, sam, bam, vcf
 - [Using `cutadapt` to remove adapters and to trim reads based on quality](#cutadapt)
 - [Mapping reads with `bwa`](#bwa)
 - [Processing _sam_ file with `picardtools` and `samtools`](#picardtools-samtools)
+- [Local realignment around INDELS using `GATK`](#gatk-indelrealigner)
+- [Variant calling using `GATK unifiedGenotyper` or `GATK haplotypeCaller` ](#gatk-ug-hc)
+- [Basic Filters vcf files using `GATK` ](#gatk-filters) 
+
 
 <!-- /TOC -->
 
@@ -355,18 +359,18 @@ samtools index file.SAMTOOLSVIEW-MAPPED.bam
 /usr/bin/java -Xmx12g -jar /usr/local/picard-tools-2.5.0/picard.jar MarkDuplicates INPUT=20135.SAMTOOLSVIEW-MAPPED.bam OUTPUT=20135.PICARDTOOLSMARKDUPLICATES.bam METRICS_FIL=metrics.txt CREATE_INDEX=True VALIDATION_STRINGENCY=LENIENT > 20135.PICARDTOOLSADDORREPLACEREADGROUPS.log
 ```
 
-
-## Local realignment around INDELS using GATK 
+<a name="gatk-indelrealigner"></a>
+## Local realignment around INDELS using `GATK` 
  
 https://www.broadinstitute.org/gatk/
 
-#### Firstly, creating a target list of intervals which need to be realigned with `gatk realignerTargetCreator`
+### Firstly, creating a target list of intervals which need to be realigned with `gatk realignerTargetCreator`
 
 ```ruby
 /usr/bin/java -Xmx12g -jar /usr/local/gatk-3.6/GenomeAnalysisTK.jar -T RealignerTargetCreator  -R reference -I file.bam -o file.GATKREALIGNERTARGETCREATOR.intervals 
 ```
 
-#### Then, perform realignment of the target intervals with `gatk indelRealigner`
+### Then, perform realignment of the target intervals with `gatk indelRealigner`
 
 ```ruby
 *  -T IndelRealigner --fix_misencoded_quality_scores -fixMisencodedQuals -R ../Reference.fasta -I ../RC3.SAMTOOLSVIEW.bam -targetIntervals ../RC3.GATKREALIGNERTARGETCREATOR.intervals -o ../RC3.GATKINDELREALIGNER.bam
@@ -375,6 +379,8 @@ https://www.broadinstitute.org/gatk/
 ```
 
 
+- [Variant calling using `GATK unifiedGenotyper` or `GATK haplotypeCaller` ](#gatk-ug-hc)
+- [Basic Filters vcf files using `GATK` ](#gatk-filters)
 ## GATK
 
 ####  haplotypeCaller
