@@ -292,6 +292,18 @@ samtools flagstat file.PICARDTOOLSSORT.bam
 samtools idxstats file.PICARDTOOLSSORT.bam
 ```
 
+```smalltalk
+The output is TAB-delimited with each line consisting of reference sequence name, sequence length, # mapped reads and # unmapped reads. It is written to stdout.
+Chromosome_8.1	7978604	2274010	0
+Chromosome_8.2	8319966	2274086	0
+Chromosome_8.3	6606598	1774006	0
+Chromosome_8.4	5546968	1483879	0
+Chromosome_8.5	4490059	1217779	0
+Chromosome_8.6	4133993	1132535	0
+Chromosome_8.7	3415785	945505	0
+Chromosome_8.8	535760	117502	0
+*	0	0	3304792
+```
 ### Remove multimapping and improperly paired reads with samtools view
 
 https://broadinstitute.github.io/picard/explain-flags.html
