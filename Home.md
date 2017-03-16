@@ -10,6 +10,8 @@
 
 #### Some commands to manipulate VCF files and to extract informations [[on linux terminal|Commands to manipulate VCF files]] - _C. Dubreuil-Tranchant_
 
+#### RNA-Seq differential expression [[on linux terminal|RNA-Seq differential expression]] - _G. Droc_
+
 #### [[Bioinformatics tools list|Bioinformatics tools]] - _C. Dubreuil-Tranchant_
 
 ```
