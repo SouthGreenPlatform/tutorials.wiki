@@ -32,7 +32,7 @@ fastq, sam, bam, bed
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Getting various statistics about _fastq_ and performing a quality control check with `fastqc`](#fastqc)
+- [Performing a quality control check with `fastqc`](#fastqc)
 - [Using `cutadapt` to remove adapters and to trim reads based on quality](#cutadapt)
 - [Mapping reads with `hisat2`](#hisat2)
 - [Convert and sort SAM to BAM with `samtools`](#samtools)
@@ -43,7 +43,7 @@ fastq, sam, bam, bed
 
 ***
 <a name="fastqc"></a>
-## Getting various statistics about _fastq_ and performing a quality control check with `fastqc`
+## Performing a quality control check with `fastqc`
 
 `FastQC` perform some simple quality control checks to ensure that the raw data looks good and there are no problems or biases in data which may affect how user can usefully use it.
 
