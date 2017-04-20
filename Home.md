@@ -4,7 +4,7 @@
 
 ## Bioanalysis
 
-#### Executing a blast against its own sequences database [[on linux terminal | Executing a blast against its own sequences database]] - _C. Dubreuil-Tranchant_
+#### Executing a blast against its own sequences database [[on linux terminal | Executing a blast against its own sequences database]] - _C. Dubreuil-Tranchant_ RAVEL
 
 #### Polymorphism detection (INDEL-SNP) from fastq files [[on linux terminal |Polymorphism detection from fastq files on a linux terminal]] - _C. Dubreuil-Tranchant_
 
