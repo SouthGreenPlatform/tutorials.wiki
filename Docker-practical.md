@@ -85,7 +85,7 @@ axeclbr/java           Java on Alpinelinux in Docker.                  0        
 root@ird-6-0:~ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 ```
-Rq : no local images here
+###### Rq : no local images here
 
 <a name="pulling-images"></a>
 ## Pulling images `docker pull`
