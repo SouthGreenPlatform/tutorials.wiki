@@ -39,5 +39,6 @@
 ```
 * Jekyll
 * Gbrowse
-* Docker [[Docker training |Docker training]] 
+
 ```
+* Docker [[Docker training |Docker training]]
