@@ -186,6 +186,8 @@ c7f5969971073330a2fa4bbe53a44162ba0e53dbc264a359ac26188df7a2351a   ubuntu:14.04 
 2285688a10fdf629ca42d55a68c589421cd81955b4ab9e3d29da1e42be470a18   ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
 root@ird-6-0:~# 
 ```
+
+```ruby
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
 d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"   3 minutes ago       Exited (0) 3 minutes ago                           tender_shaw
@@ -195,9 +197,7 @@ b60639a139f1        ubuntu:latest       "bash"                 About an hour ago
 c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       gracious_wozniak
 8500fd529452        ubuntu:14.04        "ps -ef"               About an hour ago   Exited (0) About an hour ago                       wonderful_archimedes
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
-root@ird-6-0:~# docker ps -a --no-trunk
-unknown flag: --no-trunk
-See 'docker ps --help'.
+
 root@ird-6-0:~# docker ps -a --no-trunc
 CONTAINER ID                                                       IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
 d9fb65e39bbd6c26292cb282ca2f4366aba66d5f48b44e730bc31226553ece11   ubuntu:14.04        "echo 'Hello world'"   4 minutes ago       Exited (0) 4 minutes ago                           tender_shaw
@@ -219,85 +219,7 @@ c7f596997107
 2285688a10fd
 root@ird-6-0:~# docker ps -ql
 d9fb65e39bbd
-root@ird-6-0:~# docker --filter running
-unknown flag: --filter
-See 'docker --help'.
 
-Usage:	docker COMMAND
-
-A self-sufficient runtime for containers
-
-Options:
-      --config string      Location of client config files (default "/root/.docker")
-  -D, --debug              Enable debug mode
-      --help               Print usage
-  -H, --host list          Daemon socket(s) to connect to (default [])
-  -l, --log-level string   Set the logging level ("debug"|"info"|"warn"|"error"|"fatal") (default "info")
-      --tls                Use TLS; implied by --tlsverify
-      --tlscacert string   Trust certs signed only by this CA (default "/root/.docker/ca.pem")
-      --tlscert string     Path to TLS certificate file (default "/root/.docker/cert.pem")
-      --tlskey string      Path to TLS key file (default "/root/.docker/key.pem")
-      --tlsverify          Use TLS and verify the remote
-  -v, --version            Print version information and quit
-
-Management Commands:
-  checkpoint  Manage checkpoints
-  container   Manage containers
-  image       Manage images
-  network     Manage networks
-  node        Manage Swarm nodes
-  plugin      Manage plugins
-  secret      Manage Docker secrets
-  service     Manage services
-  stack       Manage Docker stacks
-  swarm       Manage Swarm
-  system      Manage Docker
-  volume      Manage volumes
-
-Commands:
-  attach      Attach to a running container
-  build       Build an image from a Dockerfile
-  commit      Create a new image from a container's changes
-  cp          Copy files/folders between a container and the local filesystem
-  create      Create a new container
-  deploy      Deploy a new stack or update an existing stack
-  diff        Inspect changes to files or directories on a container's filesystem
-  events      Get real time events from the server
-  exec        Run a command in a running container
-  export      Export a container's filesystem as a tar archive
-  history     Show the history of an image
-  images      List images
-  import      Import the contents from a tarball to create a filesystem image
-  info        Display system-wide information
-  inspect     Return low-level information on Docker objects
-  kill        Kill one or more running containers
-  load        Load an image from a tar archive or STDIN
-  login       Log in to a Docker registry
-  logout      Log out from a Docker registry
-  logs        Fetch the logs of a container
-  pause       Pause all processes within one or more containers
-  port        List port mappings or a specific mapping for the container
-  ps          List containers
-  pull        Pull an image or a repository from a registry
-  push        Push an image or a repository to a registry
-  rename      Rename a container
-  restart     Restart one or more containers
-  rm          Remove one or more containers
-  rmi         Remove one or more images
-  run         Run a command in a new container
-  save        Save one or more images to a tar archive (streamed to STDOUT by default)
-  search      Search the Docker Hub for images
-  start       Start one or more stopped containers
-  stats       Display a live stream of container(s) resource usage statistics
-  stop        Stop one or more running containers
-  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
-  top         Display the running processes of a container
-  unpause     Unpause all processes within one or more containers
-  update      Update configuration of one or more containers
-  version     Show the Docker version information
-  wait        Block until one or more containers stop, then print their exit codes
-
-Run 'docker COMMAND --help' for more information on a command.
 
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
@@ -381,6 +303,35 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 bb5e2700e883        nginx               "nginx -g 'daemon ..."   About a minute ago   Up About a minute   0.0.0.0:32769->80/tcp, 0.0.0.0:32768->443/tcp   cranky_fermat
 3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago    Up About an hour                                                    relaxed_banach
 root@ird-6-0:~# 
+
+
+root@ird-6-0:~# docker run -i -t ubuntu:latest bash
+root@cfde79d01b56:/# ps    
+  PID TTY          TIME CMD
+    1 ?        00:00:00 bash
+   10 ?        00:00:00 ps
+root@cfde79d01b56:/# ps -ef
+UID        PID  PPID  C STIME TTY          TIME CMD
+root         1     0  0 12:26 ?        00:00:00 bash
+root        11     1  0 12:27 ?        00:00:00 ps -ef
+root@cfde79d01b56:/# root@ird-6-0:~#
+
+root@ird-6-0:~# ps -ef | grep bash
+root      1172  1107  0 10:20 pts/0    00:00:00 -bash
+root      1384  1346  0 10:36 pts/1    00:00:00 -bash
+root      2448  2428  0 10:54 pts/2    00:00:00 bash
+root      2873  2815  0 12:06 pts/3    00:00:00 -bash
+root      3786  3756  0 12:26 pts/4    00:00:00 bash
+root      3832  2873  0 12:29 pts/3    00:00:00 grep --color=auto bash
+root@ird-6-0:~# ps -ef | grep docker
+root      2428 30605  0 10:54 ?        00:00:00 docker-containerd-shim 3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b /var/run/docker/libcontainerd/3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b docker-runc
+root      3623 30598  0 12:20 ?        00:00:00 /usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 32768 -container-ip 172.17.0.3 -container-port 443
+root      3635 30598  0 12:20 ?        00:00:00 /usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 32769 -container-ip 172.17.0.3 -container-port 80
+root      3641 30605  0 12:20 ?        00:00:00 docker-containerd-shim bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b /var/run/docker/libcontainerd/bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b docker-runc
+root      3756 30605  0 12:26 ?        00:00:00 docker-containerd-shim cfde79d01b565015565d25738f8ee655f050aefa89ec367bf35adff7c6859e2a /var/run/docker/libcontainerd/cfde79d01b565015565d25738f8ee655f050aefa89ec367bf35adff7c6859e2a docker-runc
+root      3834  2873  0 12:31 pts/3    00:00:00 grep --color=auto docker
+root     30598     1  0 08:43 ?        00:01:26 /usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=digitalocean
+root     30605 30598  0 08:43 ?        00:00:25 docker-containerd -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libcontainerd/containerd --shim docker-containerd-shim --runtime docker-runc
 ```
 
 http:/ip:32769
