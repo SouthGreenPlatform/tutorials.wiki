@@ -1022,7 +1022,7 @@ C /etc/alternatives/editor.pl.1.gz
 ```
 A add
 D delete
-C 
+C change
 
 ### Docker commit
 
