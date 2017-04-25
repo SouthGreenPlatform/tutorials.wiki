@@ -19,8 +19,14 @@ using a Docker client on ubuntu 16.03
 - [An other pratical container to check container process](#other-practical-container)
 - [Running containers executed by detached mode or not finished `docker exec`](#running-containers-detached-notfinished)
 - [Displays the entire log output from the time the container was created `docker logs`](#displaying-log)
+- [Starting a container `docker start` ](#starting-container)
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 
+
+
+
+<a name="stopping-container"></a>
+##  Stopping a container `docker stop` or `docker kill`
 
 <!-- /TOC -->
 
@@ -489,11 +495,21 @@ root@ird-6-0:~ docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af
 root@ird-6-0:~
 ```
 
+<a name="starting-container"></a>
+##  Starting a container `docker start` 
+
+* Can attach to the container with -a flag
+
+`docker start -a <container ID>`
+
+
+
 
 <a name="stopping-container"></a>
 ##  Stopping a container `docker stop` or `docker kill`
 
 ```ruby
+# Run a tomcat container in detached mode
 root@ird-6-0:~# docker run -d tomcat
 Unable to find image 'tomcat:latest' locally
 latest: Pulling from library/tomcat
@@ -514,18 +530,13 @@ Digest: sha256:c62b7a6e8da2c07b60d96a0d606369634e901d54f4e9289cba9326f8e3609c8a
 Status: Downloaded newer image for tomcat:latest
 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
+# Inspect and follow the container log
 root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
 25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          
 ...
 25-Apr-2017 12:59:07.801 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
 25-Apr-2017 12:59:07.848 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
-25-Apr-2017 12:59:07.852 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
-25-Apr-2017 12:59:07.863 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
-25-Apr-2017 12:59:07.867 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1305 ms
-25-Apr-2017 12:59:07.908 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
-25-Apr-2017 12:59:07.909 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
-25-Apr-2017 12:59:07.942 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
 ^Z
 [1]+  Stopped                 docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
@@ -533,23 +544,8 @@ root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"        29 seconds ago      Up 28 seconds                   8080/tcp            determined_kilby
 7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   7 minutes ago       Exited (0) 6 minutes ago                            wonderful_cray
-6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   16 minutes ago      Exited (0) 15 minutes ago                           quizzical_northcutt
-f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   16 minutes ago      Exited (0) 15 minutes ago                           adoring_dubinsky
-5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   16 minutes ago      Created                                             youthful_carson
-4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 17 minutes ago                           compassionate_sammet
-385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   19 minutes ago      Exited (0) 18 minutes ago                           pedantic_hermann
-4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   19 minutes ago      Created                                             angry_mclean
-cfde79d01b56        ubuntu:latest       "bash"                   32 minutes ago      Up 32 minutes                                       flamboyant_agnesi
-bb5e2700e883        nginx               "nginx -g 'daemon ..."   38 minutes ago      Exited (0) About a minute ago                       cranky_fermat
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   41 minutes ago      Exited (0) 41 minutes ago                           wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   42 minutes ago      Exited (0) 41 minutes ago                           vibrant_lichterman
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                        tender_shaw
-3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                          relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                              wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              unruffled_bose
+
+# Stop the container
 root@ird-6-0:~# docker stop 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
@@ -557,24 +553,8 @@ root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"        58 seconds ago      Exited (143) 2 seconds ago                          determined_kilby
 7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   8 minutes ago       Exited (0) 6 minutes ago                            wonderful_cray
-6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 16 minutes ago                           quizzical_northcutt
-f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 16 minutes ago                           adoring_dubinsky
-5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   17 minutes ago      Created                                             youthful_carson
-4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   18 minutes ago      Exited (0) 17 minutes ago                           compassionate_sammet
-385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   19 minutes ago      Exited (0) 19 minutes ago                           pedantic_hermann
-4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   20 minutes ago      Created                                             angry_mclean
-cfde79d01b56        ubuntu:latest       "bash"                   33 minutes ago      Up 33 minutes                                       flamboyant_agnesi
-bb5e2700e883        nginx               "nginx -g 'daemon ..."   39 minutes ago      Exited (0) About a minute ago                       cranky_fermat
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   42 minutes ago      Exited (0) 41 minutes ago                           wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   42 minutes ago      Exited (0) 41 minutes ago                           vibrant_lichterman
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                        tender_shaw
-3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                          relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                              wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              unruffled_bose
 
+# Start the container again and re-attach to it
 root@ird-6-0:~# docker start -a 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 25-Apr-2017 13:00:21.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
 25-Apr-2017 13:00:21.198 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
