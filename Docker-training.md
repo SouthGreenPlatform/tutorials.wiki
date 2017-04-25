@@ -2,7 +2,7 @@
 ##  Module 1 : Introduction Docker 
 
 ### build 
-* developer workflows -> production et compilation image (DEV)
+* Workflows Developer -> production et compilation image (DEV)
 * outil : Docker toolbox
 > pour Mac et windows (pas demon natif comme sous linux), permet de faire tourner le demon docker qui va tourner dans une machine virtuelle linux (virtual box) <-> engine docker
 > * Docker Engine
@@ -17,18 +17,19 @@
 * outil : 
 > ** Docker Hub **
  <=> "github" docker = plateforme mutualisée en ligne de reference https://hub.docker.com/
+ stocke image sous cloud ou sur son propre réseau/registry
+
 > ** Docker Trusted Registry ** 
 avec interface (commerciale)
-> ** Docker Registry open source ** 
-version gratuite sans interface
-
-> stocke image sous cloud ou sur son propre réseau/registry
-> partie commerciale 
 --> interface web 
 --> gestion utilisateur avec accès 
 
+> ** Docker Registry open source ** 
+version gratuite sans interface
 
-### run en envt dev ou prod : gestion des dockers
+
+### run 
+en envt dev ou prod : gestion des dockers
 * ** docker cloud ** (plateforme en ligne payante ) qui permet de deployer les conteners crées
 * ** docker Universal Control Plane ** / Docker data center
 > deploiement sur cloud, vm ou hybrides
@@ -38,28 +39,22 @@ Rq : toutes ces couches s appuient sur le Docker Engine
 
 ===> mettre image
 
-
 ***
 
 <a name="module1-intro"></a>
 ##  Module 2 : 
 
-#### Docker Engine
+### Docker Engine
 
-Program that enables containers to be distribued and run
+* Program that enables containers to be distribued and run
+* Several natives fonctionalities 
+* keys :
+> NAMESPACES : isolation ps et syst fichiers
+> CGROUPS : mesurer et limiter utilisation ressources + donner accès à des periphériques
+> Regles IPTABLES : communication entre containers sur meme hote + comm entre containers et exterieur
 
-Several natives fonctionalities 
-
-* NAMESPACES : isolation ps et syst fichiers
-
-* CGROUPS : mesurer et limiter utilisation ressources + donner accès à des periphériques
-
-* Regles IPTABLES : communication entre containers sur meme hote + comm entre containers et exterieur
-
-Archi client / server
-
+* Archi client / server
 * Docker Containers and Images
-
 * Registry and repository
 image
 
@@ -76,10 +71,10 @@ image
 #### blabla
 
 
-<a name="sample-from-vcf-gatk"></a>
-## blablabla
+<a name="practical"></a>
+##  Practical
 
-#### Checking Client and Daemon version
+###  Checking Client and Daemon version
 
 Run
 
