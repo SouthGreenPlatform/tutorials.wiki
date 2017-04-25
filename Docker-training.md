@@ -148,6 +148,27 @@ axeclbr/java           Java on Alpinelinux in Docker.                  0        
 root@ird-6-0:~# docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 ```
+
+
+### Pulling images
+
+```ruby
+root@ird-6-0:~# docker pull ubuntu / ubuntu:12.04
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+```
+
+```ruby
+root@ird-6-0:~# docker pull busybox
+Using default tag: latest
+latest: Pulling from library/busybox
+7520415ce762: Pull complete 
+Digest: sha256:32f093055929dbc23dec4d03e09dfe971f5973a9ca5cf059cbfb644c206aa83f
+Status: Downloaded newer image for busybox:latest
+root@ird-6-0:~# docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
+```
+
 ### Docker Engine
 <a name="sample-from-vcf-gatk"></a>
 ## blablabla
