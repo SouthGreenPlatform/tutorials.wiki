@@ -503,7 +503,7 @@ root@ird-6-0:~
 
 ```ruby
 # Run a tomcat container in detached mode
-root@ird-6-0:~# docker run -d tomcat
+root@ird-6-0:~ docker run -d tomcat
 Unable to find image 'tomcat:latest' locally
 latest: Pulling from library/tomcat
 cd0a524342ef: Pull complete 
@@ -524,7 +524,7 @@ Status: Downloaded newer image for tomcat:latest
 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
 # Inspect and follow the container log
-root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~ docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
 25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          
 ...
@@ -533,22 +533,22 @@ root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134
 ^Z
 [1]+  Stopped                 docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"        29 seconds ago      Up 28 seconds                   8080/tcp            determined_kilby
 7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   7 minutes ago       Exited (0) 6 minutes ago                            wonderful_cray
 
 # Stop the container
-root@ird-6-0:~# docker stop 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~ docker stop 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"        58 seconds ago      Exited (143) 2 seconds ago                          determined_kilby
 7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   8 minutes ago       Exited (0) 6 minutes ago                            wonderful_cray
 
 # Start the container again and re-attach to it
-root@ird-6-0:~# docker start -a 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~ docker start -a 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 25-Apr-2017 13:00:21.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
 25-Apr-2017 13:00:21.198 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
 25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
@@ -556,7 +556,7 @@ root@ird-6-0:~# docker start -a 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b1413
 25-Apr-2017 13:00:21.201 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
 ...
 
-root@ird-6-0:~# docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~ docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 25-Apr-2017 13:02:54.378 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
 25-Apr-2017 13:02:54.386 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
 25-Apr-2017 13:02:54.598 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
@@ -565,7 +565,7 @@ root@ird-6-0:~# docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f8988649
 ^Z
 [4]+  Stopped                 docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
-root@ird-6-0:~# docker ps
+root@ird-6-0:~ docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"   6 minutes ago       Up 2 minutes        8080/tcp            determined_kilby
 cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      Up 38 minutes                           flamboyant_agnesi
@@ -575,7 +575,7 @@ cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      
 
 * Outputs details in JSON array
 
-```ruby root@ird-6-0:~# docker inspect 4aba76e87bce 
+```ruby root@ird-6-0:~ docker inspect 4aba76e87bce 
 [
     {
         "Id": "4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16",
@@ -622,65 +622,6 @@ cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      
                 "Name": "no",
                 "MaximumRetryCount": 0
             },
-            "AutoRemove": false,
-            "VolumeDriver": "",
-            "VolumesFrom": null,
-            "CapAdd": null,
-            "CapDrop": null,
-            "Dns": [],
-            "DnsOptions": [],
-            "DnsSearch": [],
-            "ExtraHosts": null,
-            "GroupAdd": null,
-            "IpcMode": "",
-            "Cgroup": "",
-            "Links": null,
-            "OomScoreAdj": 0,
-            "PidMode": "",
-            "Privileged": false,
-            "PublishAllPorts": false,
-            "ReadonlyRootfs": false,
-            "SecurityOpt": null,
-            "UTSMode": "",
-            "UsernsMode": "",
-            "ShmSize": 67108864,
-            "Runtime": "runc",
-            "ConsoleSize": [
-                0,
-                0
-            ],
-            "Isolation": "",
-            "CpuShares": 0,
-            "Memory": 0,
-            "NanoCpus": 0,
-            "CgroupParent": "",
-            "BlkioWeight": 0,
-            "BlkioWeightDevice": null,
-            "BlkioDeviceReadBps": null,
-            "BlkioDeviceWriteBps": null,
-            "BlkioDeviceReadIOps": null,
-            "BlkioDeviceWriteIOps": null,
-            "CpuPeriod": 0,
-            "CpuQuota": 0,
-            "CpuRealtimePeriod": 0,
-            "CpuRealtimeRuntime": 0,
-            "CpusetCpus": "",
-            "CpusetMems": "",
-            "Devices": [],
-            "DeviceCgroupRules": null,
-            "DiskQuota": 0,
-            "KernelMemory": 0,
-            "MemoryReservation": 0,
-            "MemorySwap": 0,
-            "MemorySwappiness": -1,
-            "OomKillDisable": false,
-            "PidsLimit": 0,
-            "Ulimits": null,
-            "CpuCount": 0,
-            "CpuPercent": 0,
-            "IOMaximumIOps": 0,
-            "IOMaximumBandwidth": 0
-        },
         "GraphDriver": {
             "Data": null,
             "Name": "aufs"
@@ -768,17 +709,26 @@ cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      
     }
 ]
 
-root@ird-6-0:~# docker inspect --format='{{.Config}}' 4aba76e87bce 
+# Finding a specific property
+docker inspect <container name> | grep IPAddress
+````
+
+```ruby
+root@ird-6-0:~ docker inspect --format='{{.Config}}' 4aba76e87bce 
 {4aba76e87bce   false false false map[8080/tcp:{}] false false false [PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre JAVA_VERSION=8u121 JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1 CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1 CATALINA_HOME=/usr/local/tomcat TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib OPENSSL_VERSION=1.1.0e-1 GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23 TOMCAT_MAJOR=8 TOMCAT_VERSION=8.5.14 TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download&filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc] [catalina.sh run] <nil> true tomcat map[] /usr/local/tomcat [] false  [] map[]  <nil> []}
 
-root@ird-6-0:~# docker inspect --format='{{json .Config}}' 4aba76e87bce 
+root@ird-6-0:~ docker inspect --format='{{json .Config}}' 4aba76e87bce 
 {"Hostname":"4aba76e87bce","Domainname":"","User":"","AttachStdin":false,"AttachStdout":false,"AttachStderr":false,"ExposedPorts":{"8080/tcp":{}},"Tty":false,"OpenStdin":false,"StdinOnce":false,"Env":["PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre","JAVA_VERSION=8u121","JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1","CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1","CATALINA_HOME=/usr/local/tomcat","TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib","LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib","OPENSSL_VERSION=1.1.0e-1","GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23","TOMCAT_MAJOR=8","TOMCAT_VERSION=8.5.14","TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download\u0026filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz","TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc"],"Cmd":["catalina.sh","run"],"ArgsEscaped":true,"Image":"tomcat","Volumes":null,"WorkingDir":"/usr/local/tomcat","Entrypoint":null,"OnBuild":null,"Labels":{}}
 ```
 
-### to clean
+
+<a name="deleting-container"></a>
+##  Deleting containers `docker rm`
+
+`docker rm -f <container ID>`
 
 ```ruby
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"        17 minutes ago      Up 13 minutes                  8080/tcp            determined_kilby
 7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   24 minutes ago      Exited (0) 22 minutes ago                          wonderful_cray
@@ -787,18 +737,9 @@ f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   33 minutes ago 
 5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   33 minutes ago      Created                                            youthful_carson
 4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   34 minutes ago      Exited (0) 33 minutes ago                          compassionate_sammet
 385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   36 minutes ago      Exited (0) 35 minutes ago                          pedantic_hermann
-4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   36 minutes ago      Created                                            angry_mclean
-cfde79d01b56        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                                   flamboyant_agnesi
-bb5e2700e883        nginx               "nginx -g 'daemon ..."   About an hour ago   Exited (0) 17 minutes ago                          cranky_fermat
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   About an hour ago   Exited (0) About an hour ago                       wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   About an hour ago   Exited (0) About an hour ago                       vibrant_lichterman
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                       tender_shaw
-3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                         relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"     3 hours ago         Exited (0) 3 hours ago                             gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"                 3 hours ago         Exited (0) 3 hours ago                             wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     3 hours ago         Exited (0) 3 hours ago                             unruffled_bose
+4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   36 minutes ago      Created                                            
+
+# Delete all containers
 root@ird-6-0:~# docker rm -f $(docker ps -aq)
 4aba76e87bce
 7c3ff65d2d45
@@ -819,6 +760,7 @@ b60639a139f1
 c7f596997107
 8500fd529452
 2285688a10fd
+
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 root@ird-6-0:~# 
