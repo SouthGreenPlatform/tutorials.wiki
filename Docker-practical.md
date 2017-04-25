@@ -524,7 +524,1120 @@ root@ird-6-0:~# docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41a
 64 bytes from 127.0.0.1: icmp_seq=55 ttl=64 time=0.072 ms
 ^C
 root@ird-6-0:~#
+
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
+7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   6 minutes ago       Exited (0) 4 minutes ago                           wonderful_cray
+6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   14 minutes ago      Exited (0) 14 minutes ago                          quizzical_northcutt
+f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   15 minutes ago      Exited (0) 14 minutes ago                          adoring_dubinsky
+5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   15 minutes ago      Created                                            youthful_carson
+4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   16 minutes ago      Exited (0) 15 minutes ago                          compassionate_sammet
+385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 16 minutes ago                          pedantic_hermann
+4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   18 minutes ago      Created                                            angry_mclean
+cfde79d01b56        ubuntu:latest       "bash"                   31 minutes ago      Up 31 minutes                                      flamboyant_agnesi
+bb5e2700e883        nginx               "nginx -g 'daemon ..."   36 minutes ago      Exited (0) 8 minutes ago                           cranky_fermat
+6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   40 minutes ago      Exited (0) 39 minutes ago                          wizardly_noether
+73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   40 minutes ago      Exited (0) 39 minutes ago                          vibrant_lichterman
+d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                       tender_shaw
+3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                         relaxed_banach
+46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             amazing_franklin
+b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             frosty_darwin
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                             gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                             wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                             unruffled_bose
+root@ird-6-0:~# docker start -a bb5e2700e883
+^Z
+^Z
+^Croot@ird-6-0:~# docker run -d tomcat
+Unable to find image 'tomcat:latest' locally
+latest: Pulling from library/tomcat
+cd0a524342ef: Pull complete 
+e39c3ffe4133: Pull complete 
+aac3320edf40: Pull complete 
+4d9e109682f7: Pull complete 
+0a59efcf9553: Pull complete 
+919cc99a7dac: Pull complete 
+586ffe6f1b41: Pull complete 
+ad26c45ead5e: Pull complete 
+43fcb799397a: Pull complete 
+3cf960dd1d64: Pull complete 
+4dbf02149572: Pull complete 
+6777d7fe003b: Pull complete 
+2ae9b3d7f905: Pull complete 
+Digest: sha256:c62b7a6e8da2c07b60d96a0d606369634e901d54f4e9289cba9326f8e3609c8a
+Status: Downloaded newer image for tomcat:latest
+4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 12:59:07.495 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 12:59:07.503 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 12:59:07.505 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 12:59:07.518 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 12:59:07.801 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 12:59:07.848 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.852 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 12:59:07.863 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.867 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1305 ms
+25-Apr-2017 12:59:07.908 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 12:59:07.909 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.942 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+^Z
+[1]+  Stopped                 docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
+4aba76e87bce        tomcat              "catalina.sh run"        29 seconds ago      Up 28 seconds                   8080/tcp            determined_kilby
+7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   7 minutes ago       Exited (0) 6 minutes ago                            wonderful_cray
+6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   16 minutes ago      Exited (0) 15 minutes ago                           quizzical_northcutt
+f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   16 minutes ago      Exited (0) 15 minutes ago                           adoring_dubinsky
+5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   16 minutes ago      Created                                             youthful_carson
+4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 17 minutes ago                           compassionate_sammet
+385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   19 minutes ago      Exited (0) 18 minutes ago                           pedantic_hermann
+4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   19 minutes ago      Created                                             angry_mclean
+cfde79d01b56        ubuntu:latest       "bash"                   32 minutes ago      Up 32 minutes                                       flamboyant_agnesi
+bb5e2700e883        nginx               "nginx -g 'daemon ..."   38 minutes ago      Exited (0) About a minute ago                       cranky_fermat
+6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   41 minutes ago      Exited (0) 41 minutes ago                           wizardly_noether
+73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   42 minutes ago      Exited (0) 41 minutes ago                           vibrant_lichterman
+d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                        tender_shaw
+3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                          relaxed_banach
+46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              amazing_franklin
+b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              frosty_darwin
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                              wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              unruffled_bose
+root@ird-6-0:~# docker stop 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
+4aba76e87bce        tomcat              "catalina.sh run"        58 seconds ago      Exited (143) 2 seconds ago                          determined_kilby
+7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   8 minutes ago       Exited (0) 6 minutes ago                            wonderful_cray
+6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 16 minutes ago                           quizzical_northcutt
+f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 16 minutes ago                           adoring_dubinsky
+5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   17 minutes ago      Created                                             youthful_carson
+4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   18 minutes ago      Exited (0) 17 minutes ago                           compassionate_sammet
+385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   19 minutes ago      Exited (0) 19 minutes ago                           pedantic_hermann
+4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   20 minutes ago      Created                                             angry_mclean
+cfde79d01b56        ubuntu:latest       "bash"                   33 minutes ago      Up 33 minutes                                       flamboyant_agnesi
+bb5e2700e883        nginx               "nginx -g 'daemon ..."   39 minutes ago      Exited (0) About a minute ago                       cranky_fermat
+6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   42 minutes ago      Exited (0) 41 minutes ago                           wizardly_noether
+73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   42 minutes ago      Exited (0) 41 minutes ago                           vibrant_lichterman
+d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                        tender_shaw
+3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                          relaxed_banach
+46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              amazing_franklin
+b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                              frosty_darwin
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                              wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              unruffled_bose
+root@ird-6-0:~# docker start -a 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+25-Apr-2017 13:00:21.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.198 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 13:00:21.201 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 13:00:21.208 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 13:00:21.210 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 13:00:21.212 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 13:00:21.214 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:00:21.225 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:00:21.442 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:00:21.489 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.496 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:00:21.498 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.500 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1286 ms
+25-Apr-2017 13:00:21.576 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:00:21.577 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.628 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+
+^Croot@ird-6-0:~# docker start 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 12:59:07.495 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 12:59:07.503 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 12:59:07.505 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 12:59:07.518 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 12:59:07.801 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 12:59:07.848 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.852 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 12:59:07.863 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.867 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1305 ms
+25-Apr-2017 12:59:07.908 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 12:59:07.909 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.942 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+25-Apr-2017 13:00:21.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.198 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 13:00:21.201 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 13:00:21.208 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 13:00:21.210 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 13:00:21.212 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 13:00:21.214 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:00:21.225 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:00:21.442 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:00:21.489 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.496 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:00:21.498 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.500 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1286 ms
+25-Apr-2017 13:00:21.576 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:00:21.577 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.628 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+25-Apr-2017 13:02:54.363 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 13:02:54.368 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 13:02:54.371 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 13:02:54.373 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 13:02:54.374 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 13:02:54.374 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 13:02:54.378 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:02:54.386 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:02:54.598 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:02:54.629 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.637 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:02:54.641 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.642 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1280 ms
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:02:54.712 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+^C
+root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 12:59:07.495 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 12:59:07.503 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 12:59:07.505 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 12:59:07.518 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 12:59:07.801 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 12:59:07.848 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.852 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 12:59:07.863 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.867 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1305 ms
+25-Apr-2017 12:59:07.908 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 12:59:07.909 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.942 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+25-Apr-2017 13:00:21.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.198 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 13:00:21.201 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 13:00:21.208 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 13:00:21.210 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 13:00:21.212 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 13:00:21.214 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:00:21.225 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:00:21.442 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:00:21.489 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.496 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:00:21.498 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.500 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1286 ms
+25-Apr-2017 13:00:21.576 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:00:21.577 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.628 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+25-Apr-2017 13:02:54.363 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 13:02:54.368 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 13:02:54.371 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 13:02:54.373 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 13:02:54.374 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 13:02:54.374 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 13:02:54.378 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:02:54.386 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:02:54.598 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:02:54.629 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.637 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:02:54.641 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.642 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1280 ms
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:02:54.712 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+^Z
+[2]+  Stopped                 docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 12:59:07.495 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 12:59:07.496 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 12:59:07.497 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 12:59:07.498 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 12:59:07.501 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 12:59:07.503 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 12:59:07.504 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 12:59:07.505 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 12:59:07.506 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 12:59:07.518 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 12:59:07.801 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 12:59:07.848 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.852 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 12:59:07.863 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 12:59:07.867 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1305 ms
+25-Apr-2017 12:59:07.908 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 12:59:07.909 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 12:59:07.942 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+25-Apr-2017 13:00:21.193 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.198 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 13:00:21.201 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 13:00:21.208 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 13:00:21.210 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 13:00:21.212 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 13:00:21.214 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:00:21.225 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:00:21.442 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:00:21.489 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.496 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:00:21.498 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:00:21.500 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1286 ms
+25-Apr-2017 13:00:21.576 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:00:21.577 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:00:21.628 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+25-Apr-2017 13:02:54.363 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
+25-Apr-2017 13:02:54.368 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
+25-Apr-2017 13:02:54.369 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+25-Apr-2017 13:02:54.370 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+25-Apr-2017 13:02:54.371 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+25-Apr-2017 13:02:54.373 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+25-Apr-2017 13:02:54.374 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+25-Apr-2017 13:02:54.374 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+25-Apr-2017 13:02:54.376 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
+25-Apr-2017 13:02:54.377 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
+25-Apr-2017 13:02:54.378 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:02:54.386 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:02:54.598 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:02:54.629 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.637 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:02:54.641 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.642 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1280 ms
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:02:54.712 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+^Z
+[3]+  Stopped                 docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~# docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+25-Apr-2017 13:02:54.378 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+25-Apr-2017 13:02:54.386 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
+25-Apr-2017 13:02:54.598 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+25-Apr-2017 13:02:54.629 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.637 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
+25-Apr-2017 13:02:54.641 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+25-Apr-2017 13:02:54.642 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1280 ms
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
+25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
+25-Apr-2017 13:02:54.712 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
+^Z
+[4]+  Stopped                 docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+root@ird-6-0:~# docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+4aba76e87bce        tomcat              "catalina.sh run"   6 minutes ago       Up 2 minutes        8080/tcp            determined_kilby
+cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      Up 38 minutes                           flamboyant_agnesi
+3ab87f074a5e        ubuntu:latest       "bash"              2 hours ago         Up 2 hours                              relaxed_banach
+root@ird-6-0:~# docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+4aba76e87bce        tomcat              "catalina.sh run"   6 minutes ago       Up 2 minutes        8080/tcp            determined_kilby
+cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      Up 38 minutes                           flamboyant_agnesi
+3ab87f074a5e        ubuntu:latest       "bash"              2 hours ago         Up 2 hours                              relaxed_banach
+root@ird-6-0:~# docker inspect 4aba76e87bce 
+[
+    {
+        "Id": "4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16",
+        "Created": "2017-04-25T12:59:05.647558942Z",
+        "Path": "catalina.sh",
+        "Args": [
+            "run"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 5741,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2017-04-25T13:02:52.851230908Z",
+            "FinishedAt": "2017-04-25T13:00:50.479530312Z"
+        },
+        "Image": "sha256:1f6eab5f63d36f66115d723f85e3140b1b5068ffe3c66a5e83a727d836990394",
+        "ResolvConfPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/hostname",
+        "HostsPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/hosts",
+        "LogPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16-json.log",
+        "Name": "/determined_kilby",
+        "RestartCount": 0,
+        "Driver": "aufs",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": -1,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0
+        },
+        "GraphDriver": {
+            "Data": null,
+            "Name": "aufs"
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "4aba76e87bce",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre",
+                "JAVA_VERSION=8u121",
+                "JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1",
+                "CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1",
+                "CATALINA_HOME=/usr/local/tomcat",
+                "TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib",
+                "LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib",
+                "OPENSSL_VERSION=1.1.0e-1",
+                "GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23",
+                "TOMCAT_MAJOR=8",
+                "TOMCAT_VERSION=8.5.14",
+                "TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download&filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz",
+                "TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc"
+            ],
+            "Cmd": [
+                "catalina.sh",
+                "run"
+            ],
+            "ArgsEscaped": true,
+            "Image": "tomcat",
+            "Volumes": null,
+            "WorkingDir": "/usr/local/tomcat",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "1b773719eb15f8f5b6a2bee89e85847a926623a803528d1a94acd4f8078bb073",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {
+                "8080/tcp": null
+            },
+            "SandboxKey": "/var/run/docker/netns/1b773719eb15",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "2335e75f75c2f19dbc6f6a43c66dcd433789f511c84a45b911667e4c539d5e2e",
+            "Gateway": "172.17.0.1",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "172.17.0.3",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "MacAddress": "02:42:ac:11:00:03",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "bb54616150c984116cc181e8c7a34dee298c66dd1621e08901a603e0b5c6a042",
+                    "EndpointID": "2335e75f75c2f19dbc6f6a43c66dcd433789f511c84a45b911667e4c539d5e2e",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.3",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "02:42:ac:11:00:03"
+                }
+            }
+        }
+    }
+]
+root@ird-6-0:~# docker inspect 4aba76e87bce | grep "IPAddress
+> "
+[
+    {
+        "Id": "4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16",
+        "Created": "2017-04-25T12:59:05.647558942Z",
+        "Path": "catalina.sh",
+        "Args": [
+            "run"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 5741,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2017-04-25T13:02:52.851230908Z",
+            "FinishedAt": "2017-04-25T13:00:50.479530312Z"
+        },
+        "Image": "sha256:1f6eab5f63d36f66115d723f85e3140b1b5068ffe3c66a5e83a727d836990394",
+        "ResolvConfPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/hostname",
+        "HostsPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/hosts",
+        "LogPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16-json.log",
+        "Name": "/determined_kilby",
+        "RestartCount": 0,
+        "Driver": "aufs",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": -1,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0
+        },
+        "GraphDriver": {
+            "Data": null,
+            "Name": "aufs"
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "4aba76e87bce",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre",
+                "JAVA_VERSION=8u121",
+                "JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1",
+                "CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1",
+                "CATALINA_HOME=/usr/local/tomcat",
+                "TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib",
+                "LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib",
+                "OPENSSL_VERSION=1.1.0e-1",
+                "GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23",
+                "TOMCAT_MAJOR=8",
+                "TOMCAT_VERSION=8.5.14",
+                "TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download&filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz",
+                "TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc"
+            ],
+            "Cmd": [
+                "catalina.sh",
+                "run"
+            ],
+            "ArgsEscaped": true,
+            "Image": "tomcat",
+            "Volumes": null,
+            "WorkingDir": "/usr/local/tomcat",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "1b773719eb15f8f5b6a2bee89e85847a926623a803528d1a94acd4f8078bb073",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {
+                "8080/tcp": null
+            },
+            "SandboxKey": "/var/run/docker/netns/1b773719eb15",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "2335e75f75c2f19dbc6f6a43c66dcd433789f511c84a45b911667e4c539d5e2e",
+            "Gateway": "172.17.0.1",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "172.17.0.3",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "MacAddress": "02:42:ac:11:00:03",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "bb54616150c984116cc181e8c7a34dee298c66dd1621e08901a603e0b5c6a042",
+                    "EndpointID": "2335e75f75c2f19dbc6f6a43c66dcd433789f511c84a45b911667e4c539d5e2e",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.3",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "02:42:ac:11:00:03"
+                }
+            }
+        }
+    }
+]
+root@ird-6-0:~#
 ```
+```ruby root@ird-6-0:~# docker inspect  4aba76e87bce 
+[
+    {
+        "Id": "4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16",
+        "Created": "2017-04-25T12:59:05.647558942Z",
+        "Path": "catalina.sh",
+        "Args": [
+            "run"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 5741,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2017-04-25T13:02:52.851230908Z",
+            "FinishedAt": "2017-04-25T13:00:50.479530312Z"
+        },
+        "Image": "sha256:1f6eab5f63d36f66115d723f85e3140b1b5068ffe3c66a5e83a727d836990394",
+        "ResolvConfPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/hostname",
+        "HostsPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/hosts",
+        "LogPath": "/var/lib/docker/containers/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16/4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16-json.log",
+        "Name": "/determined_kilby",
+        "RestartCount": 0,
+        "Driver": "aufs",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": -1,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0
+        },
+        "GraphDriver": {
+            "Data": null,
+            "Name": "aufs"
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "4aba76e87bce",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre",
+                "JAVA_VERSION=8u121",
+                "JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1",
+                "CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1",
+                "CATALINA_HOME=/usr/local/tomcat",
+                "TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib",
+                "LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib",
+                "OPENSSL_VERSION=1.1.0e-1",
+                "GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23",
+                "TOMCAT_MAJOR=8",
+                "TOMCAT_VERSION=8.5.14",
+                "TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download&filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz",
+                "TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc"
+            ],
+            "Cmd": [
+                "catalina.sh",
+                "run"
+            ],
+            "ArgsEscaped": true,
+            "Image": "tomcat",
+            "Volumes": null,
+            "WorkingDir": "/usr/local/tomcat",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "1b773719eb15f8f5b6a2bee89e85847a926623a803528d1a94acd4f8078bb073",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {
+                "8080/tcp": null
+            },
+            "SandboxKey": "/var/run/docker/netns/1b773719eb15",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "2335e75f75c2f19dbc6f6a43c66dcd433789f511c84a45b911667e4c539d5e2e",
+            "Gateway": "172.17.0.1",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "172.17.0.3",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "MacAddress": "02:42:ac:11:00:03",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "bb54616150c984116cc181e8c7a34dee298c66dd1621e08901a603e0b5c6a042",
+                    "EndpointID": "2335e75f75c2f19dbc6f6a43c66dcd433789f511c84a45b911667e4c539d5e2e",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.3",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "02:42:ac:11:00:03"
+                }
+            }
+        }
+    }
+]
+root@ird-6-0:~# docker inspect --format='{{json.State}}' 4aba76e87bce 
+
+Template parsing error: template: :1:2: executing "" at <json>: wrong number of args for json: want 1 got 0
+root@ird-6-0:~# docker inspect --format='{{json.State.pid}}' 4aba76e87bce 
+
+Template parsing error: template: :1:2: executing "" at <json>: wrong number of args for json: want 1 got 0
+root@ird-6-0:~# docker inspect --format='{{json .Config}}' 4aba76e87bce 
+{"Hostname":"4aba76e87bce","Domainname":"","User":"","AttachStdin":false,"AttachStdout":false,"AttachStderr":false,"ExposedPorts":{"8080/tcp":{}},"Tty":false,"OpenStdin":false,"StdinOnce":false,"Env":["PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre","JAVA_VERSION=8u121","JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1","CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1","CATALINA_HOME=/usr/local/tomcat","TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib","LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib","OPENSSL_VERSION=1.1.0e-1","GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23","TOMCAT_MAJOR=8","TOMCAT_VERSION=8.5.14","TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download\u0026filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz","TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc"],"Cmd":["catalina.sh","run"],"ArgsEscaped":true,"Image":"tomcat","Volumes":null,"WorkingDir":"/usr/local/tomcat","Entrypoint":null,"OnBuild":null,"Labels":{}}
+root@ird-6-0:~# docker inspect --format='{{.Config}}' 4aba76e87bce 
+{4aba76e87bce   false false false map[8080/tcp:{}] false false false [PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre JAVA_VERSION=8u121 JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1 CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1 CATALINA_HOME=/usr/local/tomcat TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib OPENSSL_VERSION=1.1.0e-1 GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23 TOMCAT_MAJOR=8 TOMCAT_VERSION=8.5.14 TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download&filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc] [catalina.sh run] <nil> true tomcat map[] /usr/local/tomcat [] false  [] map[]  <nil> []}
+root@ird-6-0:~# 
+root@ird-6-0:~# 
+root@ird-6-0:~# 
+root@ird-6-0:~# docker inspect --format='{{.Config}}' 4aba76e87bce 
+{4aba76e87bce   false false false map[8080/tcp:{}] false false false [PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre JAVA_VERSION=8u121 JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1 CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1 CATALINA_HOME=/usr/local/tomcat TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib OPENSSL_VERSION=1.1.0e-1 GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23 TOMCAT_MAJOR=8 TOMCAT_VERSION=8.5.14 TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download&filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc] [catalina.sh run] <nil> true tomcat map[] /usr/local/tomcat [] false  [] map[]  <nil> []}
+root@ird-6-0:~# 
+root@ird-6-0:~# 
+root@ird-6-0:~# 
+root@ird-6-0:~# 
+root@ird-6-0:~# docker inspect --format='{{json .Config}}' 4aba76e87bce 
+{"Hostname":"4aba76e87bce","Domainname":"","User":"","AttachStdin":false,"AttachStdout":false,"AttachStderr":false,"ExposedPorts":{"8080/tcp":{}},"Tty":false,"OpenStdin":false,"StdinOnce":false,"Env":["PATH=/usr/local/tomcat/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre","JAVA_VERSION=8u121","JAVA_DEBIAN_VERSION=8u121-b13-1~bpo8+1","CA_CERTIFICATES_JAVA_VERSION=20161107~bpo8+1","CATALINA_HOME=/usr/local/tomcat","TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib","LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib","OPENSSL_VERSION=1.1.0e-1","GPG_KEYS=05AB33110949707C93A279E3D3EFE6B686867BA6 07E48665A34DCAFAE522E5E6266191C37C037D42 47309207D818FFD8DCD3F83F1931D684307A10A5 541FBE7D8F78B25E055DDEE13C370389288584E7 61B832AC2F1C5A90F0F9B00A1C506407564C17A3 713DA88BE50911535FE716F5208B0AB1D63011C7 79F7026C690BAA50B92CD8B66A3AD3F4F22C4FED 9BA44C2621385CB966EBA586F72C284D731FABEE A27677289986DB50844682F8ACB77FC2E86E29AC A9C5DF4D22E99998D9875A5110C01C5A2F6059E7 DCFD35E0BF8CA7344752DE8B6FB21E8933C60243 F3A04C595DB5B6A5F1ECA43E3B7BBB100D811BBE F7DA48BB64BCB84ECBA7EE6935CD23C10D498E23","TOMCAT_MAJOR=8","TOMCAT_VERSION=8.5.14","TOMCAT_TGZ_URL=https://www.apache.org/dyn/closer.cgi?action=download\u0026filename=tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz","TOMCAT_ASC_URL=https://www.apache.org/dist/tomcat/tomcat-8/v8.5.14/bin/apache-tomcat-8.5.14.tar.gz.asc"],"Cmd":["catalina.sh","run"],"ArgsEscaped":true,"Image":"tomcat","Volumes":null,"WorkingDir":"/usr/local/tomcat","Entrypoint":null,"OnBuild":null,"Labels":{}}
+```
+
+### to clean
+
+```ruby
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
+4aba76e87bce        tomcat              "catalina.sh run"        17 minutes ago      Up 13 minutes                  8080/tcp            determined_kilby
+7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   24 minutes ago      Exited (0) 22 minutes ago                          wonderful_cray
+6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   33 minutes ago      Exited (0) 32 minutes ago                          quizzical_northcutt
+f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   33 minutes ago      Exited (0) 32 minutes ago                          adoring_dubinsky
+5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   33 minutes ago      Created                                            youthful_carson
+4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   34 minutes ago      Exited (0) 33 minutes ago                          compassionate_sammet
+385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   36 minutes ago      Exited (0) 35 minutes ago                          pedantic_hermann
+4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   36 minutes ago      Created                                            angry_mclean
+cfde79d01b56        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                                   flamboyant_agnesi
+bb5e2700e883        nginx               "nginx -g 'daemon ..."   About an hour ago   Exited (0) 17 minutes ago                          cranky_fermat
+6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   About an hour ago   Exited (0) About an hour ago                       wizardly_noether
+73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   About an hour ago   Exited (0) About an hour ago                       vibrant_lichterman
+d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                       tender_shaw
+3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                         relaxed_banach
+46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             amazing_franklin
+b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             frosty_darwin
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"     3 hours ago         Exited (0) 3 hours ago                             gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"                 3 hours ago         Exited (0) 3 hours ago                             wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     3 hours ago         Exited (0) 3 hours ago                             unruffled_bose
+root@ird-6-0:~# docker rm -f $(docker ps -aq)
+4aba76e87bce
+7c3ff65d2d45
+6eab29ee4ca0
+f52b385dc1b5
+5f3934ef5c97
+4fab6f1e4d59
+385307d90b44
+4b8f17028ed9
+cfde79d01b56
+bb5e2700e883
+6d17a98cace1
+73e9f15a3481
+d9fb65e39bbd
+3ab87f074a5e
+46341dc98559
+b60639a139f1
+c7f596997107
+8500fd529452
+2285688a10fd
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+root@ird-6-0:~# 
+
+docker ps --filter='status=exited'
+docker rm <container-id>
+docker rm $(docker ps -ql) #running
+#Delete all stopped containers 
+docker rm $(docker ps -aq)
+
+docker prune
+````
+
 http:/ip:32769
 ## Url
 
