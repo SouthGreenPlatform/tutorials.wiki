@@ -4,6 +4,13 @@
 ### build 
 * developer workflows -> production et compilation image (DEV)
 * outil : Docker toolbox
+> pour Mac et windows (pas demon natif comme sous linux), permet de faire tourner le demon docker qui va tourner dans une machine virtuelle linux (virtual box) <-> engine docker
+> * Docker Engine
+> * Docker Compose
+> * Docker Swarm (partie cluster)
+> * Docker Client 
+> * Kitematic : outil graphique  - pas interessant  
+
 
 ### ship 
 * registry services: transport et stockage des images produites pendant la phase de dev
@@ -15,37 +22,21 @@ avec interface (commerciale)
 > ** Docker Registry open source ** 
 version gratuite sans interface
 
-### run en envt dev ou prod : gestion des dockers
-* ** docker cloud ** (plateforme en ligne payante ) qui permet de deployer les conteners crées
-* ** docker Universal Control Plane ** / Docker data center
-
-> toutes ces couches s appuient sur le Docker Engine
-
-
-===> mettre image
-
-* Docker Toolbox
-> pour Mac et windows (pas demon natif comme sous linux), permet de faire tourner le demon docker qui va tourner dans une machine virtuelle linux (virtual box) <-> engine docker
-
-> * Docker Engine
-> * Docker Compose
-> * Docker Swarm (partie cluster)
-> * Docker Client 
-> * Kitematic : outil graphique  - pas interessant  
-
-
-* Docker Ship
-
 > stocke image sous cloud ou sur son propre réseau/registry
 > partie commerciale 
 --> interface web 
 --> gestion utilisateur avec accès 
 
-* Docker Run
+
+### run en envt dev ou prod : gestion des dockers
+* ** docker cloud ** (plateforme en ligne payante ) qui permet de deployer les conteners crées
+* ** docker Universal Control Plane ** / Docker data center
 > deploiement sur cloud, vm ou hybrides
 
+Rq : toutes ces couches s appuient sur le Docker Engine
 
 
+===> mettre image
 
 
 ***
