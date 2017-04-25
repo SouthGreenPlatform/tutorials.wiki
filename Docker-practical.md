@@ -21,6 +21,7 @@ using a Docker client on ubuntu 16.03
 - [Displays the entire log output from the time the container was created `docker logs`](#displaying-log)
 - [Starting a container `docker start` ](#starting-container)
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
+- [Displaying all the details about a container ](#inspecting-container)
 
 
 <!-- /TOC -->
@@ -497,9 +498,6 @@ root@ird-6-0:~
 
 `docker start -a <container ID>`
 
-
-
-
 <a name="stopping-container"></a>
 ##  Stopping a container `docker stop` or `docker kill`
 
@@ -557,26 +555,6 @@ root@ird-6-0:~# docker start -a 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b1413
 25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
 25-Apr-2017 13:00:21.201 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
 ...
-25-Apr-2017 13:00:21.496 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
-25-Apr-2017 13:00:21.498 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
-25-Apr-2017 13:00:21.500 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1286 ms
-25-Apr-2017 13:00:21.576 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
-25-Apr-2017 13:00:21.577 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
-25-Apr-2017 13:00:21.628 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
-
-root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
-25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
-25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
-...
-25-Apr-2017 13:02:54.637 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
-25-Apr-2017 13:02:54.641 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
-25-Apr-2017 13:02:54.642 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1280 ms
-25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
-25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
-25-Apr-2017 13:02:54.712 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
-^Z
-[3]+  Stopped                 docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
-
 
 root@ird-6-0:~# docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 25-Apr-2017 13:02:54.378 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
@@ -584,27 +562,16 @@ root@ird-6-0:~# docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f8988649
 25-Apr-2017 13:02:54.598 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
 25-Apr-2017 13:02:54.629 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
 25-Apr-2017 13:02:54.637 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
-25-Apr-2017 13:02:54.641 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
-25-Apr-2017 13:02:54.642 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1280 ms
-25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service Catalina
-25-Apr-2017 13:02:54.681 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet Engine: Apache Tomcat/8.5.14
-25-Apr-2017 13:02:54.712 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
 ^Z
 [4]+  Stopped                 docker logs --tail 10 -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 
-
 root@ird-6-0:~# docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"   6 minutes ago       Up 2 minutes        8080/tcp            determined_kilby
 cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      Up 38 minutes                           flamboyant_agnesi
-3ab87f074a5e        ubuntu:latest       "bash"              2 hours ago         Up 2 hours                              relaxed_banach
-root@ird-6-0:~# docker ps
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-4aba76e87bce        tomcat              "catalina.sh run"   6 minutes ago       Up 2 minutes        8080/tcp            determined_kilby
-cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      Up 38 minutes                           flamboyant_agnesi
-3ab87f074a5e        ubuntu:latest       "bash"              2 hours ago         Up 2 hours                              relaxed_banach
-
 ```
+<a name="inspecting-container"></a>
+##  Displaying all the details about a container `docker inspect`
 
 ```ruby root@ird-6-0:~# docker inspect  4aba76e87bce 
 [
