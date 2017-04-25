@@ -135,7 +135,7 @@ root@ird-6-0:~ docker run ubuntu:14.04 ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 10:44 ?        00:00:00 ps -ef
 ```
-Notice the much faster execution tim e compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
+Notice the much faster execution time compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
 
 <a name="listing-containers"></a>
 ## Listing containers `docker ps`
@@ -158,14 +158,15 @@ root@ird-6-0:~#
 ```
 
 <a name="containers-with-terminal"></a>
-## Container with terminal `docher run -i -t`
+## Container with terminal `docker run -i -t`
 
 * to create a container with terminal
-> -i to connect to STDIN
-> -t flag specifies to get a pseudo-terminal
+`-i` to connect to STDIN on the container
+`-t` to get a pseudo-terminal
+Note: You need to run a terminal process as your command (e.g. bash)
 
 ```ruby
-root@ird-6-0:~# docker run -i -t ubuntu:latest bash
+root@ird-6-0:~ docker run -i -t ubuntu:latest bash
 Unable to find image 'ubuntu:latest' locally
 latest: Pulling from library/ubuntu
 aafe6b5e13de: Pull complete 
@@ -178,6 +179,12 @@ Status: Downloaded newer image for ubuntu:latest
 root@b60639a139f1:/# touch test
 root@b60639a139f1:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
+````
+
+* to exit the terminal 
+> to quit the terminal and return to your host terminal : `exit`
+
+```ruby
 root@b60639a139f1:/# exit
 exit
 
@@ -185,10 +192,8 @@ root@ird-6-0:~# docker run -i -t ubuntu:latest bash
 root@46341dc98559:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
 root@46341dc98559:/# exit
-````
+```
 
-* to exit the terminal 
-> to quit the terminal and return to your host terminal : `exit`
 > To exit the terminal without a shutdown, hit CTRL + P + Q together
 
 ### docker ps command
