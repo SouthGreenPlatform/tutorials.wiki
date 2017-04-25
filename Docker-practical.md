@@ -17,7 +17,6 @@ using a Docker client on ubuntu 16.03
 <!-- /TOC -->
 
 ***
-
 <a name="checking-client-version"></a>
 ###  Checking Client and Daemon version `docker version`
 
@@ -43,8 +42,6 @@ Server:
 
 <a name="searching-for-images"></a>
 ###  Searching for images `docker search`
-
-docker search
 
 ```ruby
 root@ird-6-0:~# docker search java
@@ -76,7 +73,7 @@ esycat/java            Oracle Java 8 on Ubuntu LTS                     0        
 axeclbr/java           Java on Alpinelinux in Docker.                  0                    [OK]
 ```
 
-### Displays images installed locally
+### Displays Local Images `docker images`
 
 ```ruby
 root@ird-6-0:~# docker images
@@ -84,8 +81,9 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 ```
 
 
-### Pulling images
+### Pulling images `docker pull`
 
+* To download an image from Docker Hub 
 ```ruby
 root@ird-6-0:~# docker pull ubuntu / ubuntu:12.04
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
