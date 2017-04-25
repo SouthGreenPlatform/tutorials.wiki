@@ -77,11 +77,6 @@ image
 <a name="module4-image"></a>
 ##  Module 3 : Introduction image
 
-### Docker Engine
-<a name="sample-from-vcf-gatk"></a>
-## blablabla
-
-#### blabla
 
 
 <a name="practical"></a>
@@ -94,8 +89,23 @@ ubuntu 16.03
 Run
 
 ```ruby
-docker version
-Version 1.12
+root@ird-6-0:~# docker version
+Client:
+ Version:      17.04.0-ce
+ API version:  1.28
+ Go version:   go1.7.5
+ Git commit:   4845c56
+ Built:        Mon Apr  3 18:07:42 2017
+ OS/Arch:      linux/amd64
+
+Server:
+ Version:      17.04.0-ce
+ API version:  1.28 (minimum version 1.12)
+ Go version:   go1.7.5
+ Git commit:   4845c56
+ Built:        Mon Apr  3 18:07:42 2017
+ OS/Arch:      linux/amd64
+ Experimental: false
 ```
 
 ###  Searching for images
@@ -103,6 +113,39 @@ Version 1.12
 docker search
 
 ```ruby
-docker search java
-Version 1.12
+root@ird-6-0:~# docker search java
+NAME                   DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
+java                   Java is a concurrent, class-based, and obj...   1351      [OK]       
+anapsix/alpine-java    Oracle Java 8 (and 7) with GLIBC 2.23 over...   203                  [OK]
+isuper/java-oracle     This repository contains all java releases...   53                   [OK]
+lwieske/java-8         Oracle Java 8 Container - Full + Slim - Ba...   33                   [OK]
+nimmis/java-centos     This is docker images of CentOS 7 with dif...   25                   [OK]
+ibmjava                Official IBM® SDK, Java™ Technology Editio...   24        [OK]       
+nimmis/alpine-java     This is docker images of Alpine 3.5 with d...   10                   [OK]
+nimmis/java            This is docker images of Ubuntu 14.04 LTS ...   10                   [OK]
+1science/java          Java Docker images based on Alpine Linux        6                    [OK]
+cardcorp/r-java        Minimal R environment with Java for hadoop...   6                    [OK]
+andreluiznsilva/java   Docker images for java applications             4                    [OK]
+blacklabelops/java     Oracle Java Base Images. Alpine and CentOS...   4                    [OK]
+frekele/java           docker run --rm --name java frekele/java        4                    [OK]
+tsuru/java             Image for the Java (OpenJDK) platform in t...   1                    [OK]
+dwolla/java            Dwolla’s custom Java image                      1                    [OK]
+beevelop/java          Personal Java image based on Ubuntu 15.10 ...   1                    [OK]
+infotechsoft/java      Java on CentOS                                  0                    [OK]
+konstruktoid/java      Java base image                                 0                    [OK]
+instructure/java       A java base image based on instructure/core     0                    [OK]
+synopsis/java          Docker image with Java                          0                    [OK]
+anduin/java            Anduin Java base image                          0                    [OK]
+vicamo/java                                                            0                    [OK]
+bigtruedata/java       Base image for java applications                0                    [OK]
+esycat/java            Oracle Java 8 on Ubuntu LTS                     0                    [OK]
+axeclbr/java           Java on Alpinelinux in Docker.                  0                    [OK]
 ```
+
+
+
+### Docker Engine
+<a name="sample-from-vcf-gatk"></a>
+## blablabla
+
+#### blabla
