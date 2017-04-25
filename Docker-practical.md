@@ -378,8 +378,149 @@ systemd(1)─┬─accounts-daemon(1263)─┬─{gdbus}(1293)
            │                │                        ├─{docker-containe}(1596)
            │                │                        ├─{docker-containe}(2987)
            │                │                        └─{docker-containe}(3406)
+
+retourne dans ton container pas fermé
+root@ird-6-0:~# docker exec -i -t 3ab87f074a5e bash
+root@3ab87f074a5e:/# ls
+bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 ```
 
+ruby```
+
+docker stop
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS                          PORTS                                           NAMES
+6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   About a minute ago   Exited (0) 45 seconds ago                                                       quizzical_northcutt
+f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   About a minute ago   Exited (0) 51 seconds ago                                                       adoring_dubinsky
+5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   About a minute ago   Created                                                                         youthful_carson
+4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   2 minutes ago        Exited (0) About a minute ago                                                   compassionate_sammet
+385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   4 minutes ago        Exited (0) 3 minutes ago                                                        pedantic_hermann
+4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   4 minutes ago        Created                                                                         angry_mclean
+cfde79d01b56        ubuntu:latest       "bash"                   17 minutes ago       Up 17 minutes                                                                   flamboyant_agnesi
+bb5e2700e883        nginx               "nginx -g 'daemon ..."   23 minutes ago       Up 23 minutes                   0.0.0.0:32769->80/tcp, 0.0.0.0:32768->443/tcp   cranky_fermat
+6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   26 minutes ago       Exited (0) 25 minutes ago                                                       wizardly_noether
+73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   27 minutes ago       Exited (0) 26 minutes ago                                                       vibrant_lichterman
+d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     36 minutes ago       Exited (0) 36 minutes ago                                                       tender_shaw
+3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago          Up 2 hours                                                                      relaxed_banach
+46341dc98559        ubuntu:latest       "bash"                   2 hours ago          Exited (0) 2 hours ago                                                          amazing_franklin
+b60639a139f1        ubuntu:latest       "bash"                   2 hours ago          Exited (0) 2 hours ago                                                          frosty_darwin
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago          Exited (0) 2 hours ago                                                          gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago          Exited (0) 2 hours ago                                                          wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago          Exited (0) 2 hours ago                                                          unruffled_bose
+
+root@ird-6-0:~# docker exec -i -t 3ab87f074a5e bash
+root@3ab87f074a5e:/# ls
+bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
+root@3ab87f074a5e:/# exit
+exit
+
+root@ird-6-0:~# docker stop bb5e2700e883
+bb5e2700e883
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
+6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   6 minutes ago       Exited (0) 5 minutes ago                        quizzical_northcutt
+f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   6 minutes ago       Exited (0) 5 minutes ago                        adoring_dubinsky
+5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   6 minutes ago       Created                                         youthful_carson
+4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   7 minutes ago       Exited (0) 6 minutes ago                        compassionate_sammet
+385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   8 minutes ago       Exited (0) 8 minutes ago                        pedantic_hermann
+4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   9 minutes ago       Created                                         angry_mclean
+cfde79d01b56        ubuntu:latest       "bash"                   22 minutes ago      Up 22 minutes                                   flamboyant_agnesi
+bb5e2700e883        nginx               "nginx -g 'daemon ..."   28 minutes ago      Exited (0) 5 seconds ago                        cranky_fermat
+6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   31 minutes ago      Exited (0) 30 minutes ago                       wizardly_noether
+73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   31 minutes ago      Exited (0) 30 minutes ago                       vibrant_lichterman
+d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     40 minutes ago      Exited (0) 40 minutes ago                       tender_shaw
+3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                      relaxed_banach
+46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                          amazing_franklin
+b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                          frosty_darwin
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                          gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                          wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                          unruffled_bose
+root@ird-6-0:~# 
+
+```
+#Inspecting container logs
+
+```ruby
+root@ird-6-0:~# docker run -d ubuntu:14.04 ping 127.0.0.1 -c 100
+7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
+root@ird-6-0:~# docker logs 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.081 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.114 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.070 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.075 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.295 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.064 ms
+64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=0.054 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.076 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.060 ms
+64 bytes from 127.0.0.1: icmp_seq=11 ttl=64 time=0.079 ms
+64 bytes from 127.0.0.1: icmp_seq=12 ttl=64 time=0.079 ms
+64 bytes from 127.0.0.1: icmp_seq=13 ttl=64 time=0.084 ms
+64 bytes from 127.0.0.1: icmp_seq=14 ttl=64 time=0.138 ms
+64 bytes from 127.0.0.1: icmp_seq=15 ttl=64 time=0.085 ms
+root@ird-6-0:~# docker logs -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.081 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.114 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.070 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.075 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.295 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.064 ms
+64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=0.054 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.076 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.060 ms
+64 bytes from 127.0.0.1: icmp_seq=11 ttl=64 time=0.079 ms
+64 bytes from 127.0.0.1: icmp_seq=12 ttl=64 time=0.079 ms
+64 bytes from 127.0.0.1: icmp_seq=13 ttl=64 time=0.084 ms
+64 bytes from 127.0.0.1: icmp_seq=14 ttl=64 time=0.138 ms
+64 bytes from 127.0.0.1: icmp_seq=15 ttl=64 time=0.085 ms
+64 bytes from 127.0.0.1: icmp_seq=16 ttl=64 time=0.086 ms
+64 bytes from 127.0.0.1: icmp_seq=17 ttl=64 time=0.078 ms
+64 bytes from 127.0.0.1: icmp_seq=18 ttl=64 time=0.086 ms
+64 bytes from 127.0.0.1: icmp_seq=19 ttl=64 time=0.066 ms
+64 bytes from 127.0.0.1: icmp_seq=20 ttl=64 time=0.060 ms
+64 bytes from 127.0.0.1: icmp_seq=21 ttl=64 time=0.079 ms
+64 bytes from 127.0.0.1: icmp_seq=22 ttl=64 time=0.068 ms
+64 bytes from 127.0.0.1: icmp_seq=23 ttl=64 time=0.063 ms
+64 bytes from 127.0.0.1: icmp_seq=24 ttl=64 time=0.078 ms
+64 bytes from 127.0.0.1: icmp_seq=25 ttl=64 time=0.049 ms
+64 bytes from 127.0.0.1: icmp_seq=26 ttl=64 time=0.069 ms
+64 bytes from 127.0.0.1: icmp_seq=27 ttl=64 time=0.067 ms
+64 bytes from 127.0.0.1: icmp_seq=28 ttl=64 time=0.049 ms
+64 bytes from 127.0.0.1: icmp_seq=29 ttl=64 time=0.058 ms
+64 bytes from 127.0.0.1: icmp_seq=30 ttl=64 time=0.082 ms
+64 bytes from 127.0.0.1: icmp_seq=31 ttl=64 time=0.079 ms
+64 bytes from 127.0.0.1: icmp_seq=32 ttl=64 time=0.079 ms
+64 bytes from 127.0.0.1: icmp_seq=33 ttl=64 time=0.056 ms
+64 bytes from 127.0.0.1: icmp_seq=34 ttl=64 time=0.082 ms
+^C
+root@ird-6-0:~# docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
+64 bytes from 127.0.0.1: icmp_seq=36 ttl=64 time=0.086 ms
+64 bytes from 127.0.0.1: icmp_seq=37 ttl=64 time=0.077 ms
+64 bytes from 127.0.0.1: icmp_seq=38 ttl=64 time=0.053 ms
+64 bytes from 127.0.0.1: icmp_seq=39 ttl=64 time=0.067 ms
+64 bytes from 127.0.0.1: icmp_seq=40 ttl=64 time=0.056 ms
+64 bytes from 127.0.0.1: icmp_seq=41 ttl=64 time=0.066 ms
+64 bytes from 127.0.0.1: icmp_seq=42 ttl=64 time=0.069 ms
+64 bytes from 127.0.0.1: icmp_seq=43 ttl=64 time=0.067 ms
+64 bytes from 127.0.0.1: icmp_seq=44 ttl=64 time=0.100 ms
+64 bytes from 127.0.0.1: icmp_seq=45 ttl=64 time=0.084 ms
+64 bytes from 127.0.0.1: icmp_seq=46 ttl=64 time=0.067 ms
+64 bytes from 127.0.0.1: icmp_seq=47 ttl=64 time=0.095 ms
+64 bytes from 127.0.0.1: icmp_seq=48 ttl=64 time=0.545 ms
+64 bytes from 127.0.0.1: icmp_seq=49 ttl=64 time=0.075 ms
+64 bytes from 127.0.0.1: icmp_seq=50 ttl=64 time=0.055 ms
+^A64 bytes from 127.0.0.1: icmp_seq=51 ttl=64 time=0.064 ms
+^A64 bytes from 127.0.0.1: icmp_seq=52 ttl=64 time=0.073 ms
+64 bytes from 127.0.0.1: icmp_seq=53 ttl=64 time=0.068 ms
+64 bytes from 127.0.0.1: icmp_seq=54 ttl=64 time=0.087 ms
+64 bytes from 127.0.0.1: icmp_seq=55 ttl=64 time=0.072 ms
+^C
+root@ird-6-0:~#
+```
 http:/ip:32769
 ## Url
 
