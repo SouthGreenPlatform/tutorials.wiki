@@ -134,10 +134,10 @@ root@ird-6-0:~ docker run ubuntu:14.04 ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 10:44 ?        00:00:00 ps -ef
 ```
-Notice the much faster execution time compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
+###### Notice the much faster execution time compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
 
 
-### Run a container with terminal `docker run -i -t`
+Run a container with terminal `docker run -i -t`
 
 to create a container with terminal
 * `-i` to connect to STDIN on the container
