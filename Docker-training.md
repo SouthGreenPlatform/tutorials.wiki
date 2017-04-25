@@ -1,33 +1,4 @@
-![](http://www.southgreen.fr/sites/southgreen.fr/themes/southgreen/logo.png)
 
-***
-
-### Description 
-
-This page describes ...
-
-We need, in this tutorial:
-* 
-*
-
-### Author(s)
-
-| Authors  | Christine Tranchant-Dubreuil  | 
-| :------------- | :------------- |
-| Research Unit | UMR DIADE   |  
-| Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
-
-### Keywords 
- `Docker 1.12`
-Version 1.13 -> 17.03
-
-### Files format
-
-
-### Date 
-25/04/2017
-
-***
 
 ## Summary
 
@@ -45,17 +16,17 @@ Version 1.13 -> 17.03
 <a name="module1-intro"></a>
 ##  Module 1 : Introduction Docker 
 
-#### build / developer workflows -> production et compilation image (DEV)
+### build / developer workflows -> production et compilation image (DEV)
 outil : Docker toolbox
 
-#### ship / registry services: trancsport et stockage image
+### ship / registry services: trancsport et stockage image
 stockage images produites pendant la phase de dev
 outil : 
-* ** Docker Hub ** <=> "github" docker = plateforme mutualisée en ligne de reference https://hub.docker.com/
+## Docker Hub ** <=> "github" docker = plateforme mutualisée en ligne de reference https://hub.docker.com/
 * ** Docker Trusted Registry ** avec interface (commerciale)
 * ** Docker Registry open source ** version gratuite sans interface
 
-#### run en envt dev ou prod : gestion des dockers
+### run en envt dev ou prod : gestion des dockers
 * ** docker cloud ** (plateforme en ligne payante ) qui permet de deployer les conteners crées
 * ** docker Universal Control Plane ** / Docker data center
 
