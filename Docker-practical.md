@@ -249,22 +249,17 @@ c7f596997107
 #### Viewing the last container that was started docker ps -l
 
 ```ruby
-root@ird-6-0:~ docker ps -l
+root@ird-6-0:~ docker ps -lq
 d9fb65e39bbd
 ````
 
-### docker ps filtering
+#### docker ps filtering `docker ps --filter "motif"
 
-* Use the --filter flag to specify filtering conditions
+* Use --filter flag to specify filtering conditions
+
+> List containers with an exit code of 1 (exited with error)
 
 ```ruby
-root@ird-6-0:~# docker ps -a --filter "exited=1"
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-root@ird-6-0:~# docker ps -a --filter "exited-1"
-invalid argument "exited-1" for --filter: bad format of filter (expected name=value)
-See 'docker ps --help'.
-root@ird-6-0:~# docker ps -a --filter "exited=1"
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 root@ird-6-0:~# docker ps -a --filter "exited=0"
 CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
 d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"   7 minutes ago       Exited (0) 7 minutes ago                           tender_shaw
