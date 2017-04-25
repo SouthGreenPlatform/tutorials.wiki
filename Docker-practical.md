@@ -111,7 +111,7 @@ busybox             latest              00f017a8c2a6        6 weeks ago         
 
 `docker run [options] [image] [command] [args]`
 
-#### Before running, pulling image if not installed locally
+##### Before running, pulling image if not installed locally
 
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 echo "Hello world"
