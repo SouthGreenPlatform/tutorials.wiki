@@ -160,10 +160,10 @@ root@ird-6-0:~#
 <a name="containers-with-terminal"></a>
 ## Container with terminal `docker run -i -t`
 
-* to create a container with terminal
-`-i` to connect to STDIN on the container
-`-t` to get a pseudo-terminal
-Note: You need to run a terminal process as your command (e.g. bash)
+### to create a container with terminal
+* `-i` to connect to STDIN on the container
+* `-t` to get a pseudo-terminal
+* Note: You need to run a terminal process as your command (e.g. bash)
 
 ```ruby
 root@ird-6-0:~ docker run -i -t ubuntu:latest bash
@@ -176,13 +176,13 @@ aafe6b5e13de: Pull complete
 f56970a44fd4: Pull complete 
 Digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028
 Status: Downloaded newer image for ubuntu:latest
-root@b60639a139f1:/# touch test
-root@b60639a139f1:/# ls
+root@b60639a139f1:/ touch test
+root@b60639a139f1:/ ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 ````
 
-* to exit the terminal 
-> to quit the terminal and return to your host terminal : `exit`
+### Exit the terminal 
+* to quit the terminal and return to your host terminal and shutdown the wontainer: `exit`
 
 ```ruby
 root@b60639a139f1:/# exit
@@ -194,9 +194,8 @@ bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  s
 root@46341dc98559:/# exit
 ```
 
-> To exit the terminal without a shutdown, hit CTRL + P + Q together
+* to exit the terminal without a shutdown, hit `CTRL + P + Q` 
 
-### docker ps command
 ```ruby
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
