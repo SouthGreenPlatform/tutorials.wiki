@@ -2,14 +2,14 @@
 <a name="practical"></a>
 ##  Practical
 
-ubuntu 16.03
+using a Docker client on ubuntu 16.03
 
 ## Summary
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Checking Client and Daemon version `docker version`](#checking-client-version)
-- [Searching for images](#searching-for-images)
+- [Searching for images `docker search`](#searching-for-images)
 - [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf-gatk)
 - [Extracting a subset of samples from a multigenome vcf file with `bcftools`](#sample-from-vcf-bcftools)
 - [Calculating the nucleotide diversity from a vcf file with `vcftools`](#calculating-pi)
@@ -20,8 +20,6 @@ ubuntu 16.03
 
 <a name="checking-client-version"></a>
 ###  Checking Client and Daemon version `docker version`
-
-Run
 
 ```ruby
 root@ird-6-0:~# docker version
@@ -44,7 +42,7 @@ Server:
 ```
 
 <a name="searching-for-images"></a>
-###  Searching for images
+###  Searching for images `docker search`
 
 docker search
 
