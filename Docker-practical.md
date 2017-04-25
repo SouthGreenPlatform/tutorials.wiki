@@ -90,6 +90,7 @@ Rq : no local images here
 root@ird-6-0:~ docker pull ubuntu 
 root@ird-6-0:~ docker pull ubuntu:12.04
 ```
+
 ```ruby
 root@ird-6-0:~ docker pull busybox
 Using default tag: latest
@@ -108,6 +109,8 @@ busybox             latest              00f017a8c2a6        6 weeks ago         
 
 `docker run [options] [image] [command] [args]`
 
+* Before running, pulling image if not installed locally
+
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 echo "Hello world"
 Unable to find image 'ubuntu:14.04' locally
@@ -123,7 +126,7 @@ Hello world
 root@ird-6-0:~
 ```
 
-Rq : Before running, pulling image if not installed locally
+* Notice the much faster execution tim e compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
 
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 ps -ef
@@ -131,7 +134,7 @@ UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 10:44 ?        00:00:00 ps -ef
 ```
 
-## Find your containes
+## Listing containers `docker ps`
 
 * to list running containers
 ```ruby
