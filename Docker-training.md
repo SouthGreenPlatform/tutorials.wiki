@@ -80,4 +80,13 @@ image
 <a name="module5-run"></a>
 ### Module 5 : Running and Managing containers
 
+### Module 6 : Building images
+image
 
+3 ways 
+* commit changes from a container as a new image
+* build from a DockerFile
+* import a tarball into Docker as a standalone base layer
+
+#### Committing changes in a container
+pas automatisable!
