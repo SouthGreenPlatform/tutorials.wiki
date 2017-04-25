@@ -16,6 +16,7 @@ using a Docker client on ubuntu 16.03
 - [Listing containers `docker ps`](#listing-containers)
 - [Filtering containers with `docker ps --filter`](#filtering-containers)
 - [A more pratical container : a web application inside a container](#practical-container)
+- [An other pratical container to check container process](#other-practical-containe)
 
 
 
@@ -299,11 +300,10 @@ Status: Downloaded newer image for centos:7
 <a name="practical-container"></a>
 ##  A more pratical container : a web application inside a container
 
-* Run a web application 
-*  -P flag to map container ports to host ports
+*  `-P` flag to map container ports to host ports
 
 ```ruby
-root@ird-6-0:~# docker run -d -P nginx
+root@ird-6-0:~ docker run -d -P nginx
 Unable to find image 'nginx:latest' locally
 latest: Pulling from library/nginx
 6d827a3ef358: Pull complete 
@@ -313,13 +313,23 @@ f8f2e0556751: Pull complete
 Digest: sha256:e6693c20186f837fc393390135d8a598a96a833917917789d63766cab6c59582
 Status: Downloaded newer image for nginx:latest
 bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b
+```
+
+* Getting the port mapping
 
 root@ird-6-0:~# docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                           NAMES
 bb5e2700e883        nginx               "nginx -g 'daemon ..."   14 seconds ago      Up 13 seconds       0.0.0.0:32769->80/tcp, 0.0.0.0:32768->443/tcp   cranky_fermat
 3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                                                    relaxed_banach
 
+* Go to ip:32769, the NGINX welcome page
 root@ird-6-0:~# docker run -i -t ubuntu:latest bash
+
+```
+
+<a name="other-practical-container"></a>
+##  An other pratical container to check container process
+```ruby
 
 root@cfde79d01b56:/# ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
