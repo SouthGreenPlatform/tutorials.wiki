@@ -90,7 +90,6 @@ Rq : no local images here
 root@ird-6-0:~ docker pull ubuntu 
 root@ird-6-0:~ docker pull ubuntu:12.04
 ```
-
 ```ruby
 root@ird-6-0:~ docker pull busybox
 Using default tag: latest
