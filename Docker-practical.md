@@ -950,7 +950,7 @@ docker rm $(docker ps -aq)
 docker system prune
 ````
 
-### Building image
+### Building image from a container
 
 #### Make changes in a container
 
@@ -1026,7 +1026,7 @@ C /etc/alternatives/editor.pl.1.gz
 >C change
 
 
-### Docker commit
+#### Docker commit
 
 docker commit [options] [container ID] [repository:tag]
 
@@ -1101,6 +1101,8 @@ root@ird-6-0:~#
 
 ```
 
+
+### Building image from a docker file
 http:/ip:32769
 ## Url
 
