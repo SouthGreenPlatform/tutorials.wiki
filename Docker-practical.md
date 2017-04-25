@@ -8,7 +8,7 @@ ubuntu 16.03
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Checking Client and Daemon version](#checking-client-version)
+- [Checking Client and Daemon version `docker version`](#checking-client-version)
 - [Searching for images](#searching-for-images)
 - [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf-gatk)
 - [Extracting a subset of samples from a multigenome vcf file with `bcftools`](#sample-from-vcf-bcftools)
@@ -19,7 +19,7 @@ ubuntu 16.03
 ***
 
 <a name="checking-client-version"></a>
-###  Checking Client and Daemon version
+###  Checking Client and Daemon version `docker version`
 
 Run
 
