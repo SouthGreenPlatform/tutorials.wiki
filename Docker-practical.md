@@ -573,7 +573,9 @@ cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      
 <a name="inspecting-container"></a>
 ##  Displaying all the details about a container `docker inspect`
 
-```ruby root@ird-6-0:~# docker inspect  4aba76e87bce 
+* Outputs details in JSON array
+
+```ruby root@ird-6-0:~# docker inspect 4aba76e87bce 
 [
     {
         "Id": "4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16",
