@@ -18,6 +18,9 @@ using a Docker client on ubuntu 16.03
 - [A more pratical container : a web application inside a container](#practical-container)
 - [An other pratical container to check container process](#other-practical-container)
 - [Running containers executed by detached mode or not finished `docker exec`](#running-containers-detached-notfinished)
+- [Displays the entire log output from the time the container was created `docker logs`](#displaying-log)
+
+
 
 
 <!-- /TOC -->
@@ -405,8 +408,7 @@ systemd(1)─┬─accounts-daemon(1263)─┬─{gdbus}(1293)
 <a name="running-containers-detached-notfinished"></a>
 ## Running containers executed by detached mode or not finished `docker exec`
 
-* docker stop
-* docker kill
+* docker exec command allows to execute additional processes inside a container
 
 ```ruby
 
@@ -416,15 +418,16 @@ bb5e2700e883        nginx               "nginx -g 'daemon ..."   23 minutes ago 
 6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   26 minutes ago       Exited (0) 25 minutes ago                                                       wizardly_noether
 3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago          Up 2 hours                                                                      relaxed_banach
 
-root@ird-6-0:~# docker exec -i -t 3ab87f074a5e bash
+root@ird-6-0:~ docker exec -i -t 3ab87f074a5e bash
 root@3ab87f074a5e:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 root@3ab87f074a5e:/# exit
 exit
 
-root@ird-6-0:~# docker stop bb5e2700e883
+root@ird-6-0:~ docker stop bb5e2700e883
 bb5e2700e883
-root@ird-6-0:~# docker ps -a
+
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
 4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   9 minutes ago       Created                                         angry_mclean
 cfde79d01b56        ubuntu:latest       "bash"                   22 minutes ago      Up 22 minutes                                   flamboyant_agnesi
@@ -432,52 +435,37 @@ cfde79d01b56        ubuntu:latest       "bash"                   22 minutes ago 
 
 
 ```
-#Inspecting container logs
+
+
+<a name="displaying-log"></a>
+## Displays the entire log output from the time the container was created `docker logs`
+
+`docker logs <container name>`
 
 ```ruby
-root@ird-6-0:~# docker run -d ubuntu:14.04 ping 127.0.0.1 -c 100
+root@ird-6-0:~ docker run -d ubuntu:14.04 ping 127.0.0.1 -c 100
 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
-root@ird-6-0:~# docker logs 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
-PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
-64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.081 ms
-64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.114 ms
-64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.070 ms
-64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
-64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.075 ms
-64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.295 ms
-64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.064 ms
-64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=0.054 ms
-64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.076 ms
-64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.060 ms
-64 bytes from 127.0.0.1: icmp_seq=11 ttl=64 time=0.079 ms
-64 bytes from 127.0.0.1: icmp_seq=12 ttl=64 time=0.079 ms
-64 bytes from 127.0.0.1: icmp_seq=13 ttl=64 time=0.084 ms
-64 bytes from 127.0.0.1: icmp_seq=14 ttl=64 time=0.138 ms
-64 bytes from 127.0.0.1: icmp_seq=15 ttl=64 time=0.085 ms
 
-root@ird-6-0:~# docker logs -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
+root@ird-6-0:~ docker logs 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
 PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
 64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.081 ms
 64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.114 ms
 64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.070 ms
 64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
-64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.075 ms
-64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.295 ms
-64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.064 ms
-64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=0.054 ms
-64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.076 ms
-64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.060 ms
-64 bytes from 127.0.0.1: icmp_seq=11 ttl=64 time=0.079 ms
-64 bytes from 127.0.0.1: icmp_seq=12 ttl=64 time=0.079 ms
-64 bytes from 127.0.0.1: icmp_seq=13 ttl=64 time=0.084 ms
-64 bytes from 127.0.0.1: icmp_seq=14 ttl=64 time=0.138 ms
-64 bytes from 127.0.0.1: icmp_seq=15 ttl=64 time=0.085 ms
-64 bytes from 127.0.0.1: icmp_seq=16 ttl=64 time=0.086 ms
-64 bytes from 127.0.0.1: icmp_seq=17 ttl=64 time=0.078 ms
 ...
-^C
 
-root@ird-6-0:~# docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
+# --follow option or -f to get a streaming output from the log
+root@ird-6-0:~ docker logs -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.081 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.114 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.070 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
+...
+^C #Hit CTRL + C to stop following the log
+
+#Show the last 10 lines and follow the log
+root@ird-6-0:~ docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
 64 bytes from 127.0.0.1: icmp_seq=36 ttl=64 time=0.086 ms
 64 bytes from 127.0.0.1: icmp_seq=37 ttl=64 time=0.077 ms
 64 bytes from 127.0.0.1: icmp_seq=38 ttl=64 time=0.053 ms
@@ -499,21 +487,9 @@ root@ird-6-0:~# docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41a
 64 bytes from 127.0.0.1: icmp_seq=54 ttl=64 time=0.087 ms
 64 bytes from 127.0.0.1: icmp_seq=55 ttl=64 time=0.072 ms
 ^C
-root@ird-6-0:~#
+root@ird-6-0:~
 
-root@ird-6-0:~# docker ps -a
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
-5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   15 minutes ago      Created                                            youthful_carson
-4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   18 minutes ago      Created                                            angry_mclean
-cfde79d01b56        ubuntu:latest       "bash"                   31 minutes ago      Up 31 minutes                                      flamboyant_agnesi
-3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                         relaxed_banach
-
-root@ird-6-0:~# docker start -a bb5e2700e883
-^Z
-^Z
-
-
-^Croot@ird-6-0:~# docker run -d tomcat
+root@ird-6-0:~# docker run -d tomcat
 Unable to find image 'tomcat:latest' locally
 latest: Pulling from library/tomcat
 cd0a524342ef: Pull complete 
