@@ -75,7 +75,10 @@ image
 * community edition / entreprise edition
 
 <a name="module4-image"></a>
-##  Module 3 : Introduction image
+##  Module 4 : Introduction image
+
+<a name="module5-run"></a>
+### Module 5 : Running and Managing containers
 
 
 
@@ -167,6 +170,12 @@ Status: Downloaded newer image for busybox:latest
 root@ird-6-0:~# docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
+```
+
+### Running and Managing containers
+
+```ruby
+blabla
 ```
 
 ### Docker Engine
