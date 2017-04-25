@@ -12,6 +12,8 @@ using a Docker client on ubuntu 16.03
 - [Searching for images `docker search`](#searching-for-images)
 - [Displaying Local Images `docker images`](#displaying-local-images)
 - [Pulling images `docker pull`](#pulling-images)
+- [Running and Managing containers `docker run`](#running-containers)
+
 
 <!-- /TOC -->
 
@@ -78,34 +80,37 @@ axeclbr/java           Java on Alpinelinux in Docker.                  0        
 root@ird-6-0:~ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 ```
+Rq : no local images here
 
 <a name="pulling-images"></a>
 ### Pulling images `docker pull`
 
-* To download an image from Docker Hub 
+* To download an image from Docker Hub https://hub.docker.com/
 ```ruby
-root@ird-6-0:~# docker pull ubuntu / ubuntu:12.04
-REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+root@ird-6-0:~ docker pull ubuntu 
+root@ird-6-0:~ docker pull ubuntu:12.04
 ```
 
 ```ruby
-root@ird-6-0:~# docker pull busybox
+root@ird-6-0:~ docker pull busybox
 Using default tag: latest
 latest: Pulling from library/busybox
 7520415ce762: Pull complete 
 Digest: sha256:32f093055929dbc23dec4d03e09dfe971f5973a9ca5cf059cbfb644c206aa83f
 Status: Downloaded newer image for busybox:latest
-root@ird-6-0:~# docker images
+
+root@ird-6-0:~ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
 ```
 
-### Running and Managing containers
+<a name="running-containers"></a>
+### Running and Managing containers `docker run`
 
-docker run [options] [image] [command] [args]
+`docker run [options] [image] [command] [args]`
 
 ```ruby
-#pull image si on l a pas (cli)
+#pull image si on a pas (cli)
 root@ird-6-0:~# docker run ubuntu:14.04 echo "Hello world"
 Unable to find image 'ubuntu:14.04' locally
 14.04: Pulling from library/ubuntu
