@@ -1608,7 +1608,9 @@ Successfully built 5e3ec5deaf88
 root@ird-6-0:~/myimage# vi Dockerfile 
 ```
 
-#### docker history
+#### Viewing Image layers and history
+
+docker history
 
 ```ruby
 # Getting images id
