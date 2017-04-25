@@ -14,7 +14,7 @@ using a Docker client on ubuntu 16.03
 - [Pulling images `docker pull`](#pulling-images)
 - [Running and Managing containers `docker run`](#running-containers)
 - [Listing containers `docker ps`](#listing-containers)
-- [Container with terminal `docher run -i -t`](#containers-with-terminal)
+- [Container with terminal `docker run -i -t`](#containers-with-terminal)
 
 
 <!-- /TOC -->
@@ -87,7 +87,7 @@ Rq : no local images here
 <a name="pulling-images"></a>
 ### Pulling images `docker pull`
 
-* To download an image from Docker Hub https://hub.docker.com/
+To download an image from Docker Hub https://hub.docker.com/
 ```ruby
 root@ird-6-0:~ docker pull ubuntu 
 root@ird-6-0:~ docker pull ubuntu:12.04
@@ -140,14 +140,14 @@ Notice the much faster execution time compared to the first container that was r
 <a name="listing-containers"></a>
 ### Listing containers `docker ps`
 
-* List running containers
+* List running containers `docker ps`
 
 ```ruby
 root@ird-6-0:~ docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 ````
 
-* List all containers (including containers that are stopped) with the flag `-a`
+* List all containers (including containers that are stopped) `docker ps -a`
 ```ruby
 root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS                          PORTS               NAMES
@@ -160,7 +160,7 @@ root@ird-6-0:~#
 <a name="containers-with-terminal"></a>
 ### Container with terminal `docker run -i -t`
 
-### to create a container with terminal
+#### to create a container with terminal
 * `-i` to connect to STDIN on the container
 * `-t` to get a pseudo-terminal
 * Note: You need to run a terminal process as your command (e.g. bash)
@@ -181,23 +181,23 @@ root@b60639a139f1:/ ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 ````
 
-### Exit the terminal 
+#### Exit the terminal 
 * to quit the terminal and return to your host terminal and shutdown the wontainer: `exit`
 
 ```ruby
-root@b60639a139f1:/# exit
+root@b60639a139f1:/ exit
 exit
 
-root@ird-6-0:~# docker run -i -t ubuntu:latest bash
-root@46341dc98559:/# ls
+root@ird-6-0:~#docker run -i -t ubuntu:latest bash
+root@46341dc98559:/ ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
-root@46341dc98559:/# exit
+root@46341dc98559:/ exit
 ```
 
 * to exit the terminal without a shutdown, hit `CTRL + P + Q` 
 
 ```ruby
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
 d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"   3 minutes ago       Exited (0) 3 minutes ago                           tender_shaw
 3ab87f074a5e        ubuntu:latest       "bash"                 About an hour ago   Up About an hour                                   relaxed_banach
@@ -208,8 +208,13 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About an hour ago
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
 ```
 
+<a name="containers-processes"></a>
+### Container processes `docker ps`
+
+#### Getting long ID `docker ps -a --no-trunc``
+
 ```ruby
-root@ird-6-0:~# docker ps -a --no-trunc
+root@ird-6-0:~ docker ps -a --no-trunc
 CONTAINER ID                                                       IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
 d9fb65e39bbd6c26292cb282ca2f4366aba66d5f48b44e730bc31226553ece11   ubuntu:14.04        "echo 'Hello world'"   4 minutes ago       Exited (0) 4 minutes ago                           tender_shaw
 3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b   ubuntu:latest       "bash"                 About an hour ago   Up About an hour                                   relaxed_banach
@@ -221,13 +226,17 @@ c7f5969971073330a2fa4bbe53a44162ba0e53dbc264a359ac26188df7a2351a   ubuntu:14.04 
 root@ird-6-0:~# 
 ```
 
-```ruby
-#To view only the container ID’s (displays short ID)
-root@ird-6-0:~# docker ps -q
-3ab87f074a5e
+#### Viewing only the short container ID's (active) `docker ps -q`
 
-# Combining flags to list all containers with only their short ID
-root@ird-6-0:~# docker ps -qa
+```ruby
+root@ird-6-0:~ docker ps -q
+3ab87f074a5e
+````
+
+#### Listing all containers with only their short ID  `docker ps -qa`
+
+```ruby
+root@ird-6-0:~ docker ps -qa
 d9fb65e39bbd
 3ab87f074a5e
 46341dc98559
@@ -235,20 +244,13 @@ b60639a139f1
 c7f596997107
 8500fd529452
 2285688a10fd
+````
 
-# The view the last container that was started docker ps -l
-root@ird-6-0:~# docker ps -ql
+#### Viewing the last container that was started docker ps -l
+
+```ruby
+root@ird-6-0:~ docker ps -l
 d9fb65e39bbd
-
-root@ird-6-0:~# docker ps -a
-CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"   6 minutes ago       Exited (0) 6 minutes ago                           tender_shaw
-3ab87f074a5e        ubuntu:latest       "bash"                 About an hour ago   Up About an hour                                   relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"   2 hours ago         Exited (0) 2 hours ago                             gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"               2 hours ago         Exited (0) 2 hours ago                             wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   2 hours ago         Exited (0) 2 hours ago                             unruffled_bose
 ````
 
 ### docker ps filtering
