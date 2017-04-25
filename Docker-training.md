@@ -18,7 +18,8 @@ We need, in this tutorial:
 | Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
 
 ### Keywords 
- `Docker`
+ `Docker 1.12`
+Version 1.13 -> 17.03
 
 ### Files format
 
@@ -105,16 +106,23 @@ Several natives fonctionalities
 * Regles IPTABLES : communication entre containers sur meme hote + comm entre containers et exterieur
 
 Archi client / server
-one line with all samples 
 
-```ruby
-grep "#CHROM" output | cut -f 10- 
-```
-
-one line by sample
 
 
 <a name="sample-from-vcf-gatk"></a>
 ## blablabla
 
 #### blabla
+
+
+<a name="sample-from-vcf-gatk"></a>
+## blablabla
+
+#### Checking Client and Daemon version
+
+Run
+
+```ruby
+docker version
+Version 1.12
+```
