@@ -1001,7 +1001,7 @@ The following NEW packages will be installed:
 
 ####  Comparing container changes
 
-``ruby
+```ruby
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                      PORTS               NAMES
 5ce9b596993a        ubuntu:14.04        "bash"              3 minutes ago       Exited (0) 22 seconds ago                       vigilant_agnesi
@@ -1051,6 +1051,51 @@ root@ird-6-0:~#
 # create a container using the new image 
 root@ird-6-0:~# docker run -i -t tranchant/myimage:1.0 bash
 root@2d7c5086e193:/#
+
+root@2d7c5086e193:/# vim 
+root@2d7c5086e193:/# wget
+wget: missing URL
+Usage: wget [OPTION]... [URL]...
+
+Try `wget --help' for more options.
+root@2d7c5086e193:/# touch newFileImage
+root@2d7c5086e193:/# ls
+bin  boot  dev  etc  home  lib  lib64  media  mnt  newFileImage  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@2d7c5086e193:/# exit
+exit
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE                   COMMAND             CREATED             STATUS                      PORTS               NAMES
+2d7c5086e193        tranchant/myimage:1.0   "bash"              4 minutes ago       Exited (0) 3 minutes ago                        peaceful_goldwasser
+5ce9b596993a        ubuntu:14.04            "bash"              16 minutes ago      Exited (0) 14 minutes ago                       vigilant_agnesi
+root@ird-6-0:~# docker commit 2d7c5086e193 tranchant/myimage:1.1
+sha256:2bb7abf1ab43de115aef3707611a6a29f137b25072c1ccce39da118d96e46f44
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE                   COMMAND             CREATED             STATUS                      PORTS               NAMES
+2d7c5086e193        tranchant/myimage:1.0   "bash"              5 minutes ago       Exited (0) 3 minutes ago                        peaceful_goldwasser
+5ce9b596993a        ubuntu:14.04            "bash"              17 minutes ago      Exited (0) 14 minutes ago                       vigilant_agnesi
+root@ird-6-0:~# docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+tranchant/myimage   1.1                 2bb7abf1ab43        16 seconds ago      259MB
+tranchant/myimage   1.0                 06bf6c7e7ce0        7 minutes ago       259MB
+tomcat              latest              1f6eab5f63d3        13 hours ago        367MB
+ubuntu              latest              f7b3f317ec73        15 hours ago        117MB
+ubuntu              14.04               302fa07d8117        12 days ago         188MB
+centos              7                   a8493f5f50ff        2 weeks ago         192MB
+nginx               latest              5766334bdaa0        2 weeks ago         183MB
+busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
+root@ird-6-0:~# docker diff 2bb7abf1ab43
+Error response from daemon: No such container: 2bb7abf1ab43
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE                   COMMAND             CREATED             STATUS                      PORTS               NAMES
+2d7c5086e193        tranchant/myimage:1.0   "bash"              6 minutes ago       Exited (0) 4 minutes ago                        peaceful_goldwasser
+5ce9b596993a        ubuntu:14.04            "bash"              18 minutes ago      Exited (0) 15 minutes ago                       vigilant_agnesi
+root@ird-6-0:~# docker diff peaceful_goldwasser
+A /newFileImage
+C /root
+C /root/.bash_history
+A /root/.viminfo
+root@ird-6-0:~# 
+
 ```
 
 http:/ip:32769
