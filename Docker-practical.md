@@ -1136,6 +1136,9 @@ RUN apt-get install -y wget
 ```
 
 #### Build an image
+
+> - t pour donner nom spécifier apres
+> -f nom_docker_file (si diff Dockerfile)
 ```ruby
 root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
 Sending build context to Docker daemon  2.048kB
