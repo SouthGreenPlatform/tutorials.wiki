@@ -123,7 +123,7 @@ root@ird-6-0:~# docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 ````
 
-* to list all containers 
+* to list all containers (including containers that are stopped)
 ```ruby
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS                          PORTS               NAMES
@@ -133,9 +133,12 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ag
 root@ird-6-0:~# 
 ```
 
-## Containers with input 
+## Containers with terminal
 
 * to create a container with terminal
+> -i to connect to STDIN
+> -t flag specifies to get a pseudo-terminal
+
 ```ruby
 root@ird-6-0:~# docker run -i -t ubuntu:latest bash
 Unable to find image 'ubuntu:latest' locally
@@ -152,13 +155,14 @@ root@b60639a139f1:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 root@b60639a139f1:/# exit
 exit
+
 root@ird-6-0:~# docker run -i -t ubuntu:latest bash
 root@46341dc98559:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
 root@46341dc98559:/# exit
 ````
 
-* to exit the terminal without 
+* to exit the terminal 
 > to quit the terminal and return to your host terminal : `exit`
 > To exit the terminal without a shutdown, hit CTRL + P + Q together
 
@@ -174,6 +178,7 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About an hour ago
 8500fd529452        ubuntu:14.04        "ps -ef"               About an hour ago   Exited (0) About an hour ago                       wonderful_archimedes
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
 ```
+
 ```ruby
 root@ird-6-0:~# docker ps -a --no-trunc
 CONTAINER ID                                                       IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
@@ -188,27 +193,11 @@ root@ird-6-0:~#
 ```
 
 ```ruby
-root@ird-6-0:~# docker ps -a
-CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"   3 minutes ago       Exited (0) 3 minutes ago                           tender_shaw
-3ab87f074a5e        ubuntu:latest       "bash"                 About an hour ago   Up About an hour                                   relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"               About an hour ago   Exited (0) About an hour ago                       wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
-
-root@ird-6-0:~# docker ps -a --no-trunc
-CONTAINER ID                                                       IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
-d9fb65e39bbd6c26292cb282ca2f4366aba66d5f48b44e730bc31226553ece11   ubuntu:14.04        "echo 'Hello world'"   4 minutes ago       Exited (0) 4 minutes ago                           tender_shaw
-3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b   ubuntu:latest       "bash"                 About an hour ago   Up About an hour                                   relaxed_banach
-46341dc98559b55dc7fe6d2ce1801e6ab9ddb9a9367a6834e36361fee3ad753a   ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       amazing_franklin
-b60639a139f1141b3dbe5945c0987e17049156f04413d8127abbc39a28b37c11   ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       frosty_darwin
-c7f5969971073330a2fa4bbe53a44162ba0e53dbc264a359ac26188df7a2351a   ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       gracious_wozniak
-8500fd52945293643ee51074a782557abcdaaeeaca776c4258d203e8203e3963   ubuntu:14.04        "ps -ef"               About an hour ago   Exited (0) About an hour ago                       wonderful_archimedes
-2285688a10fdf629ca42d55a68c589421cd81955b4ab9e3d29da1e42be470a18   ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
+#To view only the container ID’s (displays short ID)
 root@ird-6-0:~# docker ps -q
 3ab87f074a5e
+
+# Combining flags to list all containers with only their short ID
 root@ird-6-0:~# docker ps -qa
 d9fb65e39bbd
 3ab87f074a5e
@@ -217,9 +206,10 @@ b60639a139f1
 c7f596997107
 8500fd529452
 2285688a10fd
+
+# The view the last container that was started docker ps -l
 root@ird-6-0:~# docker ps -ql
 d9fb65e39bbd
-
 
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS                         PORTS               NAMES
@@ -230,6 +220,13 @@ b60639a139f1        ubuntu:latest       "bash"                 About an hour ago
 c7f596997107        ubuntu:14.04        "echo 'Hello world'"   2 hours ago         Exited (0) 2 hours ago                             gracious_wozniak
 8500fd529452        ubuntu:14.04        "ps -ef"               2 hours ago         Exited (0) 2 hours ago                             wonderful_archimedes
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   2 hours ago         Exited (0) 2 hours ago                             unruffled_bose
+````
+
+### docker ps filtering
+
+* Use the --filter flag to specify filtering conditions
+
+```ruby
 root@ird-6-0:~# docker ps -a --filter "exited=1"
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 root@ird-6-0:~# docker ps -a --filter "exited-1"
@@ -245,6 +242,10 @@ b60639a139f1        ubuntu:latest       "bash"                 About an hour ago
 c7f596997107        ubuntu:14.04        "echo 'Hello world'"   2 hours ago         Exited (0) 2 hours ago                             gracious_wozniak
 8500fd529452        ubuntu:14.04        "ps -ef"               2 hours ago         Exited (0) 2 hours ago                             wonderful_archimedes
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   2 hours ago         Exited (0) 2 hours ago                             unruffled_bose
+````
+
+```ruby
+
 root@ird-6-0:~# docker logs 3ab87f074a5e
 root@3ab87f074a5e:/# ls 
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
@@ -259,28 +260,26 @@ Unable to find image 'centos:7' locally
 Digest: sha256:4eda692c08e0a065ae91d74e82fff4af3da307b4341ad61fa61771cc4659af60
 Status: Downloaded newer image for centos:7
 73e9f15a3481800a1457d43189b94c6ad546f802c37ac57ece5e17e0578a1721
+```
+### Running in detached mode
+```ruby
 root@ird-6-0:~# docker run -d centos:7 ping 127.0.0.1 -c 50
 6d17a98cace19d01c9721f3d2ea45d09038c81d6c79aab3f99c0466cd092323c
+
 root@ird-6-0:~# docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
 6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   17 seconds ago      Up 17 seconds                           wizardly_noether
 73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   37 seconds ago      Up 37 seconds                           vibrant_lichterman
 3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                        relaxed_banach
-root@ird-6-0:~# docker ps
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   21 seconds ago      Up 20 seconds                           wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   41 seconds ago      Up 40 seconds                           vibrant_lichterman
-3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                        relaxed_banach
-root@ird-6-0:~# docker ps
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   23 seconds ago      Up 22 seconds                           wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   43 seconds ago      Up 42 seconds                           vibrant_lichterman
-3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                        relaxed_banach
+
 root@ird-6-0:~# docker ps
 ````
-### A more pratical cobntainer
 
-Run a web application 
+### A more pratical container
+
+* Run a web application 
+*  -P flag to map container ports to host ports
+
 ```ruby
 root@ird-6-0:~# docker run -d -P nginx
 Unable to find image 'nginx:latest' locally
@@ -292,24 +291,14 @@ f8f2e0556751: Pull complete
 Digest: sha256:e6693c20186f837fc393390135d8a598a96a833917917789d63766cab6c59582
 Status: Downloaded newer image for nginx:latest
 bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b
-root@ird-6-0:~# dockerps
-dockerps: command not found
+
 root@ird-6-0:~# docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                           NAMES
 bb5e2700e883        nginx               "nginx -g 'daemon ..."   14 seconds ago      Up 13 seconds       0.0.0.0:32769->80/tcp, 0.0.0.0:32768->443/tcp   cranky_fermat
 3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                                                    relaxed_banach
-root@ird-6-0:~# docker ps
-CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS              PORTS                                           NAMES
-bb5e2700e883        nginx               "nginx -g 'daemon ..."   About a minute ago   Up About a minute   0.0.0.0:32769->80/tcp, 0.0.0.0:32768->443/tcp   cranky_fermat
-3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago    Up About an hour                                                    relaxed_banach
-root@ird-6-0:~# 
-
 
 root@ird-6-0:~# docker run -i -t ubuntu:latest bash
-root@cfde79d01b56:/# ps    
-  PID TTY          TIME CMD
-    1 ?        00:00:00 bash
-   10 ?        00:00:00 ps
+
 root@cfde79d01b56:/# ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 12:26 ?        00:00:00 bash
@@ -323,6 +312,7 @@ root      2448  2428  0 10:54 pts/2    00:00:00 bash
 root      2873  2815  0 12:06 pts/3    00:00:00 -bash
 root      3786  3756  0 12:26 pts/4    00:00:00 bash
 root      3841  2873  0 12:35 pts/3    00:00:00 grep --color=auto bash
+
 root@ird-6-0:~# ps -ef | grep docker-containerd
 root      2428 30605  0 10:54 ?        00:00:00 docker-containerd-shim 3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b /var/run/docker/libcontainerd/3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b docker-runc
 root      3641 30605  0 12:20 ?        00:00:00 docker-containerd-shim bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b /var/run/docker/libcontainerd/bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b docker-runc
@@ -567,6 +557,7 @@ ad26c45ead5e: Pull complete
 Digest: sha256:c62b7a6e8da2c07b60d96a0d606369634e901d54f4e9289cba9326f8e3609c8a
 Status: Downloaded newer image for tomcat:latest
 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+
 root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 25-Apr-2017 12:59:07.490 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version:        Apache Tomcat/8.5.14
 25-Apr-2017 12:59:07.494 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Apr 13 2017 12:55:45 UTC
@@ -600,6 +591,7 @@ root@ird-6-0:~# docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134
 25-Apr-2017 12:59:07.942 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory /usr/local/tomcat/webapps/docs
 ^Z
 [1]+  Stopped                 docker logs -f 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"        29 seconds ago      Up 28 seconds                   8080/tcp            determined_kilby
@@ -623,6 +615,7 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago    
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                              unruffled_bose
 root@ird-6-0:~# docker stop 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b14134d04f7822a439a16
+
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
 4aba76e87bce        tomcat              "catalina.sh run"        58 seconds ago      Exited (143) 2 seconds ago                          determined_kilby
