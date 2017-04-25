@@ -317,26 +317,31 @@ bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b
 
 * Getting the port mapping
 
+```ruby
 root@ird-6-0:~# docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                           NAMES
 bb5e2700e883        nginx               "nginx -g 'daemon ..."   14 seconds ago      Up 13 seconds       0.0.0.0:32769->80/tcp, 0.0.0.0:32768->443/tcp   cranky_fermat
 3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                                                    relaxed_banach
+```
 
 * Go to ip:32769, the NGINX welcome page
-root@ird-6-0:~# docker run -i -t ubuntu:latest bash
-
-```
 
 <a name="other-practical-container"></a>
 ##  An other pratical container to check container process
+
 ```ruby
 
+# Running an Ubuntu container
+root@ird-6-0:~# docker run -i -t ubuntu:latest bash
+
+# Checking the PID number of the bash process then exiting without shutting it down (CTRL + P + Q)
 root@cfde79d01b56:/# ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 12:26 ?        00:00:00 bash
 root        11     1  0 12:27 ?        00:00:00 ps -ef
 root@cfde79d01b56:/# root@ird-6-0:~#
 
+# Checking for bash processes and parent id (2nd column)
 root@ird-6-0:~# ps -ef | grep bash
 root      1172  1107  0 10:20 pts/0    00:00:00 -bash
 root      1384  1346  0 10:36 pts/1    00:00:00 -bash
@@ -345,6 +350,7 @@ root      2873  2815  0 12:06 pts/3    00:00:00 -bash
 root      3786  3756  0 12:26 pts/4    00:00:00 bash
 root      3841  2873  0 12:35 pts/3    00:00:00 grep --color=auto bash
 
+# Checking for dockers processes
 root@ird-6-0:~# ps -ef | grep docker-containerd
 root      2428 30605  0 10:54 ?        00:00:00 docker-containerd-shim 3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b /var/run/docker/libcontainerd/3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b docker-runc
 root      3641 30605  0 12:20 ?        00:00:00 docker-containerd-shim bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b /var/run/docker/libcontainerd/bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b docker-runc
@@ -401,7 +407,7 @@ systemd(1)─┬─accounts-daemon(1263)─┬─{gdbus}(1293)
            │                │                        ├─{docker-containe}(2987)
            │                │                        └─{docker-containe}(3406)
 
-retourne dans ton container pas fermé
+# Return into a container
 root@ird-6-0:~# docker exec -i -t 3ab87f074a5e bash
 root@3ab87f074a5e:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
