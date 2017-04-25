@@ -16,7 +16,7 @@ using a Docker client on ubuntu 16.03
 - [Listing containers `docker ps`](#listing-containers)
 - [Filtering containers with `docker ps --filter`](#filtering-containers)
 - [A more pratical container : a web application inside a container](#practical-container)
-- [An other pratical container to check container process](#other-practical-containe)
+- [An other pratical container to check container process](#other-practical-container)
 
 
 
