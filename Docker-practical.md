@@ -21,8 +21,8 @@ using a Docker client on ubuntu 16.03
 - [Displays the entire log output from the time the container was created `docker logs`](#displaying-log)
 - [Starting a container `docker start` ](#starting-container)
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
-- [Displaying all the details about a container ](#inspecting-container)
-
+- [Deleting containers `docker rm`](#deleting-container)
+- [Building image from a container](#building-images-from-container)
 
 <!-- /TOC -->
 
@@ -740,7 +740,7 @@ f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   33 minutes ago 
 4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   36 minutes ago      Created                                            
 
 # Delete all containers
-root@ird-6-0:~# docker rm -f $(docker ps -aq)
+root@ird-6-0:~ docker rm -f $(docker ps -aq)
 4aba76e87bce
 7c3ff65d2d45
 6eab29ee4ca0
@@ -761,9 +761,9 @@ c7f596997107
 8500fd529452
 2285688a10fd
 
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-root@ird-6-0:~# 
+root@ird-6-0:~
 
 docker ps --filter='status=exited'
 docker rm <container-id>
@@ -774,14 +774,16 @@ docker rm $(docker ps -aq)
 docker system prune
 ````
 
-### Building image from a container
+
+<a name="building-images-from-container"></a>
+## Building image from a container
 
 #### Make changes in a container
 
 ```ruby
-root@ird-6-0:~# docker run -i -t ubuntu:14.04 bash
+root@ird-6-0:~ docker run -i -t ubuntu:14.04 bash
    
-root@5ce9b596993a:/# apt-get update
+root@5ce9b596993a:/ apt-get update
 Ign http://archive.ubuntu.com trusty InRelease
 Get:1 http://archive.ubuntu.com trusty-updates InRelease [65.9 kB]
 Get:2 http://archive.ubuntu.com trusty-security InRelease [65.9 kB]
@@ -808,7 +810,7 @@ Get:22 http://archive.ubuntu.com trusty/universe amd64 Packages [7589 kB]
 Fetched 22.5 MB in 11s (2001 kB/s)                                             
 Reading package lists... Done
 
-root@5ce9b596993a:/# root@5ce9b596993a:/# apt-get install -y wget vim
+root@5ce9b596993a:/ root@5ce9b596993a:/ apt-get install -y wget vim
 Reading package lists... Done
 Building dependency tree       
 Reading state information... Done
