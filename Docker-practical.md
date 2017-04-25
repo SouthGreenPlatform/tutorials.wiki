@@ -8,7 +8,8 @@ ubuntu 16.03
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Extracting list of samples from a vcf file with `grep`and `cut`commands](#sample-list)
+- [Checking Client and Daemon version](#checking-client-version)
+- [Searching for images](#searching-for-images)
 - [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf-gatk)
 - [Extracting a subset of samples from a multigenome vcf file with `bcftools`](#sample-from-vcf-bcftools)
 - [Calculating the nucleotide diversity from a vcf file with `vcftools`](#calculating-pi)
@@ -17,7 +18,7 @@ ubuntu 16.03
 
 ***
 
-<a name="sample-list"></a>
+<a name="checking-client-version"></a>
 ###  Checking Client and Daemon version
 
 Run
@@ -42,6 +43,7 @@ Server:
  Experimental: false
 ```
 
+<a name="searching-for-images"></a>
 ###  Searching for images
 
 docker search
