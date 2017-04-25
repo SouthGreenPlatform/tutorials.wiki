@@ -35,7 +35,7 @@
 ## Dev
 
 #### Git Beginner's Guide for Dummies [[more|Git Beginner's Guide for Dummies]] - _C. Dubreuil-Tranchant_
-#### Docker : [[Docker practical |Docker practical] - [Docker training |Docker training]] - _C. Dubreuil-Tranchant_
+#### Docker : [[Docker practical |Docker practical]] - [[Docker training |Docker training]] - _C. Dubreuil-Tranchant_
 
 ```
 * Jekyll
