@@ -198,6 +198,24 @@ UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 10:44 ?        00:00:00 ps -ef
 ```
 
+## Find your containes
+
+* to list running containers
+```ruby
+root@ird-6-0:~# docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+````
+
+* to list all containers 
+```ruby
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS                          PORTS               NAMES
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ago   Exited (0) About a minute ago                       gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"               About a minute ago   Exited (0) About a minute ago                       wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   2 minutes ago        Exited (0) 2 minutes ago                            unruffled_bose
+root@ird-6-0:~# 
+```
+
 ### Docker Engine
 <a name="sample-from-vcf-gatk"></a>
 ## blablabla
