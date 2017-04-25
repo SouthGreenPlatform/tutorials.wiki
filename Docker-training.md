@@ -2,14 +2,15 @@
 ##  Module 1 : Introduction Docker 
 
 ### build 
-* Workflows Developer -> production et compilation image (DEV)
+* Workflows Developer : production et compilation image (DEV)
 * outil : Docker toolbox
-> pour Mac et windows (pas demon natif comme sous linux), permet de faire tourner le demon docker qui va tourner dans une machine virtuelle linux (virtual box) <-> engine docker
-> * Docker Engine
-> * Docker Compose
-> * Docker Swarm (partie cluster)
-> * Docker Client 
-> * Kitematic : outil graphique  - pas interessant  
+> pour Mac et windows (pas demon natif comme sous linux), permet de faire tourner le demon docker qui va tourner dans une machine virtuelle linux (virtual box) <-> engine docker <=> docker for Mac and Windows now : add url)
+* Se compose de : 
+> Docker Engine
+> Docker Compose
+> Docker Swarm (partie cluster)
+> Docker Client 
+> Kitematic : outil graphique  (pas intéressant)  
 
 
 ### ship 
@@ -65,6 +66,18 @@ image
 - Docker Compose : pour creer et gerer applications multi containers
 - Docker Engine swarm mode : pour creer des clusters dans la version Engine facilement en 3 commandes
 
+<a name="module3-install"></a>
+##  Module 3 : Installation Docker 
+
+### Docker Engine
+* on linux : url / cf dia
+* on mac (> yosemite) / window (>)
+* community edition / entreprise edition
+
+<a name="module4-image"></a>
+##  Module 3 : Introduction image
+
+### Docker Engine
 <a name="sample-from-vcf-gatk"></a>
 ## blablabla
 
@@ -74,11 +87,22 @@ image
 <a name="practical"></a>
 ##  Practical
 
+ubuntu 16.03
+
 ###  Checking Client and Daemon version
 
 Run
 
 ```ruby
 docker version
+Version 1.12
+```
+
+###  Searching for images
+
+docker search
+
+```ruby
+docker search java
 Version 1.12
 ```
