@@ -14,14 +14,12 @@ using a Docker client on ubuntu 16.03
 - [Pulling images `docker pull`](#pulling-images)
 - [Running and Managing containers `docker run`](#running-containers)
 - [Listing containers `docker ps`](#listing-containers)
-- [Container with terminal `docker run -i -t`](#containers-with-terminal)
-
 
 <!-- /TOC -->
 
 ***
 <a name="checking-client-version"></a>
-###  Checking Client and Daemon version `docker version`
+##  Checking Client and Daemon version `docker version`
 
 ```ruby
 root@ird-6-0:~ docker version
@@ -44,7 +42,7 @@ Server:
 ```
 
 <a name="searching-for-images"></a>
-###  Searching for images `docker search`
+##  Searching for images `docker search`
 
 ```ruby
 root@ird-6-0:~ docker search java
@@ -76,7 +74,7 @@ esycat/java            Oracle Java 8 on Ubuntu LTS                     0        
 axeclbr/java           Java on Alpinelinux in Docker.                  0                    [OK]
 ```
 <a name="displaying-local-images"></a>
-### Displaying Local Images `docker images`
+## Displaying Local Images `docker images`
 
 ```ruby
 root@ird-6-0:~ docker images
@@ -85,7 +83,7 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 Rq : no local images here
 
 <a name="pulling-images"></a>
-### Pulling images `docker pull`
+## Pulling images `docker pull`
 
 To download an image from Docker Hub https://hub.docker.com/
 ```ruby
@@ -106,14 +104,13 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
 ```
 
-***
 
 <a name="running-containers"></a>
-### Running and Managing containers `docker run`
+## Running and Managing containers `docker run`
 
 `docker run [options] [image] [command] [args]`
 
-* Before running, pulling image if not installed locally
+### Before running, pulling image if not installed locally
 
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 echo "Hello world"
@@ -130,9 +127,7 @@ Hello world
 root@ird-6-0:~
 ```
 
-***
-
-* Run a container installed locally
+### Run a container installed locally
 
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 ps -ef
@@ -141,34 +136,10 @@ root         1     0  0 10:44 ?        00:00:00 ps -ef
 ```
 Notice the much faster execution time compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
 
-<a name="listing-containers"></a>
-### Listing containers `docker ps`
 
-***
+### Run a container with terminal `docker run -i -t`
 
-* List running containers `docker ps`
-
-```ruby
-root@ird-6-0:~ docker ps
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-````
-
-* List all containers (including containers that are stopped) `docker ps -a`
-```ruby
-root@ird-6-0:~ docker ps -a
-CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS                          PORTS               NAMES
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ago   Exited (0) About a minute ago                       gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"               About a minute ago   Exited (0) About a minute ago                       wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   2 minutes ago        Exited (0) 2 minutes ago                            unruffled_bose
-root@ird-6-0:~# 
-```
-
-***
-
-<a name="containers-with-terminal"></a>
-### Container with terminal `docker run -i -t`
-
-#### to create a container with terminal
+##### to create a container with terminal
 * `-i` to connect to STDIN on the container
 * `-t` to get a pseudo-terminal
 * Note: You need to run a terminal process as your command (e.g. bash)
@@ -216,8 +187,27 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About an hour ago
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
 ```
 
-<a name="containers-processes"></a>
-### Container processes `docker ps`
+<a name="listing-containers"></a>
+## Listing containers `docker ps`
+
+* List running containers `docker ps`
+
+```ruby
+root@ird-6-0:~ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+````
+
+* List all containers (including containers that are stopped) `docker ps -a`
+```ruby
+root@ird-6-0:~ docker ps -a
+CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS                          PORTS               NAMES
+c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ago   Exited (0) About a minute ago                       gracious_wozniak
+8500fd529452        ubuntu:14.04        "ps -ef"               About a minute ago   Exited (0) About a minute ago                       wonderful_archimedes
+2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   2 minutes ago        Exited (0) 2 minutes ago                            unruffled_bose
+root@ird-6-0:~# 
+```
+
+***
 
 #### Getting long ID `docker ps -a --no-trunc``
 
