@@ -23,11 +23,6 @@ using a Docker client on ubuntu 16.03
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 
 
-
-
-<a name="stopping-container"></a>
-##  Stopping a container `docker stop` or `docker kill`
-
 <!-- /TOC -->
 
 ***
