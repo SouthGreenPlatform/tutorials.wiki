@@ -14,6 +14,8 @@ using a Docker client on ubuntu 16.03
 - [Pulling images `docker pull`](#pulling-images)
 - [Running and Managing containers `docker run`](#running-containers)
 - [Listing containers `docker ps`](#listing-containers)
+- [Filtering containers with `docker ps --filter`](#filtering-containers)
+
 
 <!-- /TOC -->
 
@@ -138,8 +140,6 @@ root         1     0  0 10:44 ?        00:00:00 ps -ef
 
 
 Run a container with terminal `docker run -i -t`
-
-to create a container with terminal
 * `-i` to connect to STDIN on the container
 * `-t` to get a pseudo-terminal
 * Note: You need to run a terminal process as your command (e.g. bash)
@@ -161,19 +161,19 @@ bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  s
 ````
 
 Exit the terminal 
-* to quit the terminal and return to your host terminal and shutdown the wontainer: `exit`
+* to return to the host terminal with a shutdown of the container `exit`
 
 ```ruby
 root@b60639a139f1:/ exit
 exit
 
-root@ird-6-0:~#docker run -i -t ubuntu:latest bash
+root@ird-6-0:~ docker run -i -t ubuntu:latest bash
 root@46341dc98559:/ ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
 root@46341dc98559:/ exit
 ```
 
-* to exit the terminal without a shutdown, hit `CTRL + P + Q` 
+* to exit the terminal without a shutdown hit `CTRL + P + Q` 
 
 ```ruby
 root@ird-6-0:~ docker ps -a
@@ -181,16 +181,12 @@ CONTAINER ID        IMAGE               COMMAND                CREATED          
 d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"   3 minutes ago       Exited (0) 3 minutes ago                           tender_shaw
 3ab87f074a5e        ubuntu:latest       "bash"                 About an hour ago   Up About an hour                                   relaxed_banach
 46341dc98559        ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"               About an hour ago   Exited (0) About an hour ago                       wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   About an hour ago   Exited (0) About an hour ago                       unruffled_bose
 ```
 
 <a name="listing-containers"></a>
 ## Listing containers `docker ps`
 
-## List running containers `docker ps`
+* List running containers `docker ps`
 
 ```ruby
 root@ird-6-0:~ docker ps
@@ -207,9 +203,7 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ag
 root@ird-6-0:~# 
 ```
 
-***
-
-#### Getting long ID `docker ps -a --no-trunc``
+* Getting long ID `docker ps -a --no-trunc``
 
 ```ruby
 root@ird-6-0:~ docker ps -a --no-trunc
@@ -224,7 +218,7 @@ c7f5969971073330a2fa4bbe53a44162ba0e53dbc264a359ac26188df7a2351a   ubuntu:14.04 
 root@ird-6-0:~# 
 ```
 
-#### Viewing only the short container ID's (active) `docker ps -q`
+* Viewing only the short container ID's (active) `docker ps -q`
 
 ```ruby
 root@ird-6-0:~ docker ps -q
@@ -244,14 +238,16 @@ c7f596997107
 2285688a10fd
 ````
 
-#### Viewing the last container that was started docker ps -l
+* Viewing the last container that was started docker ps -l
 
 ```ruby
 root@ird-6-0:~ docker ps -lq
 d9fb65e39bbd
 ````
 
-#### docker ps filtering `docker ps --filter "motif"
+
+<a name="filtering-containers"></a>
+## Filtering containers with `docker ps --filter`
 
 * Use --filter flag to specify filtering conditions
 
