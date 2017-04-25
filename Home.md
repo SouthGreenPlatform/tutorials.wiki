@@ -41,5 +41,5 @@
 * Gbrowse
 
 ```
-* Docker [[Docker training |Docker training]] [[Docker practical |Docker practical]]
+* Docker : [[Docker training |Docker training]], [[Docker practical |Docker practical]]
 
