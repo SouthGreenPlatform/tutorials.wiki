@@ -10,9 +10,8 @@ using a Docker client on ubuntu 16.03
 
 - [Checking Client and Daemon version `docker version`](#checking-client-version)
 - [Searching for images `docker search`](#searching-for-images)
-- [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf-gatk)
-- [Extracting a subset of samples from a multigenome vcf file with `bcftools`](#sample-from-vcf-bcftools)
-- [Calculating the nucleotide diversity from a vcf file with `vcftools`](#calculating-pi)
+- [Displaying Local Images `docker images`](#displaying-local-images)
+- [Pulling images `docker pull`](#pulling-images)
 
 <!-- /TOC -->
 
@@ -44,7 +43,7 @@ Server:
 ###  Searching for images `docker search`
 
 ```ruby
-root@ird-6-0:~# docker search java
+root@ird-6-0:~ docker search java
 NAME                   DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
 java                   Java is a concurrent, class-based, and obj...   1351      [OK]       
 anapsix/alpine-java    Oracle Java 8 (and 7) with GLIBC 2.23 over...   203                  [OK]
@@ -72,15 +71,15 @@ bigtruedata/java       Base image for java applications                0        
 esycat/java            Oracle Java 8 on Ubuntu LTS                     0                    [OK]
 axeclbr/java           Java on Alpinelinux in Docker.                  0                    [OK]
 ```
-
-### Displays Local Images `docker images`
+<a name="displaying-local-images"></a>
+### Displaying Local Images `docker images`
 
 ```ruby
-root@ird-6-0:~# docker images
+root@ird-6-0:~ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 ```
 
-
+<a name="pulling-images"></a>
 ### Pulling images `docker pull`
 
 * To download an image from Docker Hub 
