@@ -110,7 +110,7 @@ busybox             latest              00f017a8c2a6        6 weeks ago         
 
 `docker run [options] [image] [command] [args]`
 
-### Before running, pulling image if not installed locally
+Before running, pulling image if not installed locally
 
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 echo "Hello world"
@@ -127,7 +127,7 @@ Hello world
 root@ird-6-0:~
 ```
 
-### Run a container installed locally
+Run a container installed locally
 
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 ps -ef
@@ -139,7 +139,7 @@ Notice the much faster execution time compared to the first container that was r
 
 ### Run a container with terminal `docker run -i -t`
 
-##### to create a container with terminal
+to create a container with terminal
 * `-i` to connect to STDIN on the container
 * `-t` to get a pseudo-terminal
 * Note: You need to run a terminal process as your command (e.g. bash)
@@ -160,7 +160,7 @@ root@b60639a139f1:/ ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 ````
 
-#### Exit the terminal 
+Exit the terminal 
 * to quit the terminal and return to your host terminal and shutdown the wontainer: `exit`
 
 ```ruby
@@ -190,7 +190,7 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About an hour ago
 <a name="listing-containers"></a>
 ## Listing containers `docker ps`
 
-* List running containers `docker ps`
+## List running containers `docker ps`
 
 ```ruby
 root@ird-6-0:~ docker ps
