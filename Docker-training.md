@@ -38,7 +38,10 @@ We need, in this tutorial:
 - [Calculating the nucleotide diversity from a vcf file with `vcftools`](#calculating-pi)
 -->
 
+
 <!-- /TOC -->
+
+* Module 1 : introduction Docker 
 
 ***
 
