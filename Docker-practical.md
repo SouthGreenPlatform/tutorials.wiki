@@ -23,6 +23,9 @@ using a Docker client on ubuntu 16.03
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 - [Deleting containers `docker rm`](#deleting-container)
 - [Building image from a container](#building-images-from-container)
+- [Building image from a docker file](#building-images-from-docker-file)
+
+
 
 <!-- /TOC -->
 
@@ -776,7 +779,8 @@ docker system prune
 
 
 <a name="building-images-from-container"></a>
-## Building image from a container
+## Building image from a container  
+* Commit changes from a container as a new image
 
 #### Make changes in a container
 
@@ -828,11 +832,11 @@ The following NEW packages will be installed:
 ####  Comparing container changes
 
 ```ruby
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                      PORTS               NAMES
 5ce9b596993a        ubuntu:14.04        "bash"              3 minutes ago       Exited (0) 22 seconds ago                       vigilant_agnesi
 
-root@ird-6-0:~# docker diff vigilant_agnesi
+root@ird-6-0:~ docker diff vigilant_agnesi
 C /.wh..wh.plnk
 A /.wh..wh.plnk/1001.2052384
 A /.wh..wh.plnk/742.2054036
@@ -846,7 +850,7 @@ C /etc/alternatives/editor.it.1.gz
 C /etc/alternatives/editor.ja.1.gz
 C /etc/alternatives/editor.pl.1.gz
 ```
-
+###### State 
 >A add
 >D delete
 >C change
@@ -854,18 +858,21 @@ C /etc/alternatives/editor.pl.1.gz
 
 #### Docker commit
 
-docker commit [options] [container ID] [repository:tag]
+command saves changes in a container as a new image
+
+`docker commit [options] [container ID] [repository:tag]`
 
 ```ruby
 # save container as a image
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                     PORTS               NAMES
 5ce9b596993a        ubuntu:14.04        "bash"              9 minutes ago       Exited (0) 6 minutes ago                       vigilant_agnesi
-root@ird-6-0:~# docker commit 5ce9b596993a tranchant/myimage:1.0
+
+root@ird-6-0:~ docker commit 5ce9b596993a tranchant/myimage:1.0
 sha256:06bf6c7e7ce09feb8ce56b9124e30bef57526650f2cfb080f8e0e12020471380
 
-#Check that you can see your new image
-root@ird-6-0:~# docker images
+#C heck that you can see your new image
+root@ird-6-0:~ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 tranchant/myimage   1.0                 06bf6c7e7ce0        6 seconds ago       259MB
 tomcat              latest              1f6eab5f63d3        12 hours ago        367MB
@@ -874,39 +881,38 @@ ubuntu              14.04               302fa07d8117        12 days ago         
 centos              7                   a8493f5f50ff        2 weeks ago         192MB
 nginx               latest              5766334bdaa0        2 weeks ago         183MB
 busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
-root@ird-6-0:~# 
 
 # create a container using the new image 
-root@ird-6-0:~# docker run -i -t tranchant/myimage:1.0 bash
-root@2d7c5086e193:/#
+root@ird-6-0:~ docker run -i -t tranchant/myimage:1.0 bash
+root@2d7c5086e193:/
 
 # Verify that vim and wget are installed
-root@2d7c5086e193:/# vim 
-root@2d7c5086e193:/# wget
+root@2d7c5086e193:/ vim 
+root@2d7c5086e193:/ wget
 wget: missing URL
 Usage: wget [OPTION]... [URL]...
 
 Try `wget --help' for more options.
 
 # Create a file in your container
-root@2d7c5086e193:/# touch newFileImage
-root@2d7c5086e193:/# ls
+root@2d7c5086e193:/ touch newFileImage
+root@2d7c5086e193:/ ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  newFileImage  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
 
-root@2d7c5086e193:/# exit
+root@2d7c5086e193:/ exit
 exit
 
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE                   COMMAND             CREATED             STATUS                      PORTS               NAMES
 2d7c5086e193        tranchant/myimage:1.0   "bash"              4 minutes ago       Exited (0) 3 minutes ago                        peaceful_goldwasser
 5ce9b596993a        ubuntu:14.04            "bash"              16 minutes ago      Exited (0) 14 minutes ago                       vigilant_agnesi
 
 # Commit that as a new image
-root@ird-6-0:~# docker commit 2d7c5086e193 tranchant/myimage:1.1
+root@ird-6-0:~ docker commit 2d7c5086e193 tranchant/myimage:1.1
 sha256:2bb7abf1ab43de115aef3707611a6a29f137b25072c1ccce39da118d96e46f44
 
 # check image creation
-root@ird-6-0:~# docker images
+root@ird-6-0:~ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 tranchant/myimage   1.1                 2bb7abf1ab43        16 seconds ago      259MB
 tranchant/myimage   1.0                 06bf6c7e7ce0        7 minutes ago       259MB
@@ -918,7 +924,7 @@ nginx               latest              5766334bdaa0        2 weeks ago         
 busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
 
 # check the diff between the two lastest version of your image
-root@ird-6-0:~# docker diff peaceful_goldwasser
+root@ird-6-0:~ docker diff peaceful_goldwasser
 A /newFileImage
 C /root
 C /root/.bash_history
@@ -927,8 +933,8 @@ root@ird-6-0:~#
 
 ```
 
-
-### Building image from a docker file
+<a name="building-images-from-docker-file"></a>
+## Building image from  a docker file
 
 #### Create a docker file
 ```ruby
