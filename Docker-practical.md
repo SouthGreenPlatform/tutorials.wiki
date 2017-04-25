@@ -412,23 +412,9 @@ systemd(1)─┬─accounts-daemon(1263)─┬─{gdbus}(1293)
 
 root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS                          PORTS                                           NAMES
-6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   About a minute ago   Exited (0) 45 seconds ago                                                       quizzical_northcutt
-f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   About a minute ago   Exited (0) 51 seconds ago                                                       adoring_dubinsky
-5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   About a minute ago   Created                                                                         youthful_carson
-4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   2 minutes ago        Exited (0) About a minute ago                                                   compassionate_sammet
-385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   4 minutes ago        Exited (0) 3 minutes ago                                                        pedantic_hermann
-4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   4 minutes ago        Created                                                                         angry_mclean
-cfde79d01b56        ubuntu:latest       "bash"                   17 minutes ago       Up 17 minutes                                                                   flamboyant_agnesi
 bb5e2700e883        nginx               "nginx -g 'daemon ..."   23 minutes ago       Up 23 minutes                   0.0.0.0:32769->80/tcp, 0.0.0.0:32768->443/tcp   cranky_fermat
 6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   26 minutes ago       Exited (0) 25 minutes ago                                                       wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   27 minutes ago       Exited (0) 26 minutes ago                                                       vibrant_lichterman
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     36 minutes ago       Exited (0) 36 minutes ago                                                       tender_shaw
 3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago          Up 2 hours                                                                      relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                   2 hours ago          Exited (0) 2 hours ago                                                          amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                   2 hours ago          Exited (0) 2 hours ago                                                          frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago          Exited (0) 2 hours ago                                                          gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago          Exited (0) 2 hours ago                                                          wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago          Exited (0) 2 hours ago                                                          unruffled_bose
 
 root@ird-6-0:~# docker exec -i -t 3ab87f074a5e bash
 root@3ab87f074a5e:/# ls
@@ -440,24 +426,10 @@ root@ird-6-0:~# docker stop bb5e2700e883
 bb5e2700e883
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
-6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   6 minutes ago       Exited (0) 5 minutes ago                        quizzical_northcutt
-f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   6 minutes ago       Exited (0) 5 minutes ago                        adoring_dubinsky
-5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   6 minutes ago       Created                                         youthful_carson
-4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   7 minutes ago       Exited (0) 6 minutes ago                        compassionate_sammet
-385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   8 minutes ago       Exited (0) 8 minutes ago                        pedantic_hermann
 4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   9 minutes ago       Created                                         angry_mclean
 cfde79d01b56        ubuntu:latest       "bash"                   22 minutes ago      Up 22 minutes                                   flamboyant_agnesi
-bb5e2700e883        nginx               "nginx -g 'daemon ..."   28 minutes ago      Exited (0) 5 seconds ago                        cranky_fermat
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   31 minutes ago      Exited (0) 30 minutes ago                       wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   31 minutes ago      Exited (0) 30 minutes ago                       vibrant_lichterman
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     40 minutes ago      Exited (0) 40 minutes ago                       tender_shaw
 3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                      relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                          amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                          frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                          gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                          wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                          unruffled_bose
-root@ird-6-0:~# 
+
 
 ```
 #Inspecting container logs
@@ -482,6 +454,7 @@ PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
 64 bytes from 127.0.0.1: icmp_seq=13 ttl=64 time=0.084 ms
 64 bytes from 127.0.0.1: icmp_seq=14 ttl=64 time=0.138 ms
 64 bytes from 127.0.0.1: icmp_seq=15 ttl=64 time=0.085 ms
+
 root@ird-6-0:~# docker logs -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
 PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
 64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.081 ms
@@ -501,24 +474,9 @@ PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
 64 bytes from 127.0.0.1: icmp_seq=15 ttl=64 time=0.085 ms
 64 bytes from 127.0.0.1: icmp_seq=16 ttl=64 time=0.086 ms
 64 bytes from 127.0.0.1: icmp_seq=17 ttl=64 time=0.078 ms
-64 bytes from 127.0.0.1: icmp_seq=18 ttl=64 time=0.086 ms
-64 bytes from 127.0.0.1: icmp_seq=19 ttl=64 time=0.066 ms
-64 bytes from 127.0.0.1: icmp_seq=20 ttl=64 time=0.060 ms
-64 bytes from 127.0.0.1: icmp_seq=21 ttl=64 time=0.079 ms
-64 bytes from 127.0.0.1: icmp_seq=22 ttl=64 time=0.068 ms
-64 bytes from 127.0.0.1: icmp_seq=23 ttl=64 time=0.063 ms
-64 bytes from 127.0.0.1: icmp_seq=24 ttl=64 time=0.078 ms
-64 bytes from 127.0.0.1: icmp_seq=25 ttl=64 time=0.049 ms
-64 bytes from 127.0.0.1: icmp_seq=26 ttl=64 time=0.069 ms
-64 bytes from 127.0.0.1: icmp_seq=27 ttl=64 time=0.067 ms
-64 bytes from 127.0.0.1: icmp_seq=28 ttl=64 time=0.049 ms
-64 bytes from 127.0.0.1: icmp_seq=29 ttl=64 time=0.058 ms
-64 bytes from 127.0.0.1: icmp_seq=30 ttl=64 time=0.082 ms
-64 bytes from 127.0.0.1: icmp_seq=31 ttl=64 time=0.079 ms
-64 bytes from 127.0.0.1: icmp_seq=32 ttl=64 time=0.079 ms
-64 bytes from 127.0.0.1: icmp_seq=33 ttl=64 time=0.056 ms
-64 bytes from 127.0.0.1: icmp_seq=34 ttl=64 time=0.082 ms
+...
 ^C
+
 root@ird-6-0:~# docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af26d38274262ee814b345c85b
 64 bytes from 127.0.0.1: icmp_seq=36 ttl=64 time=0.086 ms
 64 bytes from 127.0.0.1: icmp_seq=37 ttl=64 time=0.077 ms
@@ -545,27 +503,16 @@ root@ird-6-0:~#
 
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
-7c3ff65d2d45        ubuntu:14.04        "ping 127.0.0.1 -c..."   6 minutes ago       Exited (0) 4 minutes ago                           wonderful_cray
-6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   14 minutes ago      Exited (0) 14 minutes ago                          quizzical_northcutt
-f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   15 minutes ago      Exited (0) 14 minutes ago                          adoring_dubinsky
 5f3934ef5c97        ubuntu:latest       "ping 127.0.0.1 -c 50"   15 minutes ago      Created                                            youthful_carson
-4fab6f1e4d59        ubuntu:14.04        "ping 127.0.0.1 -c 50"   16 minutes ago      Exited (0) 15 minutes ago                          compassionate_sammet
-385307d90b44        ubuntu:14.04        "ping 127.0.0.1 -c 50"   17 minutes ago      Exited (0) 16 minutes ago                          pedantic_hermann
 4b8f17028ed9        ubuntu:latest       "ping 127.0.0.1 -c 50"   18 minutes ago      Created                                            angry_mclean
 cfde79d01b56        ubuntu:latest       "bash"                   31 minutes ago      Up 31 minutes                                      flamboyant_agnesi
-bb5e2700e883        nginx               "nginx -g 'daemon ..."   36 minutes ago      Exited (0) 8 minutes ago                           cranky_fermat
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   40 minutes ago      Exited (0) 39 minutes ago                          wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   40 minutes ago      Exited (0) 39 minutes ago                          vibrant_lichterman
-d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"     About an hour ago   Exited (0) About an hour ago                       tender_shaw
 3ab87f074a5e        ubuntu:latest       "bash"                   2 hours ago         Up 2 hours                                         relaxed_banach
-46341dc98559        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             amazing_franklin
-b60639a139f1        ubuntu:latest       "bash"                   2 hours ago         Exited (0) 2 hours ago                             frosty_darwin
-c7f596997107        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                             gracious_wozniak
-8500fd529452        ubuntu:14.04        "ps -ef"                 2 hours ago         Exited (0) 2 hours ago                             wonderful_archimedes
-2285688a10fd        ubuntu:14.04        "echo 'Hello world'"     2 hours ago         Exited (0) 2 hours ago                             unruffled_bose
+
 root@ird-6-0:~# docker start -a bb5e2700e883
 ^Z
 ^Z
+
+
 ^Croot@ird-6-0:~# docker run -d tomcat
 Unable to find image 'tomcat:latest' locally
 latest: Pulling from library/tomcat
@@ -653,25 +600,7 @@ root@ird-6-0:~# docker start -a 4aba76e87bce9029dbd65f297cc1eb3f89886492e98b1413
 25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server number:         8.5.14.0
 25-Apr-2017 13:00:21.200 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
 25-Apr-2017 13:00:21.201 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            4.4.0-72-generic
-25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
-25-Apr-2017 13:00:21.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /usr/lib/jvm/java-8-openjdk-amd64/jre
-25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           1.8.0_121-8u121-b13-1~bpo8+1-b13
-25-Apr-2017 13:00:21.205 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
-25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
-25-Apr-2017 13:00:21.206 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
-25-Apr-2017 13:00:21.208 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
-25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
-25-Apr-2017 13:00:21.209 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
-25-Apr-2017 13:00:21.210 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
-25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
-25-Apr-2017 13:00:21.211 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
-25-Apr-2017 13:00:21.212 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
-25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded APR based Apache Tomcat Native library 1.2.12 using APR version 1.5.1.
-25-Apr-2017 13:00:21.213 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true].
-25-Apr-2017 13:00:21.214 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
-25-Apr-2017 13:00:21.225 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized (OpenSSL 1.1.0e  16 Feb 2017)
-25-Apr-2017 13:00:21.442 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
-25-Apr-2017 13:00:21.489 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
+...
 25-Apr-2017 13:00:21.496 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["ajp-nio-8009"]
 25-Apr-2017 13:00:21.498 INFO [main] org.apache.tomcat.util.net.NioSelectorPool.getSharedSelector Using a shared selector for servlet write/read
 25-Apr-2017 13:00:21.500 INFO [main] org.apache.catalina.startup.Catalina.load Initialization processed in 1286 ms
