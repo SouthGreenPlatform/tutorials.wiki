@@ -19,8 +19,7 @@ using a Docker client on ubuntu 16.03
 - [An other pratical container to check container process](#other-practical-container)
 - [Running containers executed by detached mode or not finished `docker exec`](#running-containers-detached-notfinished)
 - [Displays the entire log output from the time the container was created `docker logs`](#displaying-log)
-
-
+- [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 
 
 <!-- /TOC -->
@@ -488,7 +487,13 @@ root@ird-6-0:~ docker logs --tail 10 -f 7c3ff65d2d4549038c0f4ef8fa691478d7ca41af
 64 bytes from 127.0.0.1: icmp_seq=55 ttl=64 time=0.072 ms
 ^C
 root@ird-6-0:~
+```
 
+
+<a name="stopping-container"></a>
+##  Stopping a container `docker stop` or `docker kill`
+
+```ruby
 root@ird-6-0:~# docker run -d tomcat
 Unable to find image 'tomcat:latest' locally
 latest: Pulling from library/tomcat
