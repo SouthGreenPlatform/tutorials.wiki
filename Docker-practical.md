@@ -1257,6 +1257,12 @@ Usage: wget [OPTION]... [URL]...
 Try `wget --help' for more options.
 root@30c389e6dff5:/# 
 
+root@ird-6-0:~/myimage# docker run  tranchant/mynewimage:1.0 wget
+wget: missing URL
+Usage: wget [OPTION]... [URL]...
+
+Try `wget --help' for more options.
+
 ```
 
 #### 
