@@ -22,7 +22,7 @@ using a Docker client on ubuntu 16.03
 ###  Checking Client and Daemon version `docker version`
 
 ```ruby
-root@ird-6-0:~# docker version
+root@ird-6-0:~ docker version
 Client:
  Version:      17.04.0-ce
  API version:  1.28
