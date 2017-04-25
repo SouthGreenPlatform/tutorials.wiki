@@ -174,8 +174,28 @@ busybox             latest              00f017a8c2a6        6 weeks ago         
 
 ### Running and Managing containers
 
+docker run [options] [image] [command] [args]
+
 ```ruby
-blabla
+#pull image si on l a pas (cli)
+root@ird-6-0:~# docker run ubuntu:14.04 echo "Hello world"
+Unable to find image 'ubuntu:14.04' locally
+14.04: Pulling from library/ubuntu
+8f229c550c2e: Pull complete 
+8e1fb71e8df6: Pull complete 
+f75a34586856: Pull complete 
+8744e322b832: Pull complete 
+d5165bfce78f: Pull complete 
+Digest: sha256:edf05697d8ea17028a69726b4b450ad48da8b29884cd640fec950c904bfb50ce
+Status: Downloaded newer image for ubuntu:14.04
+Hello world
+root@ird-6-0:~# 
+```
+
+```ruby
+root@ird-6-0:~# docker run ubuntu:14.04 ps -ef
+UID        PID  PPID  C STIME TTY          TIME CMD
+root         1     0  0 10:44 ?        00:00:00 ps -ef
 ```
 
 ### Docker Engine
