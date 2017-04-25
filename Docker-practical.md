@@ -385,9 +385,13 @@ root@3ab87f074a5e:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 ```
 
-ruby```
+### Stopping a container
 
-docker stop
+* docker stop
+* docker kill
+
+```ruby
+
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS                          PORTS                                           NAMES
 6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   About a minute ago   Exited (0) 45 seconds ago                                                       quizzical_northcutt
