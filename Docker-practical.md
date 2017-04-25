@@ -322,16 +322,62 @@ root      1384  1346  0 10:36 pts/1    00:00:00 -bash
 root      2448  2428  0 10:54 pts/2    00:00:00 bash
 root      2873  2815  0 12:06 pts/3    00:00:00 -bash
 root      3786  3756  0 12:26 pts/4    00:00:00 bash
-root      3832  2873  0 12:29 pts/3    00:00:00 grep --color=auto bash
-root@ird-6-0:~# ps -ef | grep docker
+root      3841  2873  0 12:35 pts/3    00:00:00 grep --color=auto bash
+root@ird-6-0:~# ps -ef | grep docker-containerd
 root      2428 30605  0 10:54 ?        00:00:00 docker-containerd-shim 3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b /var/run/docker/libcontainerd/3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b docker-runc
-root      3623 30598  0 12:20 ?        00:00:00 /usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 32768 -container-ip 172.17.0.3 -container-port 443
-root      3635 30598  0 12:20 ?        00:00:00 /usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 32769 -container-ip 172.17.0.3 -container-port 80
 root      3641 30605  0 12:20 ?        00:00:00 docker-containerd-shim bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b /var/run/docker/libcontainerd/bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b docker-runc
 root      3756 30605  0 12:26 ?        00:00:00 docker-containerd-shim cfde79d01b565015565d25738f8ee655f050aefa89ec367bf35adff7c6859e2a /var/run/docker/libcontainerd/cfde79d01b565015565d25738f8ee655f050aefa89ec367bf35adff7c6859e2a docker-runc
-root      3834  2873  0 12:31 pts/3    00:00:00 grep --color=auto docker
-root     30598     1  0 08:43 ?        00:01:26 /usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=digitalocean
+root      3843  2873  0 12:35 pts/3    00:00:00 grep --color=auto docker-containerd
 root     30605 30598  0 08:43 ?        00:00:25 docker-containerd -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libcontainerd/containerd --shim docker-containerd-shim --runtime docker-runc
+root@ird-6-0:~# 
+
+root@ird-6-0:~# pstree -p
+systemd(1)─┬─accounts-daemon(1263)─┬─{gdbus}(1293)
+           │                       └─{gmain}(1285)
+           ├─acpid(1303)
+           ├─agetty(1430)
+           ├─agetty(1437)
+           ├─atd(1322)
+           ├─cron(1272)
+           ├─dbus-daemon(1274)
+           ├─dockerd(30598)─┬─docker-containe(30605)─┬─docker-containe(2428)─┬─bash(2448)
+           │                │                        │                       ├─{docker-containe}(2429)
+           │                │                        │                       ├─{docker-containe}(2430)
+           │                │                        │                       ├─{docker-containe}(2431)
+           │                │                        │                       ├─{docker-containe}(2432)
+           │                │                        │                       ├─{docker-containe}(2433)
+           │                │                        │                       ├─{docker-containe}(2435)
+           │                │                        │                       ├─{docker-containe}(2442)
+           │                │                        │                       └─{docker-containe}(2443)
+           │                │                        ├─docker-containe(3641)─┬─nginx(3659)───nginx(3684)
+           │                │                        │                       ├─{docker-containe}(3642)
+           │                │                        │                       ├─{docker-containe}(3643)
+           │                │                        │                       ├─{docker-containe}(3644)
+           │                │                        │                       ├─{docker-containe}(3645)
+           │                │                        │                       ├─{docker-containe}(3646)
+           │                │                        │                       ├─{docker-containe}(3647)
+           │                │                        │                       ├─{docker-containe}(3649)
+           │                │                        │                       └─{docker-containe}(3650)
+           │                │                        ├─docker-containe(3756)─┬─bash(3786)
+           │                │                        │                       ├─{docker-containe}(3758)
+           │                │                        │                       ├─{docker-containe}(3759)
+           │                │                        │                       ├─{docker-containe}(3760)
+           │                │                        │                       ├─{docker-containe}(3764)
+           │                │                        │                       ├─{docker-containe}(3767)
+           │                │                        │                       ├─{docker-containe}(3780)
+           │                │                        │                       ├─{docker-containe}(3782)
+           │                │                        │                       └─{docker-containe}(3783)
+           │                │                        ├─{docker-containe}(30606)
+           │                │                        ├─{docker-containe}(30607)
+           │                │                        ├─{docker-containe}(30608)
+           │                │                        ├─{docker-containe}(30610)
+           │                │                        ├─{docker-containe}(30611)
+           │                │                        ├─{docker-containe}(30643)
+           │                │                        ├─{docker-containe}(30885)
+           │                │                        ├─{docker-containe}(30887)
+           │                │                        ├─{docker-containe}(1596)
+           │                │                        ├─{docker-containe}(2987)
+           │                │                        └─{docker-containe}(3406)
 ```
 
 http:/ip:32769
