@@ -42,6 +42,20 @@ We need, in this tutorial:
 <!-- /TOC -->
 
 * Module 1 : introduction Docker 
+> build / developer workflows -> production et compilation image (DEV)
+outil : Docker toolbox
+
+> ship / registry services: trancsport et stovkage image
+stockage images produites pendant la phase de dev
+outil : 
+- Docker Hub = "github" docker = plateforme mutualisée en ligne de reference https://hub.docker.com/
+- Docker Trusted Registry avec interface (commerciale)
+- Registry open souce de Docker sans interface
+
+> run en envt dev ou prod : gestion des dockers
+- docker cloud (plateforme en ligne payante ) qui permet de deployer les conteners crées
+- docker Universal Control Plane / Docker data center
+
 
 ***
 
