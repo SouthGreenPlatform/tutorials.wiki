@@ -952,6 +952,107 @@ docker system prune
 
 ### Building image
 
+#### Make changes in a container
+
+```ruby
+root@ird-6-0:~# docker run -i -t ubuntu:14.04 bash
+   
+root@5ce9b596993a:/# apt-get update
+Ign http://archive.ubuntu.com trusty InRelease
+Get:1 http://archive.ubuntu.com trusty-updates InRelease [65.9 kB]
+Get:2 http://archive.ubuntu.com trusty-security InRelease [65.9 kB]
+Get:3 http://archive.ubuntu.com trusty Release.gpg [933 B]
+Get:4 http://archive.ubuntu.com trusty Release [58.5 kB]
+Get:5 http://archive.ubuntu.com trusty-updates/main Sources [489 kB]
+Get:6 http://archive.ubuntu.com trusty-updates/restricted Sources [6467 B]
+Get:7 http://archive.ubuntu.com trusty-updates/universe Sources [225 kB]
+Get:8 http://archive.ubuntu.com trusty-updates/main amd64 Packages [1223 kB]   
+Get:9 http://archive.ubuntu.com trusty-updates/restricted amd64 Packages [21.2 kB]
+Get:10 http://archive.ubuntu.com trusty-updates/universe amd64 Packages [522 kB]
+Get:11 http://archive.ubuntu.com trusty-security/main Sources [164 kB]         
+Get:12 http://archive.ubuntu.com trusty-security/restricted Sources [5066 B]   
+Get:13 http://archive.ubuntu.com trusty-security/universe Sources [62.1 kB]    
+Get:14 http://archive.ubuntu.com trusty-security/main amd64 Packages [757 kB]  
+Get:15 http://archive.ubuntu.com trusty-security/restricted amd64 Packages [17.8 kB]
+Get:16 http://archive.ubuntu.com trusty-security/universe amd64 Packages [201 kB]
+Get:17 http://archive.ubuntu.com trusty/main Sources [1335 kB]                 
+Get:18 http://archive.ubuntu.com trusty/restricted Sources [5335 B]            
+Get:19 http://archive.ubuntu.com trusty/universe Sources [7926 kB]             
+Get:20 http://archive.ubuntu.com trusty/main amd64 Packages [1743 kB]          
+Get:21 http://archive.ubuntu.com trusty/restricted amd64 Packages [16.0 kB]    
+Get:22 http://archive.ubuntu.com trusty/universe amd64 Packages [7589 kB]      
+Fetched 22.5 MB in 11s (2001 kB/s)                                             
+Reading package lists... Done
+
+root@5ce9b596993a:/# root@5ce9b596993a:/# apt-get install -y wget vim
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following extra packages will be installed:
+  ca-certificates libgpm2 libidn11 libpython2.7 libpython2.7-minimal
+  libpython2.7-stdlib openssl vim-runtime
+Suggested packages:
+  gpm ctags vim-doc vim-scripts
+The following NEW packages will be installed:
+  ca-certificates libgpm2 libidn11 libpython2.7 libpython2.7-minimal
+...
+
+```
+
+####  Comparing container changes
+
+``ruby
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                      PORTS               NAMES
+5ce9b596993a        ubuntu:14.04        "bash"              3 minutes ago       Exited (0) 22 seconds ago                       vigilant_agnesi
+
+root@ird-6-0:~# docker diff vigilant_agnesi
+C /.wh..wh.plnk
+A /.wh..wh.plnk/1001.2052384
+A /.wh..wh.plnk/742.2054036
+A /.wh..wh.plnk/995.2054023
+C /etc
+C /etc/alternatives
+C /etc/alternatives/editor
+C /etc/alternatives/editor.1.gz
+C /etc/alternatives/editor.fr.1.gz
+C /etc/alternatives/editor.it.1.gz
+C /etc/alternatives/editor.ja.1.gz
+C /etc/alternatives/editor.pl.1.gz
+```
+A add
+D delete
+C 
+
+### Docker commit
+
+docker commit [options] [container ID] [repository:tag]
+
+```ruby
+# save container as a image
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS                     PORTS               NAMES
+5ce9b596993a        ubuntu:14.04        "bash"              9 minutes ago       Exited (0) 6 minutes ago                       vigilant_agnesi
+root@ird-6-0:~# docker commit 5ce9b596993a tranchant/myimage:1.0
+sha256:06bf6c7e7ce09feb8ce56b9124e30bef57526650f2cfb080f8e0e12020471380
+
+#Check that you can see your new image
+root@ird-6-0:~# docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+tranchant/myimage   1.0                 06bf6c7e7ce0        6 seconds ago       259MB
+tomcat              latest              1f6eab5f63d3        12 hours ago        367MB
+ubuntu              latest              f7b3f317ec73        15 hours ago        117MB
+ubuntu              14.04               302fa07d8117        12 days ago         188MB
+centos              7                   a8493f5f50ff        2 weeks ago         192MB
+nginx               latest              5766334bdaa0        2 weeks ago         183MB
+busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
+root@ird-6-0:~# 
+
+# create a container using the new image 
+root@ird-6-0:~# docker run -i -t tranchant/myimage:1.0 bash
+root@2d7c5086e193:/#
+```
+
 http:/ip:32769
 ## Url
 
