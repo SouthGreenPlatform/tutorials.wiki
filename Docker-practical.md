@@ -4,6 +4,20 @@
 
 ubuntu 16.03
 
+## Summary
+
+<!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+- [Extracting list of samples from a vcf file with `grep`and `cut`commands](#sample-list)
+- [Extracting a subset of samples from a multigenome vcf file with `GATK selectVariants`](#sample-from-vcf-gatk)
+- [Extracting a subset of samples from a multigenome vcf file with `bcftools`](#sample-from-vcf-bcftools)
+- [Calculating the nucleotide diversity from a vcf file with `vcftools`](#calculating-pi)
+
+<!-- /TOC -->
+
+***
+
+<a name="sample-list"></a>
 ###  Checking Client and Daemon version
 
 Run
@@ -1103,6 +1117,138 @@ root@ird-6-0:~#
 
 
 ### Building image from a docker file
+
+#### Create a docker file
+```ruby
+#create myimage directory
+root@ird-6-0:~# mkdir myimage
+root@ird-6-0:~# cd myimage/
+root@ird-6-0:~/myimage# vi Dockerfile
+root@ird-6-0:~/myimage# 
+```
+* Dockerfile 
+```ruby
+FROM ubuntu:14.04
+
+RUN apt-get update
+RUN apt-get install -y wget
+
+```
+
+#### Build an image
+```ruby
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/3 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/3 : RUN apt-get update
+ ---> Running in eef177eacce6
+Ign http://archive.ubuntu.com trusty InRelease
+Get:1 http://archive.ubuntu.com trusty-updates InRelease [65.9 kB]
+Get:2 http://archive.ubuntu.com trusty-security InRelease [65.9 kB]
+Get:3 http://archive.ubuntu.com trusty Release.gpg [933 B]
+Get:4 http://archive.ubuntu.com trusty Release [58.5 kB]
+Get:5 http://archive.ubuntu.com trusty-updates/main Sources [489 kB]
+Get:6 http://archive.ubuntu.com trusty-updates/restricted Sources [6467 B]
+Get:7 http://archive.ubuntu.com trusty-updates/universe Sources [225 kB]
+Get:8 http://archive.ubuntu.com trusty-updates/main amd64 Packages [1223 kB]
+Get:9 http://archive.ubuntu.com trusty-updates/restricted amd64 Packages [21.2 kB]
+Get:10 http://archive.ubuntu.com trusty-updates/universe amd64 Packages [522 kB]
+Get:11 http://archive.ubuntu.com trusty-security/main Sources [164 kB]
+Get:12 http://archive.ubuntu.com trusty-security/restricted Sources [5066 B]
+Get:13 http://archive.ubuntu.com trusty-security/universe Sources [62.1 kB]
+Get:14 http://archive.ubuntu.com trusty-security/main amd64 Packages [757 kB]
+Get:15 http://archive.ubuntu.com trusty-security/restricted amd64 Packages [17.8 kB]
+Get:16 http://archive.ubuntu.com trusty-security/universe amd64 Packages [201 kB]
+Get:17 http://archive.ubuntu.com trusty/main Sources [1335 kB]
+Get:18 http://archive.ubuntu.com trusty/restricted Sources [5335 B]
+Get:19 http://archive.ubuntu.com trusty/universe Sources [7926 kB]
+Get:20 http://archive.ubuntu.com trusty/main amd64 Packages [1743 kB]
+Get:21 http://archive.ubuntu.com trusty/restricted amd64 Packages [16.0 kB]
+Get:22 http://archive.ubuntu.com trusty/universe amd64 Packages [7589 kB]
+Fetched 22.5 MB in 10s (2170 kB/s)
+Reading package lists...
+ ---> 55ee8e33a42d
+Removing intermediate container eef177eacce6
+Step 3/3 : RUN apt-get install -y wget
+ ---> Running in b0dfc152a050
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following extra packages will be installed:
+  ca-certificates libidn11 openssl
+The following NEW packages will be installed:
+  ca-certificates libidn11 openssl wget
+0 upgraded, 4 newly installed, 0 to remove and 0 not upgraded.
+Need to get 1044 kB of archives.
+After this operation, 2415 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libidn11 amd64 1.28-1ubuntu2.1 [94.4 kB]
+Get:2 http://archive.ubuntu.com/ubuntu/ trusty-updates/main openssl amd64 1.0.1f-1ubuntu2.22 [489 kB]
+Get:3 http://archive.ubuntu.com/ubuntu/ trusty-updates/main ca-certificates all 20160104ubuntu0.14.04.1 [190 kB]
+Get:4 http://archive.ubuntu.com/ubuntu/ trusty-updates/main wget amd64 1.15-1ubuntu1.14.04.2 [271 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 1044 kB in 0s (1408 kB/s)
+Selecting previously unselected package libidn11:amd64.
+(Reading database ... 11569 files and directories currently installed.)
+Preparing to unpack .../libidn11_1.28-1ubuntu2.1_amd64.deb ...
+Unpacking libidn11:amd64 (1.28-1ubuntu2.1) ...
+Selecting previously unselected package openssl.
+Preparing to unpack .../openssl_1.0.1f-1ubuntu2.22_amd64.deb ...
+Unpacking openssl (1.0.1f-1ubuntu2.22) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../ca-certificates_20160104ubuntu0.14.04.1_all.deb ...
+Unpacking ca-certificates (20160104ubuntu0.14.04.1) ...
+Selecting previously unselected package wget.
+Preparing to unpack .../wget_1.15-1ubuntu1.14.04.2_amd64.deb ...
+Unpacking wget (1.15-1ubuntu1.14.04.2) ...
+Setting up libidn11:amd64 (1.28-1ubuntu2.1) ...
+Setting up openssl (1.0.1f-1ubuntu2.22) ...
+Setting up ca-certificates (20160104ubuntu0.14.04.1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+Setting up wget (1.15-1ubuntu1.14.04.2) ...
+Processing triggers for libc-bin (2.19-0ubuntu6.11) ...
+Processing triggers for ca-certificates (20160104ubuntu0.14.04.1) ...
+Updating certificates in /etc/ssl/certs... 173 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d....done.
+ ---> d68b225ac671
+Removing intermediate container b0dfc152a050
+Successfully built d68b225ac671
+```
+
+### Checking image creation
+
+```ruby
+root@ird-6-0:~/myimage# docker images
+REPOSITORY             TAG                 IMAGE ID            CREATED              SIZE
+tranchant/mynewimage   1.0                 d68b225ac671        About a minute ago   217MB
+tranchant/myimage      1.1                 2bb7abf1ab43        24 minutes ago       259MB
+tranchant/myimage      1.0                 06bf6c7e7ce0        31 minutes ago       259MB
+tomcat                 latest              1f6eab5f63d3        13 hours ago         367MB
+ubuntu                 latest              f7b3f317ec73        16 hours ago         117MB
+ubuntu                 14.04               302fa07d8117        12 days ago          188MB
+centos                 7                   a8493f5f50ff        2 weeks ago          192MB
+nginx                  latest              5766334bdaa0        2 weeks ago          183MB
+busybox                latest              00f017a8c2a6        6 weeks ago          1.11MB
+root@ird-6-0:~/myimage# 
+```
+
+### Running image
+```ruby
+
+```
+
+#### 
 http:/ip:32769
 ## Url
 
