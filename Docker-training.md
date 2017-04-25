@@ -90,3 +90,8 @@ image
 
 #### Committing changes in a container
 pas automatisable!
+
+#### build from a DockerFile
+* programs to install
+* base images to use **FROM**
+* commands to run ** RUN cmde **
