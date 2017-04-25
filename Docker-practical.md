@@ -106,6 +106,8 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 busybox             latest              00f017a8c2a6        6 weeks ago         1.11MB
 ```
 
+***
+
 <a name="running-containers"></a>
 ### Running and Managing containers `docker run`
 
@@ -128,6 +130,8 @@ Hello world
 root@ird-6-0:~
 ```
 
+***
+
 * Run a container installed locally
 
 ```ruby
@@ -139,6 +143,8 @@ Notice the much faster execution time compared to the first container that was r
 
 <a name="listing-containers"></a>
 ### Listing containers `docker ps`
+
+***
 
 * List running containers `docker ps`
 
@@ -156,6 +162,8 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ag
 2285688a10fd        ubuntu:14.04        "echo 'Hello world'"   2 minutes ago        Exited (0) 2 minutes ago                            unruffled_bose
 root@ird-6-0:~# 
 ```
+
+***
 
 <a name="containers-with-terminal"></a>
 ### Container with terminal `docker run -i -t`
