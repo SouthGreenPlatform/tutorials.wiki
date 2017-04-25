@@ -142,8 +142,12 @@ esycat/java            Oracle Java 8 on Ubuntu LTS                     0        
 axeclbr/java           Java on Alpinelinux in Docker.                  0                    [OK]
 ```
 
+### Displays images installed locally
 
-
+```ruby
+root@ird-6-0:~# docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+```
 ### Docker Engine
 <a name="sample-from-vcf-gatk"></a>
 ## blablabla
