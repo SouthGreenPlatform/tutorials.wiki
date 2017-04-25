@@ -1265,6 +1265,530 @@ Try `wget --help' for more options.
 
 ```
 
+#### Rebuilding an image
+
+much faster
+
+```ruby
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/3 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/3 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/3 : RUN apt-get install -y wget
+ ---> Using cache
+ ---> d68b225ac671
+Successfully built d68b225ac671
+root@ird-6-0:~/myimage# 
+```
+```ruby
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/3 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/3 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/3 : RUN apt-get install -y wget
+ ---> Using cache
+ ---> d68b225ac671
+Successfully built d68b225ac671
+root@ird-6-0:~/myimage# vi Dockerfile 
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/4 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/4 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/4 : RUN apt-get install -y wget
+ ---> Using cache
+ ---> d68b225ac671
+Step 4/4 : RUN apt-get install -y vim
+ ---> Running in db9cce183ce5
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following extra packages will be installed:
+  libgpm2 libpython2.7 libpython2.7-minimal libpython2.7-stdlib vim-runtime
+Suggested packages:
+  gpm ctags vim-doc vim-scripts
+The following NEW packages will be installed:
+  libgpm2 libpython2.7 libpython2.7-minimal libpython2.7-stdlib vim
+  vim-runtime
+0 upgraded, 6 newly installed, 0 to remove and 0 not upgraded.
+Need to get 9074 kB of archives.
+After this operation, 42.9 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu/ trusty/main libgpm2 amd64 1.20.4-6.1 [16.5 kB]
+Get:2 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-minimal amd64 2.7.6-8ubuntu0.3 [307 kB]
+Get:3 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-stdlib amd64 2.7.6-8ubuntu0.3 [1873 kB]
+Get:4 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7 amd64 2.7.6-8ubuntu0.3 [1039 kB]
+Get:5 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim-runtime all 2:7.4.052-1ubuntu3.1 [4882 kB]
+Get:6 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim amd64 2:7.4.052-1ubuntu3.1 [955 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 9074 kB in 1s (5671 kB/s)
+Selecting previously unselected package libgpm2:amd64.
+(Reading database ... 11883 files and directories currently installed.)
+Preparing to unpack .../libgpm2_1.20.4-6.1_amd64.deb ...
+Unpacking libgpm2:amd64 (1.20.4-6.1) ...
+Selecting previously unselected package libpython2.7-minimal:amd64.
+Preparing to unpack .../libpython2.7-minimal_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7-stdlib:amd64.
+Preparing to unpack .../libpython2.7-stdlib_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7:amd64.
+Preparing to unpack .../libpython2.7_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package vim-runtime.
+Preparing to unpack .../vim-runtime_2%3a7.4.052-1ubuntu3.1_all.deb ...
+Adding 'diversion of /usr/share/vim/vim74/doc/help.txt to /usr/share/vim/vim74/doc/help.txt.vim-tiny by vim-runtime'
+Adding 'diversion of /usr/share/vim/vim74/doc/tags to /usr/share/vim/vim74/doc/tags.vim-tiny by vim-runtime'
+Unpacking vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Selecting previously unselected package vim.
+Preparing to unpack .../vim_2%3a7.4.052-1ubuntu3.1_amd64.deb ...
+Unpacking vim (2:7.4.052-1ubuntu3.1) ...
+Setting up libgpm2:amd64 (1.20.4-6.1) ...
+Setting up libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Processing /usr/share/vim/addons/doc
+Setting up vim (2:7.4.052-1ubuntu3.1) ...
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vim (vim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vimdiff (vimdiff) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rvim (rvim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rview (rview) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vi (vi) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/view (view) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/ex (ex) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in auto mode
+Processing triggers for libc-bin (2.19-0ubuntu6.11) ...
+ ---> d02c8732fe4c
+Removing intermediate container db9cce183ce5
+Successfully built d02c8732fe4c
+root@ird-6-0:~/myimage# 
+```
+
+Before executing a step, Docker checks to see if it has already run that build sequence previously
+* If yes, Docker will use the result of that instead of executing the instruction again
+* Docker uses exact strings in your Dockerfile to compare with the cache − Simply changing the order of instructions will invalidate the cache
+* To disable the cache manually use the --no-cache flag docker build --no-cache -t myimage .
+
+```ruby
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/3 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/3 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/3 : RUN apt-get install -y wget
+ ---> Using cache
+ ---> d68b225ac671
+Successfully built d68b225ac671
+root@ird-6-0:~/myimage# vi Dockerfile 
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/4 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/4 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/4 : RUN apt-get install -y wget
+ ---> Using cache
+ ---> d68b225ac671
+Step 4/4 : RUN apt-get install -y vim
+ ---> Running in db9cce183ce5
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following extra packages will be installed:
+  libgpm2 libpython2.7 libpython2.7-minimal libpython2.7-stdlib vim-runtime
+Suggested packages:
+  gpm ctags vim-doc vim-scripts
+The following NEW packages will be installed:
+  libgpm2 libpython2.7 libpython2.7-minimal libpython2.7-stdlib vim
+  vim-runtime
+0 upgraded, 6 newly installed, 0 to remove and 0 not upgraded.
+Need to get 9074 kB of archives.
+After this operation, 42.9 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu/ trusty/main libgpm2 amd64 1.20.4-6.1 [16.5 kB]
+Get:2 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-minimal amd64 2.7.6-8ubuntu0.3 [307 kB]
+Get:3 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-stdlib amd64 2.7.6-8ubuntu0.3 [1873 kB]
+Get:4 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7 amd64 2.7.6-8ubuntu0.3 [1039 kB]
+Get:5 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim-runtime all 2:7.4.052-1ubuntu3.1 [4882 kB]
+Get:6 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim amd64 2:7.4.052-1ubuntu3.1 [955 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 9074 kB in 1s (5671 kB/s)
+Selecting previously unselected package libgpm2:amd64.
+(Reading database ... 11883 files and directories currently installed.)
+Preparing to unpack .../libgpm2_1.20.4-6.1_amd64.deb ...
+Unpacking libgpm2:amd64 (1.20.4-6.1) ...
+Selecting previously unselected package libpython2.7-minimal:amd64.
+Preparing to unpack .../libpython2.7-minimal_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7-stdlib:amd64.
+Preparing to unpack .../libpython2.7-stdlib_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7:amd64.
+Preparing to unpack .../libpython2.7_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package vim-runtime.
+Preparing to unpack .../vim-runtime_2%3a7.4.052-1ubuntu3.1_all.deb ...
+Adding 'diversion of /usr/share/vim/vim74/doc/help.txt to /usr/share/vim/vim74/doc/help.txt.vim-tiny by vim-runtime'
+Adding 'diversion of /usr/share/vim/vim74/doc/tags to /usr/share/vim/vim74/doc/tags.vim-tiny by vim-runtime'
+Unpacking vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Selecting previously unselected package vim.
+Preparing to unpack .../vim_2%3a7.4.052-1ubuntu3.1_amd64.deb ...
+Unpacking vim (2:7.4.052-1ubuntu3.1) ...
+Setting up libgpm2:amd64 (1.20.4-6.1) ...
+Setting up libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Processing /usr/share/vim/addons/doc
+Setting up vim (2:7.4.052-1ubuntu3.1) ...
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vim (vim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vimdiff (vimdiff) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rvim (rvim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rview (rview) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vi (vi) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/view (view) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/ex (ex) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in auto mode
+Processing triggers for libc-bin (2.19-0ubuntu6.11) ...
+ ---> d02c8732fe4c
+Removing intermediate container db9cce183ce5
+Successfully built d02c8732fe4c
+root@ird-6-0:~/myimage# vi Dockerfile 
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/4 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/4 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/4 : RUN apt-get install -y vim
+ ---> Running in c9361c6199f8
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following extra packages will be installed:
+  libgpm2 libpython2.7 libpython2.7-minimal libpython2.7-stdlib vim-runtime
+Suggested packages:
+  gpm ctags vim-doc vim-scripts
+The following NEW packages will be installed:
+  libgpm2 libpython2.7 libpython2.7-minimal libpython2.7-stdlib vim
+  vim-runtime
+0 upgraded, 6 newly installed, 0 to remove and 0 not upgraded.
+Need to get 9074 kB of archives.
+After this operation, 42.9 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu/ trusty/main libgpm2 amd64 1.20.4-6.1 [16.5 kB]
+Get:2 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-minimal amd64 2.7.6-8ubuntu0.3 [307 kB]
+Get:3 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-stdlib amd64 2.7.6-8ubuntu0.3 [1873 kB]
+Get:4 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7 amd64 2.7.6-8ubuntu0.3 [1039 kB]
+Get:5 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim-runtime all 2:7.4.052-1ubuntu3.1 [4882 kB]
+Get:6 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim amd64 2:7.4.052-1ubuntu3.1 [955 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 9074 kB in 1s (6393 kB/s)
+Selecting previously unselected package libgpm2:amd64.
+(Reading database ... 11569 files and directories currently installed.)
+Preparing to unpack .../libgpm2_1.20.4-6.1_amd64.deb ...
+Unpacking libgpm2:amd64 (1.20.4-6.1) ...
+Selecting previously unselected package libpython2.7-minimal:amd64.
+Preparing to unpack .../libpython2.7-minimal_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7-stdlib:amd64.
+Preparing to unpack .../libpython2.7-stdlib_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7:amd64.
+Preparing to unpack .../libpython2.7_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package vim-runtime.
+Preparing to unpack .../vim-runtime_2%3a7.4.052-1ubuntu3.1_all.deb ...
+Adding 'diversion of /usr/share/vim/vim74/doc/help.txt to /usr/share/vim/vim74/doc/help.txt.vim-tiny by vim-runtime'
+Adding 'diversion of /usr/share/vim/vim74/doc/tags to /usr/share/vim/vim74/doc/tags.vim-tiny by vim-runtime'
+Unpacking vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Selecting previously unselected package vim.
+Preparing to unpack .../vim_2%3a7.4.052-1ubuntu3.1_amd64.deb ...
+Unpacking vim (2:7.4.052-1ubuntu3.1) ...
+Setting up libgpm2:amd64 (1.20.4-6.1) ...
+Setting up libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Processing /usr/share/vim/addons/doc
+Setting up vim (2:7.4.052-1ubuntu3.1) ...
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vim (vim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vimdiff (vimdiff) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rvim (rvim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rview (rview) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vi (vi) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/view (view) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/ex (ex) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in auto mode
+Processing triggers for libc-bin (2.19-0ubuntu6.11) ...
+ ---> 270af8d4ddc4
+Removing intermediate container c9361c6199f8
+Step 4/4 : RUN apt-get install -y wget
+ ---> Running in 418d7760ee00
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following extra packages will be installed:
+  ca-certificates libidn11 openssl
+The following NEW packages will be installed:
+  ca-certificates libidn11 openssl wget
+0 upgraded, 4 newly installed, 0 to remove and 0 not upgraded.
+Need to get 1044 kB of archives.
+After this operation, 2415 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libidn11 amd64 1.28-1ubuntu2.1 [94.4 kB]
+Get:2 http://archive.ubuntu.com/ubuntu/ trusty-updates/main openssl amd64 1.0.1f-1ubuntu2.22 [489 kB]
+Get:3 http://archive.ubuntu.com/ubuntu/ trusty-updates/main ca-certificates all 20160104ubuntu0.14.04.1 [190 kB]
+Get:4 http://archive.ubuntu.com/ubuntu/ trusty-updates/main wget amd64 1.15-1ubuntu1.14.04.2 [271 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 1044 kB in 0s (1468 kB/s)
+Selecting previously unselected package libidn11:amd64.
+(Reading database ... 13891 files and directories currently installed.)
+Preparing to unpack .../libidn11_1.28-1ubuntu2.1_amd64.deb ...
+Unpacking libidn11:amd64 (1.28-1ubuntu2.1) ...
+Selecting previously unselected package openssl.
+Preparing to unpack .../openssl_1.0.1f-1ubuntu2.22_amd64.deb ...
+Unpacking openssl (1.0.1f-1ubuntu2.22) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../ca-certificates_20160104ubuntu0.14.04.1_all.deb ...
+Unpacking ca-certificates (20160104ubuntu0.14.04.1) ...
+Selecting previously unselected package wget.
+Preparing to unpack .../wget_1.15-1ubuntu1.14.04.2_amd64.deb ...
+Unpacking wget (1.15-1ubuntu1.14.04.2) ...
+Setting up libidn11:amd64 (1.28-1ubuntu2.1) ...
+Setting up openssl (1.0.1f-1ubuntu2.22) ...
+Setting up ca-certificates (20160104ubuntu0.14.04.1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+Setting up wget (1.15-1ubuntu1.14.04.2) ...
+Processing triggers for libc-bin (2.19-0ubuntu6.11) ...
+Processing triggers for ca-certificates (20160104ubuntu0.14.04.1) ...
+Updating certificates in /etc/ssl/certs... 173 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d....done.
+ ---> 5e3ec5deaf88
+Removing intermediate container 418d7760ee00
+Successfully built 5e3ec5deaf88
+root@ird-6-0:~/myimage# vi Dockerfile 
+```
+
+#### docker history
+
+```ruby
+# Getting images id
+root@ird-6-0:~/myimage# docker images
+REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
+tranchant/mynewimage   1.0                 5e3ec5deaf88        4 minutes ago       260MB
+<none>                 <none>              d02c8732fe4c        6 minutes ago       260MB
+tranchant/myimage      1.1                 2bb7abf1ab43        About an hour ago   259MB
+tranchant/myimage      1.0                 06bf6c7e7ce0        About an hour ago   259MB
+tomcat                 latest              1f6eab5f63d3        13 hours ago        367MB
+ubuntu                 latest              f7b3f317ec73        16 hours ago        117MB
+ubuntu                 14.04               302fa07d8117        12 days ago         188MB
+centos                 7                   a8493f5f50ff        2 weeks ago         192MB
+nginx                  latest              5766334bdaa0        2 weeks ago         183MB
+busybox                latest              00f017a8c2a6        6 weeks ago         1.11MB
+
+# See history
+root@ird-6-0:~/myimage# docker history 5e3ec5deaf88
+IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
+5e3ec5deaf88        4 minutes ago       /bin/sh -c apt-get install -y wget              6.07MB              
+270af8d4ddc4        4 minutes ago       /bin/sh -c apt-get install -y vim               43.1MB              
+55ee8e33a42d        29 minutes ago      /bin/sh -c apt-get update                       22.5MB              
+302fa07d8117        12 days ago         /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B                  
+<missing>           12 days ago         /bin/sh -c mkdir -p /run/systemd && echo '...   7B                  
+<missing>           12 days ago         /bin/sh -c sed -i 's/^#\s*\(deb.*universe\...   1.9kB               
+<missing>           12 days ago         /bin/sh -c rm -rf /var/lib/apt/lists/*          0B                  
+<missing>           12 days ago         /bin/sh -c set -xe   && echo '#!/bin/sh' >...   195kB               
+<missing>           12 days ago         /bin/sh -c #(nop) ADD file:cd830d3aacc66aa...   188MB               
+
+# Compile wget & vim
+root@ird-6-0:~/myimage# vi Dockerfile 
+
+#Rebuilding
+root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/3 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/3 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/3 : RUN apt-get install -y wget vim
+ ---> Running in a8a314cd1b5b
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following extra packages will be installed:
+  ca-certificates libgpm2 libidn11 libpython2.7 libpython2.7-minimal
+  libpython2.7-stdlib openssl vim-runtime
+Suggested packages:
+  gpm ctags vim-doc vim-scripts
+The following NEW packages will be installed:
+  ca-certificates libgpm2 libidn11 libpython2.7 libpython2.7-minimal
+  libpython2.7-stdlib openssl vim vim-runtime wget
+0 upgraded, 10 newly installed, 0 to remove and 0 not upgraded.
+Need to get 10.1 MB of archives.
+After this operation, 45.3 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libidn11 amd64 1.28-1ubuntu2.1 [94.4 kB]
+Get:2 http://archive.ubuntu.com/ubuntu/ trusty/main libgpm2 amd64 1.20.4-6.1 [16.5 kB]
+Get:3 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-minimal amd64 2.7.6-8ubuntu0.3 [307 kB]
+Get:4 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7-stdlib amd64 2.7.6-8ubuntu0.3 [1873 kB]
+Get:5 http://archive.ubuntu.com/ubuntu/ trusty-updates/main libpython2.7 amd64 2.7.6-8ubuntu0.3 [1039 kB]
+Get:6 http://archive.ubuntu.com/ubuntu/ trusty-updates/main openssl amd64 1.0.1f-1ubuntu2.22 [489 kB]
+Get:7 http://archive.ubuntu.com/ubuntu/ trusty-updates/main ca-certificates all 20160104ubuntu0.14.04.1 [190 kB]
+Get:8 http://archive.ubuntu.com/ubuntu/ trusty-updates/main wget amd64 1.15-1ubuntu1.14.04.2 [271 kB]
+Get:9 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim-runtime all 2:7.4.052-1ubuntu3.1 [4882 kB]
+Get:10 http://archive.ubuntu.com/ubuntu/ trusty-updates/main vim amd64 2:7.4.052-1ubuntu3.1 [955 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 10.1 MB in 2s (4498 kB/s)
+Selecting previously unselected package libidn11:amd64.
+(Reading database ... 11569 files and directories currently installed.)
+Preparing to unpack .../libidn11_1.28-1ubuntu2.1_amd64.deb ...
+Unpacking libidn11:amd64 (1.28-1ubuntu2.1) ...
+Selecting previously unselected package libgpm2:amd64.
+Preparing to unpack .../libgpm2_1.20.4-6.1_amd64.deb ...
+Unpacking libgpm2:amd64 (1.20.4-6.1) ...
+Selecting previously unselected package libpython2.7-minimal:amd64.
+Preparing to unpack .../libpython2.7-minimal_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7-stdlib:amd64.
+Preparing to unpack .../libpython2.7-stdlib_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package libpython2.7:amd64.
+Preparing to unpack .../libpython2.7_2.7.6-8ubuntu0.3_amd64.deb ...
+Unpacking libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Selecting previously unselected package openssl.
+Preparing to unpack .../openssl_1.0.1f-1ubuntu2.22_amd64.deb ...
+Unpacking openssl (1.0.1f-1ubuntu2.22) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../ca-certificates_20160104ubuntu0.14.04.1_all.deb ...
+Unpacking ca-certificates (20160104ubuntu0.14.04.1) ...
+Selecting previously unselected package wget.
+Preparing to unpack .../wget_1.15-1ubuntu1.14.04.2_amd64.deb ...
+Unpacking wget (1.15-1ubuntu1.14.04.2) ...
+Selecting previously unselected package vim-runtime.
+Preparing to unpack .../vim-runtime_2%3a7.4.052-1ubuntu3.1_all.deb ...
+Adding 'diversion of /usr/share/vim/vim74/doc/help.txt to /usr/share/vim/vim74/doc/help.txt.vim-tiny by vim-runtime'
+Adding 'diversion of /usr/share/vim/vim74/doc/tags to /usr/share/vim/vim74/doc/tags.vim-tiny by vim-runtime'
+Unpacking vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Selecting previously unselected package vim.
+Preparing to unpack .../vim_2%3a7.4.052-1ubuntu3.1_amd64.deb ...
+Unpacking vim (2:7.4.052-1ubuntu3.1) ...
+Setting up libidn11:amd64 (1.28-1ubuntu2.1) ...
+Setting up libgpm2:amd64 (1.20.4-6.1) ...
+Setting up libpython2.7-minimal:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7-stdlib:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up libpython2.7:amd64 (2.7.6-8ubuntu0.3) ...
+Setting up openssl (1.0.1f-1ubuntu2.22) ...
+Setting up ca-certificates (20160104ubuntu0.14.04.1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+Setting up wget (1.15-1ubuntu1.14.04.2) ...
+Setting up vim-runtime (2:7.4.052-1ubuntu3.1) ...
+Processing /usr/share/vim/addons/doc
+Setting up vim (2:7.4.052-1ubuntu3.1) ...
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vim (vim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vimdiff (vimdiff) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rvim (rvim) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/rview (rview) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/vi (vi) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/view (view) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/ex (ex) in auto mode
+update-alternatives: using /usr/bin/vim.basic to provide /usr/bin/editor (editor) in auto mode
+Processing triggers for libc-bin (2.19-0ubuntu6.11) ...
+Processing triggers for ca-certificates (20160104ubuntu0.14.04.1) ...
+Updating certificates in /etc/ssl/certs... 173 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d....done.
+ ---> d0714b38a665
+Removing intermediate container a8a314cd1b5b
+Successfully built d0714b38a665
+
+
+root@ird-6-0:~/myimage# docker history 5e3ec5deaf88
+IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
+5e3ec5deaf88        6 minutes ago       /bin/sh -c apt-get install -y wget              6.07MB              
+270af8d4ddc4        6 minutes ago       /bin/sh -c apt-get install -y vim               43.1MB              
+55ee8e33a42d        31 minutes ago      /bin/sh -c apt-get update                       22.5MB              
+302fa07d8117        12 days ago         /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B                  
+<missing>           12 days ago         /bin/sh -c mkdir -p /run/systemd && echo '...   7B                  
+<missing>           12 days ago         /bin/sh -c sed -i 's/^#\s*\(deb.*universe\...   1.9kB               
+<missing>           12 days ago         /bin/sh -c rm -rf /var/lib/apt/lists/*          0B                  
+<missing>           12 days ago         /bin/sh -c set -xe   && echo '#!/bin/sh' >...   195kB               
+<missing>           12 days ago         /bin/sh -c #(nop) ADD file:cd830d3aacc66aa...   188MB  
+             
+root@ird-6-0:~/myimage# docker images
+REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
+tranchant/mynewimage   1.0                 d0714b38a665        49 seconds ago      259MB
+<none>                 <none>              5e3ec5deaf88        6 minutes ago       260MB
+<none>                 <none>              d02c8732fe4c        9 minutes ago       260MB
+tranchant/myimage      1.1                 2bb7abf1ab43        About an hour ago   259MB
+tranchant/myimage      1.0                 06bf6c7e7ce0        About an hour ago   259MB
+tomcat                 latest              1f6eab5f63d3        13 hours ago        367MB
+ubuntu                 latest              f7b3f317ec73        16 hours ago        117MB
+ubuntu                 14.04               302fa07d8117        12 days ago         188MB
+centos                 7                   a8493f5f50ff        2 weeks ago         192MB
+nginx                  latest              5766334bdaa0        2 weeks ago         183MB
+busybox                latest              00f017a8c2a6        6 weeks ago         1.11MB
+
+root@ird-6-0:~/myimage# docker history d0714b38a665 
+IMAGE               CREATED              CREATED BY                                      SIZE                COMMENT
+d0714b38a665        About a minute ago   /bin/sh -c apt-get install -y wget vim          48.2MB              
+55ee8e33a42d        31 minutes ago       /bin/sh -c apt-get update                       22.5MB              
+302fa07d8117        12 days ago          /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B                  
+<missing>           12 days ago          /bin/sh -c mkdir -p /run/systemd && echo '...   7B                  
+<missing>           12 days ago          /bin/sh -c sed -i 's/^#\s*\(deb.*universe\...   1.9kB               
+<missing>           12 days ago          /bin/sh -c rm -rf /var/lib/apt/lists/*          0B                  
+<missing>           12 days ago          /bin/sh -c set -xe   && echo '#!/bin/sh' >...   195kB               
+<missing>           12 days ago          /bin/sh -c #(nop) ADD file:cd830d3aacc66aa...   188MB               
+root@ird-6-0:~/myimage# 
+```
+
 #### 
 http:/ip:32769
 ## Url
