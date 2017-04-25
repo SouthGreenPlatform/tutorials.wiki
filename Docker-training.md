@@ -56,7 +56,30 @@ outil :
 - docker cloud (plateforme en ligne payante ) qui permet de deployer les conteners crées
 - docker Universal Control Plane / Docker data center
 
+> toutes ces couches s appuient sur le Docker Engine
 
+
+===> mettre image
+
+* Docker Toolbox
+> pour Mac et windows (pas demon natif comme sous linux), permet de faire tourner le demon docker qui va tourner dans une machine virtuelle linux (virtual box) <-> engine docker
+
+> * Docker Engine
+> * Docker Compose
+> * Docker Swarm (partie cluster)
+> * Docker Client 
+> * Kitematic : outil graphique  - pas interessant  
+
+
+* Docker Ship
+
+> stocke image sous cloud ou sur son propre réseau/registry
+> partie commerciale 
+--> interface web 
+--> gestion utilisateur avec accès 
+
+* Docker Run
+> deploiement sur cloud, vm ou hybrides
 ***
 
 <a name="sample-list"></a>
