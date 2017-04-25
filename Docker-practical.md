@@ -17,7 +17,7 @@ using a Docker client on ubuntu 16.03
 - [Filtering containers with `docker ps --filter`](#filtering-containers)
 - [A more pratical container : a web application inside a container](#practical-container)
 - [An other pratical container to check container process](#other-practical-container)
-
+- [Running containers executed by detached mode or not finished `docker exec`](#running-containers-detached-notfinished)
 
 
 <!-- /TOC -->
@@ -332,17 +332,17 @@ bb5e2700e883        nginx               "nginx -g 'daemon ..."   14 seconds ago 
 ```ruby
 
 # Running an Ubuntu container
-root@ird-6-0:~# docker run -i -t ubuntu:latest bash
+root@ird-6-0:~ docker run -i -t ubuntu:latest bash
 
 # Checking the PID number of the bash process then exiting without shutting it down (CTRL + P + Q)
-root@cfde79d01b56:/# ps -ef
+root@cfde79d01b56:/ ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 12:26 ?        00:00:00 bash
 root        11     1  0 12:27 ?        00:00:00 ps -ef
 root@cfde79d01b56:/# root@ird-6-0:~#
 
 # Checking for bash processes and parent id (2nd column)
-root@ird-6-0:~# ps -ef | grep bash
+root@ird-6-0:~ ps -ef | grep bash
 root      1172  1107  0 10:20 pts/0    00:00:00 -bash
 root      1384  1346  0 10:36 pts/1    00:00:00 -bash
 root      2448  2428  0 10:54 pts/2    00:00:00 bash
@@ -351,23 +351,16 @@ root      3786  3756  0 12:26 pts/4    00:00:00 bash
 root      3841  2873  0 12:35 pts/3    00:00:00 grep --color=auto bash
 
 # Checking for dockers processes
-root@ird-6-0:~# ps -ef | grep docker-containerd
+root@ird-6-0:~ ps -ef | grep docker-containerd
 root      2428 30605  0 10:54 ?        00:00:00 docker-containerd-shim 3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b /var/run/docker/libcontainerd/3ab87f074a5e997a7ae521238c66cd377787f5e145a3e35aa9d5caa40fd3e45b docker-runc
 root      3641 30605  0 12:20 ?        00:00:00 docker-containerd-shim bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b /var/run/docker/libcontainerd/bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b docker-runc
 root      3756 30605  0 12:26 ?        00:00:00 docker-containerd-shim cfde79d01b565015565d25738f8ee655f050aefa89ec367bf35adff7c6859e2a /var/run/docker/libcontainerd/cfde79d01b565015565d25738f8ee655f050aefa89ec367bf35adff7c6859e2a docker-runc
 root      3843  2873  0 12:35 pts/3    00:00:00 grep --color=auto docker-containerd
 root     30605 30598  0 08:43 ?        00:00:25 docker-containerd -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libcontainerd/containerd --shim docker-containerd-shim --runtime docker-runc
-root@ird-6-0:~# 
 
-root@ird-6-0:~# pstree -p
+root@ird-6-0:~ pstree -p
 systemd(1)─┬─accounts-daemon(1263)─┬─{gdbus}(1293)
            │                       └─{gmain}(1285)
-           ├─acpid(1303)
-           ├─agetty(1430)
-           ├─agetty(1437)
-           ├─atd(1322)
-           ├─cron(1272)
-           ├─dbus-daemon(1274)
            ├─dockerd(30598)─┬─docker-containe(30605)─┬─docker-containe(2428)─┬─bash(2448)
            │                │                        │                       ├─{docker-containe}(2429)
            │                │                        │                       ├─{docker-containe}(2430)
@@ -407,20 +400,17 @@ systemd(1)─┬─accounts-daemon(1263)─┬─{gdbus}(1293)
            │                │                        ├─{docker-containe}(2987)
            │                │                        └─{docker-containe}(3406)
 
-# Return into a container
-root@ird-6-0:~# docker exec -i -t 3ab87f074a5e bash
-root@3ab87f074a5e:/# ls
-bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test  tmp  usr  var
 ```
 
-### Stopping a container
+<a name="running-containers-detached-notfinished"></a>
+## Running containers executed by detached mode or not finished `docker exec`
 
 * docker stop
 * docker kill
 
 ```ruby
 
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS                          PORTS                                           NAMES
 6eab29ee4ca0        ubuntu:14.04        "ping 127.0.0.1 -c 50"   About a minute ago   Exited (0) 45 seconds ago                                                       quizzical_northcutt
 f52b385dc1b5        ubuntu:14.04        "ping 127.0.0.1 -c 50"   About a minute ago   Exited (0) 51 seconds ago                                                       adoring_dubinsky
