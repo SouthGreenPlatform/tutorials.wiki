@@ -13,6 +13,8 @@ using a Docker client on ubuntu 16.03
 - [Displaying Local Images `docker images`](#displaying-local-images)
 - [Pulling images `docker pull`](#pulling-images)
 - [Running and Managing containers `docker run`](#running-containers)
+- [Listing containers `docker ps`](#listing-containers)
+- [Container with terminal `docher run -i -t`](#containers-with-terminal)
 
 
 <!-- /TOC -->
@@ -126,25 +128,28 @@ Hello world
 root@ird-6-0:~
 ```
 
-* Notice the much faster execution tim e compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
+* Run a container installed locally
 
 ```ruby
 root@ird-6-0:~ docker run ubuntu:14.04 ps -ef
 UID        PID  PPID  C STIME TTY          TIME CMD
 root         1     0  0 10:44 ?        00:00:00 ps -ef
 ```
+Notice the much faster execution tim e compared to the first container that was run. This is due to the fact that Docker now has the Ubuntu 14.04 image locally and thus does not need to download the image
 
+<a name="listing-containers"></a>
 ## Listing containers `docker ps`
 
-* to list running containers
+* List running containers
+
 ```ruby
-root@ird-6-0:~# docker ps
+root@ird-6-0:~ docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 ````
 
-* to list all containers (including containers that are stopped)
+* List all containers (including containers that are stopped) with the flag `-a`
 ```ruby
-root@ird-6-0:~# docker ps -a
+root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS                          PORTS               NAMES
 c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ago   Exited (0) About a minute ago                       gracious_wozniak
 8500fd529452        ubuntu:14.04        "ps -ef"               About a minute ago   Exited (0) About a minute ago                       wonderful_archimedes
@@ -152,7 +157,8 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ag
 root@ird-6-0:~# 
 ```
 
-## Containers with terminal
+<a name="containers-with-terminal"></a>
+## Container with terminal `docher run -i -t`
 
 * to create a container with terminal
 > -i to connect to STDIN
