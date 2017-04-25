@@ -15,6 +15,8 @@ using a Docker client on ubuntu 16.03
 - [Running and Managing containers `docker run`](#running-containers)
 - [Listing containers `docker ps`](#listing-containers)
 - [Filtering containers with `docker ps --filter`](#filtering-containers)
+- [A more pratical container : a web application inside a container](#practical-container)
+
 
 
 <!-- /TOC -->
@@ -183,6 +185,21 @@ d9fb65e39bbd        ubuntu:14.04        "echo 'Hello world'"   3 minutes ago    
 46341dc98559        ubuntu:latest       "bash"                 About an hour ago   Exited (0) About an hour ago                       amazing_franklin
 ```
 
+
+Running a container in detached mode
+```ruby
+root@ird-6-0:~# docker run -d centos:7 ping 127.0.0.1 -c 50
+6d17a98cace19d01c9721f3d2ea45d09038c81d6c79aab3f99c0466cd092323c
+
+root@ird-6-0:~# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
+6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   17 seconds ago      Up 17 seconds                           wizardly_noether
+73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   37 seconds ago      Up 37 seconds                           vibrant_lichterman
+3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                        relaxed_banach
+
+root@ird-6-0:~# docker ps
+````
+
 <a name="listing-containers"></a>
 ## Listing containers `docker ps`
 
@@ -245,7 +262,6 @@ root@ird-6-0:~ docker ps -lq
 d9fb65e39bbd
 ````
 
-
 <a name="filtering-containers"></a>
 ## Filtering containers with `docker ps --filter`
 
@@ -263,7 +279,6 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   2 hours ago      
 ````
 
 ```ruby
-
 root@ird-6-0:~# docker logs 3ab87f074a5e
 root@3ab87f074a5e:/# ls 
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
@@ -279,21 +294,10 @@ Digest: sha256:4eda692c08e0a065ae91d74e82fff4af3da307b4341ad61fa61771cc4659af60
 Status: Downloaded newer image for centos:7
 73e9f15a3481800a1457d43189b94c6ad546f802c37ac57ece5e17e0578a1721
 ```
-### Running in detached mode
-```ruby
-root@ird-6-0:~# docker run -d centos:7 ping 127.0.0.1 -c 50
-6d17a98cace19d01c9721f3d2ea45d09038c81d6c79aab3f99c0466cd092323c
 
-root@ird-6-0:~# docker ps
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
-6d17a98cace1        centos:7            "ping 127.0.0.1 -c 50"   17 seconds ago      Up 17 seconds                           wizardly_noether
-73e9f15a3481        centos:7            "ping 127.0.0.1 -c 50"   37 seconds ago      Up 37 seconds                           vibrant_lichterman
-3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                        relaxed_banach
 
-root@ird-6-0:~# docker ps
-````
-
-### A more pratical container
+<a name="practical-container"></a>
+##  A more pratical container : a web application inside a container
 
 * Run a web application 
 *  -P flag to map container ports to host ports
