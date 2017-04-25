@@ -41,21 +41,22 @@ We need, in this tutorial:
 
 <!-- /TOC -->
 
-<a name="sample-list"></a>
-##  Module 1 : introduction Docker 
+<a name="module1-intro"></a>
+##  Module 1 : Introduction Docker 
+
 #### build / developer workflows -> production et compilation image (DEV)
 outil : Docker toolbox
 
-#### ship / registry services: trancsport et stovkage image
+#### ship / registry services: trancsport et stockage image
 stockage images produites pendant la phase de dev
 outil : 
-- Docker Hub = "github" docker = plateforme mutualisée en ligne de reference https://hub.docker.com/
-- Docker Trusted Registry avec interface (commerciale)
-- Registry open souce de Docker sans interface
+* ** Docker Hub ** <=> "github" docker = plateforme mutualisée en ligne de reference https://hub.docker.com/
+* ** Docker Trusted Registry ** avec interface (commerciale)
+* ** Docker Registry open source ** version gratuite sans interface
 
 #### run en envt dev ou prod : gestion des dockers
-- docker cloud (plateforme en ligne payante ) qui permet de deployer les conteners crées
-- docker Universal Control Plane / Docker data center
+* ** docker cloud ** (plateforme en ligne payante ) qui permet de deployer les conteners crées
+* ** docker Universal Control Plane ** / Docker data center
 
 > toutes ces couches s appuient sur le Docker Engine
 
@@ -88,8 +89,22 @@ outil :
 
 ***
 
-<a name="sample-list"></a>
-## blablabla
+<a name="module1-intro"></a>
+##  Module 2 : 
+
+#### Docker Engine
+
+Program that enables containers to be distribued and run
+
+Several natives fonctionalities 
+
+* NAMESPACES : isolation ps et syst fichiers
+
+* CGROUPS : mesurer et limiter utilisation ressources + donner accès à des periphériques
+
+* Regles IPTABLES : communication entre containers sur meme hote + comm entre containers et exterieur
+
+Archi client / server
 one line with all samples 
 
 ```ruby
