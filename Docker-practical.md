@@ -1754,6 +1754,44 @@ entrypoint en argument du run : permet overidder entrypoint par defaut
 
 
 ```ruby
+
+#Setup sample application
+
+# Installation et test coté hote
+root@ird-6-0:~# sudo apt-get install openjdk-8-jdk
+
+root@ird-6-0:~# mkdir javahelloworld
+root@ird-6-0:~# vi HelloWorld.java
+public class HelloWorld
+{
+        public static void main (String [] args)
+        {
+                System.out.println("HELLO WORLD");
+        }
+}
+
+root@ird-6-0:~/javahelloworld# vi HelloWorld.java 
+root@ird-6-0:~/javahelloworld# javac HelloWorld.java 
+root@ird-6-0:~/javahelloworld# java HelloWorld 
+HELLO WORLD
+root@ird-6-0:~/javahelloworld# 
+
+# Dockerize the application
+# n the javahelloworld folder, create a Dockerfile
+root@ird-6-0:~/javahelloworld# vi Dockerfile
+# use java:7 as your base image. This image contains the JDK needed to build and run our application
+FROM java:7
+
+# Copy your source file into the container root folder
+COPY HelloWorld.java /
+
+# Add an instruction to compile your code
+RUN javac HelloWorld.java
+
+#
+ENTRYPOINT ["java",  "HelloWorld"]
+
+
 ```
 
 
