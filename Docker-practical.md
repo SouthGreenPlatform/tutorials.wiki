@@ -360,7 +360,7 @@ d9fb65e39bbd
 <a name="filtering-containers"></a>
 ## Filtering containers with `docker ps --filter`
 
-* List containers with an exit code of 1 (exited with error)
+#### List containers with an exit code of 1 (exited with error)
 
 ```ruby
 root@ird-6-0:~# docker ps -a --filter "exited=0"
