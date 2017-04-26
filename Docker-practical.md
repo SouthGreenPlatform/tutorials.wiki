@@ -1758,6 +1758,20 @@ bar
 root@8db1474f1eee:/home/root/javahelloworld# 
 
 ```
+
+
+<a name="docker-file-ADD"></a>
+## ADD `ADD`
+
+diff avec COPY
+zippe et dezippe dans le container
+chemin repertoire ou url
+- si fichier lourd, priviligier COPY
+
+## Best practices for writing Dockerfiles
+* right balance between having lots of layers created for the image and readability of the Dockerfile
+* pull une seule grosse layer que plusieurs petites
+
 #### 
 http:/ip:32769
 ## Url
