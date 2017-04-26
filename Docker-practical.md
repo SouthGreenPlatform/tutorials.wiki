@@ -1938,6 +1938,77 @@ a2ae92ffcd29: Layer already exists
 root@ird-6-0:~/javahelloworld# 
 
 #### Cree juste nouveau layer et pousse juste le nouveau layer
+
+### CREE REPO PRIVE
+root@ird-6-0:~/javahelloworld# docker pull guignon/myapplication
+Using default tag: latest
+Error response from daemon: repository guignon/myapplication not found: does not exist or no pull access
+
+root@ird-6-0:~/javahelloworld# docker pull guignon/myapplication:1.0
+1.0: Pulling from guignon/myapplication
+8f229c550c2e: Already exists 
+8e1fb71e8df6: Already exists 
+f75a34586856: Already exists 
+8744e322b832: Already exists 
+d5165bfce78f: Already exists 
+031499d41729: Pull complete 
+9e2356077fd1: Pull complete 
+Digest: sha256:eb2ab3b714df4290f523def2aaa80f805031fd381efe6c8a40319c8663cc9db5
+Status: Downloaded newer image for guignon/myapplication:1.0
+root@ird-6-0:~/javahelloworld#
+```
+
+## Deleting local images `docker rmi`
+
+`docker rmi [repo:tag]`
+
+```ruby
+root@ird-6-0:~/javahelloworld# docker images
+REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
+18092004/javahelloworld   1.1                 a6121ec6a6c4        16 minutes ago      584MB
+18092004/javahelloworld   1.0                 91473d3b8a90        About an hour ago   584MB
+tranchant/mynewjava       1.0                 91473d3b8a90        About an hour ago   584MB
+guignon/javahello         1.0                 68e0a0ef57dc        About an hour ago   643MB
+<none>                    <none>              0b4cf47b7c50        About an hour ago   584MB
+<none>                    <none>              3d7b25481bda        About an hour ago   584MB
+<none>                    <none>              bf1fe4d91e25        2 hours ago         584MB
+<none>                    <none>              73facd5d728a        2 hours ago         584MB
+tranchant/mynewimage      1.0                 1cb383192409        2 hours ago         259MB
+guignon/myapplication     1.0                 05dfc9866def        2 hours ago         259MB
+<none>                    <none>              29d150b1bfed        2 hours ago         259MB
+<none>                    <none>              227336e84e7a        2 hours ago         259MB
+<none>                    <none>              5e3ec5deaf88        19 hours ago        260MB
+<none>                    <none>              d02c8732fe4c        19 hours ago        260MB
+tranchant/myimage         1.1                 2bb7abf1ab43        20 hours ago        259MB
+18092004/myimage          1.0                 06bf6c7e7ce0        20 hours ago        259MB
+tranchant/myimage         1.0                 06bf6c7e7ce0        20 hours ago        259MB
+tomcat                    latest              1f6eab5f63d3        33 hours ago        367MB
+ubuntu                    latest              f7b3f317ec73        35 hours ago        117MB
+ubuntu                    14.04               302fa07d8117        13 days ago         188MB
+centos                    7                   a8493f5f50ff        2 weeks ago         192MB
+nginx                     latest              5766334bdaa0        2 weeks ago         183MB
+busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
+java                      7                   5dc48a6b75af        3 months ago        584MB
+root@ird-6-0:~/javahelloworld# docker rmi guignon/myapplication:1.0 
+Untagged: guignon/myapplication:1.0
+Untagged: guignon/myapplication@sha256:eb2ab3b714df4290f523def2aaa80f805031fd381efe6c8a40319c8663cc9db5
+Deleted: sha256:05dfc9866defde6bfcb708e67f6bf4fb087da5ab3f4fad3e5c60755fb241fb5a
+Deleted: sha256:1ca5ba955bb78579fe320dfec7f092db59569e5fd1866e6c53de736ebc1fbaeb
+Deleted: sha256:8c80a4e016543202c65b0682e84dc1213cf76aef1cecd4f13d0e408f1dd0dd7c
+root@ird-6-0:~/javahelloworld# docker rmi guignon/javahello
+guignon/javahello      guignon/javahello:1.0  
+root@ird-6-0:~/javahelloworld# docker rmi guignon/javahello:1.0 
+Untagged: guignon/javahello:1.0
+Untagged: guignon/javahello@sha256:921cb31a0033a38f34a877e22240e46bfb78a678e2e6dcf523abdbae5493e29b
+Deleted: sha256:68e0a0ef57dcf4cca2973f9010fdf5e97cde1828d711c3361403e5b08071d38e
+Deleted: sha256:63ba0315faeb98fe7c83bb537f383799af9d99146321218671c23287af7abd36
+Deleted: sha256:0bd84b826db540c8ce0c853ca5428810aff027aaca07ea41e5d313d5747e41b2
+Deleted: sha256:0804178f7212958e6152fcc00ecda3e4ebb029a02cabf8273699467d00e4b406
+Deleted: sha256:0132aeca1bc9ac49d397635d34675915693a8727b103639ddee3cc5438e0f60a
+Deleted: sha256:c011315277e16e6c88687a6c683e388e2879f9a195113129a2ca12f782d9fcf9
+Deleted: sha256:3181aa7c07970b525de9d3bd15c4c3710a2ab49fd5927df41e5586d9b89b1480
+Deleted: sha256:b0053647bc72f97b7a9709a505a20a7a74a556c6aa025979e36532ff3df7cb8d
+root@ird-6-0:~/javahelloworld#
 ```
 #### 
 http:/ip:32769
