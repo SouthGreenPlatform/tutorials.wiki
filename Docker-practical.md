@@ -394,7 +394,7 @@ Status: Downloaded newer image for centos:7
 <a name="practical-container"></a>
 ##  A more pratical container : a web application inside a container
 
-*  `-P` flag to map container ports to host ports
+####  `-P` flag to map container ports to host ports
 
 ```ruby
 root@ird-6-0:~ docker run -d -P nginx
@@ -409,7 +409,7 @@ Status: Downloaded newer image for nginx:latest
 bb5e2700e883ea1ad9ebc5d4f1cf6503e5170dd2e3b0b70ae0c8a2d68834ed3b
 ```
 
-* Getting the port mapping
+#### Getting the port mapping
 
 ```ruby
 root@ird-6-0:~# docker ps
@@ -418,7 +418,7 @@ bb5e2700e883        nginx               "nginx -g 'daemon ..."   14 seconds ago 
 3ab87f074a5e        ubuntu:latest       "bash"                   About an hour ago   Up About an hour                                                    relaxed_banach
 ```
 
-* Go to ip:32769, the NGINX welcome page
+#### Go to ip:32769, the NGINX welcome page
 
 <a name="other-practical-container"></a>
 ##  An other pratical container to check container process
