@@ -1680,6 +1680,56 @@ ENTRYPOINT ["ping", "-c", "50"]
 
 # Par defaut lance le CMD comme argument
 CMD ["127.0.0.1"]
+
+
+root@ird-6-0:~/myimage# docker build  -t tranchant/mynewimage:1.0 .
+Sending build context to Docker daemon  2.048kB
+Step 1/5 : FROM ubuntu:14.04
+ ---> 302fa07d8117
+Step 2/5 : RUN apt-get update
+ ---> Using cache
+ ---> 55ee8e33a42d
+Step 3/5 : RUN apt-get install -y wget vim
+ ---> Using cache
+ ---> d0714b38a665
+Step 4/5 : ENTRYPOINT ping -c 50
+ ---> Running in 36a5809821b0
+ ---> fc988242e6c1
+Removing intermediate container 36a5809821b0
+Step 5/5 : CMD 127.0.0.1
+ ---> Running in aa8fa88c8385
+ ---> 1cb383192409
+Removing intermediate container aa8fa88c8385
+Successfully built 1cb383192409
+root@ird-6-0:~/myimage# docker run tranchant/mynewimage:1.0 
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.095 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.084 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.080 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.077 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.279 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.081 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.069 ms
+^Z64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=0.075 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.073 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.070 ms
+^C
+--- 127.0.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 8999ms
+rtt min/avg/max/mdev = 0.069/0.098/0.279/0.061 ms
+root@ird-6-0:~/myimage# docker run tranchant/mynewimage:1.0 127.0.10.0
+PING 127.0.10.0 (127.0.10.0) 56(84) bytes of data.
+64 bytes from 127.0.10.0: icmp_seq=1 ttl=64 time=0.093 ms
+64 bytes from 127.0.10.0: icmp_seq=2 ttl=64 time=0.062 ms
+64 bytes from 127.0.10.0: icmp_seq=3 ttl=64 time=0.084 ms
+^Z64 bytes from 127.0.10.0: icmp_seq=4 ttl=64 time=0.076 ms
+64 bytes from 127.0.10.0: icmp_seq=5 ttl=64 time=0.109 ms
+64 bytes from 127.0.10.0: icmp_seq=6 ttl=64 time=0.081 ms
+^C
+--- 127.0.10.0 ping statistics ---
+6 packets transmitted, 6 received, 0% packet loss, time 5000ms
+rtt min/avg/max/mdev = 0.062/0.084/0.109/0.015 ms
+root@ird-6-0:~/myimage# 
 ```
 
 #### 
