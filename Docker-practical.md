@@ -46,7 +46,7 @@ using a Docker client on ubuntu 16.03
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 - [Deleting containers `docker rm`](#deleting-container)
 - [Building image from a container](#building-images-from-container)
-- [Docker file `CMD` instruction](#docker-history)
+- [Viewing Image layers and history `docker history`](#docker-history)
 - [Docker file `CMD` instruction ](#docker-file-CMD)
 
 
@@ -58,6 +58,8 @@ using a Docker client on ubuntu 16.03
 ##  Checking Client and Daemon version `docker version`
 
 ```ruby
+root@ird-6-0:~ docker infos
+
 root@ird-6-0:~ docker version
 Client:
  Version:      17.04.0-ce
