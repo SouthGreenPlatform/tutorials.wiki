@@ -1859,6 +1859,86 @@ root@ird-6-0:~/javahelloworld#
 
 ```
 
+```ruby
+
+### ADD a command RUN
+
+# use java:7 as your base image. This image contains the JDK needed to build and run our application
+FROM java:7
+
+ENV FOO bar
+
+WORKDIR /home/root/javahelloworld/
+
+# Copy your source file into the container root folder
+COPY src ./src
+
+RUN mkdir bin
+# Add an instruction to compile your code
+RUN javac -d bin src/HelloWorld.java
+RUN touch test
+
+#
+ENTRYPOINT ["java", "-cp", "bin",  "HelloWorld"]
+
+
+root@ird-6-0:~/javahelloworld# docker build -t 18092004/javahelloworld:1.1 .
+Sending build context to Docker daemon   5.12kB
+Step 1/8 : FROM java:7
+ ---> 5dc48a6b75af
+Step 2/8 : ENV FOO bar
+ ---> Using cache
+ ---> 7f8f1e259647
+Step 3/8 : WORKDIR /home/root/javahelloworld/
+ ---> Using cache
+ ---> 7ed30b7b116e
+Step 4/8 : COPY src ./src
+ ---> Using cache
+ ---> 32883cff74c5
+Step 5/8 : RUN mkdir bin
+ ---> Using cache
+ ---> f94650ce5a2a
+Step 6/8 : RUN javac -d bin src/HelloWorld.java
+ ---> Using cache
+ ---> c69ae5bc8e3a
+Step 7/8 : RUN touch test
+ ---> Running in 5fccab754346
+ ---> 3cdb96e55f38
+Removing intermediate container 5fccab754346
+Step 8/8 : ENTRYPOINT java -cp bin HelloWorld
+ ---> Running in 23b4f8a15de4
+ ---> a6121ec6a6c4
+Removing intermediate container 23b4f8a15de4
+Successfully built a6121ec6a6c4
+root@ird-6-0:~/javahelloworld# docker push 18092004/javahelloworld
+The push refers to a repository [docker.io/18092004/javahelloworld]
+dadbfdde3fe4: Layer already exists 
+43c878681406: Layer already exists 
+f48e0cfd316e: Layer already exists 
+4cd92a81e3f5: Layer already exists 
+869de33b0256: Layer already exists 
+61427d9501e8: Layer already exists 
+ce6c8756685b: Layer already exists 
+30339f20ced0: Layer already exists 
+0eb22bfb707d: Layer already exists 
+a2ae92ffcd29: Layer already exists 
+1.0: digest: sha256:31bec2da6af0124eb22271788394ab932477dfa44e8d235a5c79548c3e4ccd74 size: 2411
+8676dc873f68: Pushed 
+dadbfdde3fe4: Layer already exists 
+43c878681406: Layer already exists 
+f48e0cfd316e: Layer already exists 
+4cd92a81e3f5: Layer already exists 
+869de33b0256: Layer already exists 
+61427d9501e8: Layer already exists 
+ce6c8756685b: Layer already exists 
+30339f20ced0: Layer already exists 
+0eb22bfb707d: Layer already exists 
+a2ae92ffcd29: Layer already exists 
+1.1: digest: sha256:a8d0e72ccca61d188e6597b0ed4fea8b37d46e8bed58bdf80f0c2319aa601c87 size: 2618
+root@ird-6-0:~/javahelloworld# 
+
+#### Cree juste nouveau layer et pousse juste le nouveau layer
+```
 #### 
 http:/ip:32769
 ## Url
