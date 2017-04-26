@@ -31,7 +31,8 @@ using a Docker client on ubuntu 16.03
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-**Running Docker Container**
+### Running Docker Container
+- [Displaying Docker Info `docker info`](#displaying-docker-info)
 - [Checking Client and Daemon version `docker version`](#checking-client-version)
 - [Searching for images `docker search`](#searching-for-images)
 - [Displaying Local Images `docker images`](#displaying-local-images)
@@ -47,7 +48,7 @@ using a Docker client on ubuntu 16.03
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 - [Deleting containers `docker rm`](#deleting-container)
 
-**Building Docker Image**
+### Building Docker Image
 - [Building image from a container](#building-images-from-container)
 - [Viewing Image layers and history `docker history`](#docker-history)
 - [Docker file `CMD` instruction ](#docker-file-CMD)
@@ -69,12 +70,58 @@ using a Docker client on ubuntu 16.03
 ***
 
 # Running Docker Container
+
+<a name="cdisplaying-docker-info"></a>
+##  Displaying Docker Info `docker info`
+
+```ruby
+root@ird-6-0:~ docker infos
+root@ird-6-0:~# docker info
+Containers: 6
+ Running: 5
+ Paused: 0
+ Stopped: 1
+Images: 47
+Server Version: 17.04.0-ce
+Storage Driver: aufs
+ Root Dir: /var/lib/docker/aufs
+ Backing Filesystem: extfs
+ Dirs: 75
+ Dirperm1 Supported: true
+Logging Driver: json-file
+Cgroup Driver: cgroupfs
+Plugins: 
+ Volume: local
+ Network: bridge host macvlan null overlay
+Swarm: inactive
+Runtimes: runc
+Default Runtime: runc
+Init Binary: 
+containerd version: 422e31ce907fd9c3833a38d7b8fdd023e5a76e73
+Kernel Version: 4.4.0-72-generic
+Operating System: Ubuntu 16.04.2 LTS
+OSType: linux
+Architecture: x86_64
+CPUs: 2
+Total Memory: 1.953GiB
+Name: ird-6-0
+ID: Z4F7:T7MO:NF6E:VOG3:KJ5L:QVRC:QNLG:IVAL:E3XK:B2OL:LLRX:2XII
+Docker Root Dir: /var/lib/docker
+Debug Mode (client): false
+Debug Mode (server): false
+Username: 18092004
+Registry: https://index.docker.io/v1/
+Labels:
+ provider=digitalocean
+Experimental: false
+Insecure Registries:
+ 127.0.0.0/8
+```
+
 <a name="checking-client-version"></a>
 ##  Checking Client and Daemon version `docker version`
 
 ```ruby
-root@ird-6-0:~ docker infos
-
 root@ird-6-0:~ docker version
 Client:
  Version:      17.04.0-ce
