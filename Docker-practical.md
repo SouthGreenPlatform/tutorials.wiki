@@ -584,7 +584,7 @@ root@ird-6-0:~
 <a name="starting-container"></a>
 ##  Starting a container `docker start` 
 
-* Can attach to the container with -a flag
+#### Can attach to the container with -a flag
 
 `docker start -a <container ID>`
 
@@ -663,7 +663,7 @@ cfde79d01b56        ubuntu:latest       "bash"              38 minutes ago      
 <a name="inspecting-container"></a>
 ##  Displaying all the details about a container `docker inspect`
 
-* Outputs details in JSON array
+#### Outputs details in JSON array
 
 ```ruby root@ird-6-0:~ docker inspect 4aba76e87bce 
 [
