@@ -75,7 +75,6 @@ using a Docker client on ubuntu 16.03
 ##  Displaying Docker Info `docker info`
 
 ```ruby
-root@ird-6-0:~ docker infos
 root@ird-6-0:~# docker info
 Containers: 6
  Running: 5
