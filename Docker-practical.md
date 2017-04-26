@@ -46,7 +46,8 @@ using a Docker client on ubuntu 16.03
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 - [Deleting containers `docker rm`](#deleting-container)
 - [Building image from a container](#building-images-from-container)
-- [Building image from a docker file](#building-images-from-docker-file)
+- [Docker file `CMD` instruction](#docker-history)
+- [Docker file `CMD` instruction ](#docker-file-CMD)
 
 
 
@@ -1449,7 +1450,9 @@ Successfully built 5e3ec5deaf88
 root@ird-6-0:~/myimage# vi Dockerfile 
 ```
 
-#### Viewing Image layers and history
+
+<a name="docker-history"></a>
+## Viewing Image layers and history `docker history`
 
 docker history
 
@@ -1631,7 +1634,9 @@ d0714b38a665        About a minute ago   /bin/sh -c apt-get install -y wget vim 
 <missing>           12 days ago          /bin/sh -c #(nop) ADD file:cd830d3aacc66aa...   188MB               
 root@ird-6-0:~/myimage# 
 ```
-#### Docker file `CMD` instruction 
+
+<a name="docker-file-CMD"></a>
+## Docker file `CMD` instruction 
 
 ```ruby
 FROM ubuntu:14.04
