@@ -1689,8 +1689,75 @@ exit
 
 ```
 
+<a name="docker-file-MAINTENER"></a>
+## Specify maintener `MAINTENER`
+`MAINTAINER Docker Training <education@docker.com>`
+
+===> balise LABEL
+
+```ruby
+MAINTAINER Docker Training <education@docker.com>
+```
+
+<a name="docker-file-ENV"></a>
+## Specify environnement `ENV`
+
+`ENV <variable> <value>`
+```ruby
+ENV JAVA_HOME /usr/bin/java
+ENV APP_PORT 8080
+
+# use java:7 as your base image. This image contains the JDK needed to build and run our application
+FROM java:7
+
+ENV FOO bar
+
+WORKDIR /home/root/javahelloworld/
+
+# Copy your source file into the container root folder
+COPY src ./src
+
+RUN mkdir bin
+# Add an instruction to compile your code
+RUN javac -d bin src/HelloWorld.java
+
+#
+ENTRYPOINT ["java", "-cp", "bin",  "HelloWorld"]
 
 
+root@ird-6-0:~/javahelloworld# docker build -t tranchant/mynewjava:1.0 .
+Sending build context to Docker daemon   5.12kB
+Step 1/7 : FROM java:7
+ ---> 5dc48a6b75af
+Step 2/7 : ENV FOO bar
+ ---> Running in bb862cc61f64
+ ---> 7f8f1e259647
+Removing intermediate container bb862cc61f64
+Step 3/7 : WORKDIR /home/root/javahelloworld/
+ ---> 7ed30b7b116e
+Removing intermediate container 45f75c84159a
+Step 4/7 : COPY src ./src
+ ---> 32883cff74c5
+Removing intermediate container ccdaf0d9e476
+Step 5/7 : RUN mkdir bin
+ ---> Running in 0de4d39e31cd
+ ---> f94650ce5a2a
+Removing intermediate container 0de4d39e31cd
+Step 6/7 : RUN javac -d bin src/HelloWorld.java
+ ---> Running in e1e6962b5ee5
+ ---> c69ae5bc8e3a
+Removing intermediate container e1e6962b5ee5
+Step 7/7 : ENTRYPOINT java -cp bin HelloWorld
+ ---> Running in 151409f33a4b
+ ---> 91473d3b8a90
+Removing intermediate container 151409f33a4b
+Successfully built 91473d3b8a90
+root@ird-6-0:~/javahelloworld# docker run -it --entrypoint bash tranchant/mynewjava:1.0
+root@8db1474f1eee:/home/root/javahelloworld# echo $FOO
+bar
+root@8db1474f1eee:/home/root/javahelloworld# 
+
+```
 #### 
 http:/ip:32769
 ## Url
