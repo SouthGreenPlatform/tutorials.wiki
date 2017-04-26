@@ -2396,6 +2396,129 @@ bin  boot  data  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  s
 root@5861b11da622:/# ls /data/www/
 index.html
 ```
+```ruby
+# A data persistence example with NGINX
+docker run -d -P nginx
+
+root@ird-6-0:~# docker volume create --name nginx_logs
+nginx_logs
+root@ird-6-0:~# ls
+javahelloworld  myimage  public_html
+root@ird-6-0:~# ls public_html/
+index.html
+root@ird-6-0:~# ls public_html/
+index.html
+
+root@ird-6-0:~# docker run -d -P --name nginx_server -v /root/public_html:/usr/share/nginx/html -v nginx_logs:/var/log/nginx  trainingteam/nginx
+97b6f63df6a5d301c74589d473896d5e301cef6512f79316c0f33db4b0935442
+
+root@ird-6-0:~# docker exec -it nginx_server bash
+root@97b6f63df6a5:/# cd /usr/share/nginx/html/
+root@97b6f63df6a5:/usr/share/nginx/html# ls
+index.html
+root@97b6f63df6a5:/usr/share/nginx/html# exit
+exit
+
+root@ird-6-0:~# docker ps 
+CONTAINER ID        IMAGE                COMMAND                  CREATED             STATUS              PORTS                                           NAMES
+97b6f63df6a5        trainingteam/nginx   "nginx -g 'daemon ..."   45 seconds ago      Up 44 seconds       0.0.0.0:32779->80/tcp, 0.0.0.0:32778->443/tcp   nginx_server
+97a0b1a56ad9        nginx                "nginx -g 'daemon ..."   16 hours ago        Up 16 hours         80/tcp, 443/tcp                                 elated_bose
+190eecb7b362        ubuntu:latest        "bash"                   19 hours ago        Up 19 hours                                                         nifty_neumann
+
+root@ird-6-0:~# docker exec -it nginx_server bash
+root@97b6f63df6a5:/# ls    
+bin  boot  dev	etc  home  lib	lib64  media  mnt  opt	proc  root  run  sbin  srv  sys  tmp  usr  var
+root@97b6f63df6a5:/# exit
+exit
+
+root@ird-6-0:~# vi public_html/index.html 
+root@ird-6-0:~# docker ps 
+CONTAINER ID        IMAGE                COMMAND                  CREATED             STATUS              PORTS                                           NAMES
+97b6f63df6a5        trainingteam/nginx   "nginx -g 'daemon ..."   3 minutes ago       Up 3 minutes        0.0.0.0:32779->80/tcp, 0.0.0.0:32778->443/tcp   nginx_server
+97a0b1a56ad9        nginx                "nginx -g 'daemon ..."   16 hours ago        Up 16 hours         80/tcp, 443/tcp                                 elated_bose
+190eecb7b362        ubuntu:latest        "bash"                   19 hours ago        Up 19 hours                                                         nifty_neumann
+
+root@ird-6-0:~# docker exec -it nginx_server bash
+root@97b6f63df6a5:/# cd /var/log/nginx/
+root@97b6f63df6a5:/var/log/nginx# ls
+access.log  error.log
+root@97b6f63df6a5:/var/log/nginx# less error.log 
+bash: less: command not found
+root@97b6f63df6a5:/var/log/nginx# vi error.log 
+bash: vi: command not found
+root@97b6f63df6a5:/var/log/nginx# cat error.log 
+2017/04/26 12:39:09 [error] 5#5: *1 open() "/usr/share/nginx/html/favicon.ico" failed (2: No such file or directory), client: 80.215.220.112, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "159.203.67.250:32779", referrer: "http://159.203.67.250:32779/"
+root@97b6f63df6a5:/var/log/nginx# cat access.log 
+80.215.220.112 - - [26/Apr/2017:12:39:08 +0000] "GET / HTTP/1.1" 200 29 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+80.215.220.112 - - [26/Apr/2017:12:39:09 +0000] "GET /favicon.ico HTTP/1.1" 404 571 "http://159.203.67.250:32779/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+80.215.220.112 - - [26/Apr/2017:12:40:19 +0000] "GET / HTTP/1.1" 200 51 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+root@97b6f63df6a5:/var/log/nginx# exit
+exit
+root@ird-6-0:~# docker volume inspect nginx_logs nginx_logs 
+[
+    {
+        "Driver": "local",
+        "Labels": {},
+        "Mountpoint": "/var/lib/docker/volumes/nginx_logs/_data",
+        "Name": "nginx_logs",
+        "Options": {},
+        "Scope": "local"
+    },
+    {
+        "Driver": "local",
+        "Labels": {},
+        "Mountpoint": "/var/lib/docker/volumes/nginx_logs/_data",
+        "Name": "nginx_logs",
+        "Options": {},
+        "Scope": "local"
+    }
+]
+root@ird-6-0:~# less /var/lib/docker/volumes/nginx_logs/_data/
+access.log  error.log   
+root@ird-6-0:~# less /var/lib/docker/volumes/nginx_logs/_data/error.log 
+root@ird-6-0:~# tail -f /var/lib/docker/volumes/nginx_logs/_data/access.log 
+80.215.220.112 - - [26/Apr/2017:12:39:08 +0000] "GET / HTTP/1.1" 200 29 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+80.215.220.112 - - [26/Apr/2017:12:39:09 +0000] "GET /favicon.ico HTTP/1.1" 404 571 "http://159.203.67.250:32779/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+80.215.220.112 - - [26/Apr/2017:12:40:19 +0000] "GET / HTTP/1.1" 200 51 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+
+
+
+
+80.215.220.112 - - [26/Apr/2017:12:42:17 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+^Z
+[1]+  Stopped                 tail -f /var/lib/docker/volumes/nginx_logs/_data/access.log
+root@ird-6-0:~#
+```
+<a name="sharing-data-containers"></a>
+## Sharing data between containers
+
+
+```ruby
+# Extending our NGINX example
+root@ird-6-0:~# docker run -it -v nginx_logs:/data/mylogs:ro ubuntu:14.04 bash
+root@935c32aa13d9:/# ls /data/mylogs/
+access.log  error.log
+root@935c32aa13d9:/# tail -f /data/mylogs/access.log 
+80.215.220.112 - - [26/Apr/2017:12:39:08 +0000] "GET / HTTP/1.1" 200 29 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+80.215.220.112 - - [26/Apr/2017:12:39:09 +0000] "GET /favicon.ico HTTP/1.1" 404 571 "http://159.203.67.250:32779/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+80.215.220.112 - - [26/Apr/2017:12:40:19 +0000] "GET / HTTP/1.1" 200 51 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+80.215.220.112 - - [26/Apr/2017:12:42:17 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+
+
+
+80.215.220.112 - - [26/Apr/2017:12:49:13 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
+Â^Z
+[1]+  Stopped                 tail -f /data/mylogs/access.log
+root@935c32aa13d9:/# 
+root@935c32aa13d9:/# 
+root@935c32aa13d9:/# touch test.txt
+root@935c32aa13d9:/# ls
+bin  boot  data  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test.txt  tmp  usr  var
+root@935c32aa13d9:/# touch /data/mylogs/test.txt
+touch: cannot touch '/data/mylogs/test.txt': Read-only file system
+root@935c32aa13d9:/# 
+```
+
 
 ## Url
 
