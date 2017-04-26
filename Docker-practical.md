@@ -1737,6 +1737,26 @@ rtt min/avg/max/mdev = 0.062/0.084/0.109/0.015 ms
 root@ird-6-0:~/myimage# 
 ```
 
+```ruby
+#CMD commande en shell => garde les variables SHELL
+CMD ["127.0.0.1"]
+
+Syntax jason ou shell => utiliser shell
+
+ENTRYPOINT cmde par defaut
+CMD argt par defaut
+
+entrypoint en argument du run : permet overidder entrypoint par defaut
+````
+
+<a name="docker-file-COPY"></a>
+## Docker file `COPY` instruction 
+
+
+```ruby
+```
+
+
 #### 
 http:/ip:32769
 ## Url
