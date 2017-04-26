@@ -992,7 +992,7 @@ root@ird-6-0:~# cd myimage/
 root@ird-6-0:~/myimage# vi Dockerfile
 root@ird-6-0:~/myimage# 
 ```
-* Dockerfile 
+##### Dockerfile 
 ```
 FROM ubuntu:14.04
 
@@ -1002,8 +1002,8 @@ RUN apt-get install -y wget
 
 #### Build an image
 
-> - t pour donner nom spécifier apres
-> -f nom_docker_file (si diff Dockerfile)
+* -t followed by the image name
+* -f docker_file_name (if the filename is not "Dockerfile")
 ```ruby
 root@ird-6-0:~/myimage# docker build -t tranchant/mynewimage:1.0 .
 Sending build context to Docker daemon  2.048kB
@@ -1054,6 +1054,7 @@ Usage: wget [OPTION]... [URL]...
 Try `wget --help' for more options.
 root@30c389e6dff5:/# 
 
+# command wget given by command line
 root@ird-6-0:~/myimage# docker run  tranchant/mynewimage:1.0 wget
 wget: missing URL
 Usage: wget [OPTION]... [URL]...
