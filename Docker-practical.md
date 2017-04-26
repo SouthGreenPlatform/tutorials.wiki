@@ -52,12 +52,16 @@ using a Docker client on ubuntu 16.03
 - [Building image from a container](#building-images-from-container)
 - [Building image from a docker file](#building-images-from-docker-file)
 - [Viewing Image layers and history `docker history`](#docker-history)
+
+### Docker File Tag
 - [Docker file `CMD` instruction ](#docker-file-CMD)
 - [Docker file `COPY` instruction](#docker-file-COPY)
 - [Specify a working directory `WORKDIR`](#docker-file-WORKDIR)
 - [Specify maintener MAINTENER](#docker-file-MAINTENER)
 - [Specify environnement `ENV`](#docker-file-ENV)
 - [Add instruction `ADD`](#docker-file-ADD)
+
+### Managing images
 - [Deleting local images `docker rmi`](#deleting-local-images)
 - [Volumes](#volumes)
 - [Deleting volumes](#deleting-volumes)
@@ -1358,6 +1362,8 @@ d0714b38a665        About a minute ago   /bin/sh -c apt-get install -y wget vim 
 root@ird-6-0:~/myimage# 
 ```
 
+### Docker File Tag
+
 <a name="docker-file-CMD"></a>
 ## Docker file `CMD` instruction 
 
@@ -1941,6 +1947,7 @@ Status: Downloaded newer image for guignon/myapplication:1.0
 root@ird-6-0:~/javahelloworld#
 ```
 
+### Managing images
 <a name="deleting-local-images"></a>
 ## Deleting local images `docker rmi`
 
