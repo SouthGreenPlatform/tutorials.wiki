@@ -2696,6 +2696,44 @@ root@ird-6-0:~#
 
 ````
 
+```ruby
+root@ird-6-0:~# docker network create --driver bridge my_bridge
+ded4841859fd644ec6b926d45d43f7ec02a1f2557908c5855126e769e43b3c52
+root@ird-6-0:~# docker network ls
+NETWORK ID          NAME                DRIVER              SCOPE
+bb54616150c9        bridge              bridge              local
+11d63bd3106c        host                host                local
+ded4841859fd        my_bridge           bridge              local
+691b702b8f08        none                null                local
+root@ird-6-0:~# docker run -d -it --net=my_bridge --name ubuntu3 ubuntu:14.04 
+90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276
+root@ird-6-0:~# docker run -it --net=my_bridge --name ubuntu4 ubuntu:14.04 
+root@a21005c93880:/# ping ubuntu1     
+ping: unknown host ubuntu1
+root@a21005c93880:/# ping ubuntu2
+ping: unknown host ubuntu2
+root@a21005c93880:/# ping ubuntu3
+PING ubuntu3 (172.18.0.2) 56(84) bytes of data.
+64 bytes from ubuntu3.my_bridge (172.18.0.2): icmp_seq=1 ttl=64 time=0.188 ms
+64 bytes from ubuntu3.my_bridge (172.18.0.2): icmp_seq=2 ttl=64 time=0.108 ms
+^Z
+[1]+  Stopped                 ping ubuntu3
+root@a21005c93880:/# ping ubuntu4
+PING ubuntu4 (172.18.0.3) 56(84) bytes of data.
+64 bytes from a21005c93880 (172.18.0.3): icmp_seq=1 ttl=64 time=0.074 ms
+64 bytes from a21005c93880 (172.18.0.3): icmp_seq=2 ttl=64 time=0.716 ms
+
+
+^Z
+[2]+  Stopped                 ping ubuntu4
+root@a21005c93880:/# exit        
+exit
+There are stopped jobs.
+root@a21005c93880:/# exit
+exit
+root@ird-6-0:~# 
+```
+
 ## Url
 
 https://hub.docker.com/
