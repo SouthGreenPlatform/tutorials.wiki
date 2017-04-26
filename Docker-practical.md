@@ -2732,8 +2732,190 @@ There are stopped jobs.
 root@a21005c93880:/# exit
 exit
 root@ird-6-0:~# 
+
+
+root@ird-6-0:~# docker network connect my_bridge ubuntu2
+root@ird-6-0:~# docker network inspect bridge 
+[
+    {
+        "Name": "bridge",
+        "Id": "bb54616150c984116cc181e8c7a34dee298c66dd1621e08901a603e0b5c6a042",
+        "Created": "2017-04-25T08:43:12.815891614Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Containers": {
+            "a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20": {
+                "Name": "ubuntu2",
+                "EndpointID": "d7674eee8f343ba2ad9c46bc5ae5441d0a9f002d11c64ee9bdc3a6c68311cc7f",
+                "MacAddress": "02:42:ac:11:00:03",
+                "IPv4Address": "172.17.0.3/16",
+                "IPv6Address": ""
+            },
+            "a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220": {
+                "Name": "ubuntu1",
+                "EndpointID": "068f4dda77cefe6ea10221b70fb1130d7938bcdd1f5efef25ce5af737f0a377a",
+                "MacAddress": "02:42:ac:11:00:02",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {}
+    }
+]
+root@ird-6-0:~# docker network inspect my_bridge
+[
+    {
+        "Name": "my_bridge",
+        "Id": "ded4841859fd644ec6b926d45d43f7ec02a1f2557908c5855126e769e43b3c52",
+        "Created": "2017-04-26T13:25:25.76496649Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Containers": {
+            "90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276": {
+                "Name": "ubuntu3",
+                "EndpointID": "5dfb726e3da2a1e4104435117e74cba047d2118eecf064a67ab2040cfbf4bb61",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20": {
+                "Name": "ubuntu2",
+                "EndpointID": "7c30b541fde9d0af531b09ce59e64877fa7564a071c119a13647ef14e4fdde5d",
+                "MacAddress": "02:42:ac:12:00:03",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {}
+    }
+]
+root@ird-6-0:~#
 ```
 
+```ruby
+root@ird-6-0:~# docker run -it --net=my_bridge --name ubuntu4 ubuntu:14.04 
+root@579ef85742d9:/# roexec ubutu2 ping ubuntu4
+Error response from daemon: No such container: ubutu2
+root@ird-6-0:~# docker exec ubuntu2 ping ubuntu4
+PING ubuntu4 (172.18.0.4) 56(84) bytes of data.
+64 bytes from ubuntu4.my_bridge (172.18.0.4): icmp_seq=1 ttl=64 time=0.403 ms
+64 bytes from ubuntu4.my_bridge (172.18.0.4): icmp_seq=2 ttl=64 time=0.112 ms
+^Z
+[3]+  Stopped                 docker exec ubuntu2 ping ubuntu4
+root@ird-6-0:~# docker network inspect my_bridge
+[
+    {
+        "Name": "my_bridge",
+        "Id": "ded4841859fd644ec6b926d45d43f7ec02a1f2557908c5855126e769e43b3c52",
+        "Created": "2017-04-26T13:25:25.76496649Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Containers": {
+            "579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01": {
+                "Name": "ubuntu4",
+                "EndpointID": "096bb7ddbe4baeaff730daaa81bd17bf3245302c901ffe81669eaa45b464eb21",
+                "MacAddress": "02:42:ac:12:00:04",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276": {
+                "Name": "ubuntu3",
+                "EndpointID": "5dfb726e3da2a1e4104435117e74cba047d2118eecf064a67ab2040cfbf4bb61",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20": {
+                "Name": "ubuntu2",
+                "EndpointID": "7c30b541fde9d0af531b09ce59e64877fa7564a071c119a13647ef14e4fdde5d",
+                "MacAddress": "02:42:ac:12:00:03",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {}
+    }
+]
+root@ird-6-0:~# 
+
+root@ird-6-0:~# docker exec ubuntu3 ping ubuntu2
+PING ubuntu2 (172.18.0.3) 56(84) bytes of data.
+64 bytes from ubuntu2.my_bridge (172.18.0.3): icmp_seq=1 ttl=64 time=0.444 ms
+64 bytes from ubuntu2.my_bridge (172.18.0.3): icmp_seq=2 ttl=64 time=0.132 ms
+64 bytes from ubuntu2.my_bridge (172.18.0.3): icmp_seq=3 ttl=64 time=0.137 ms
+64 bytes from ubuntu2.my_bridge (172.18.0.3): icmp_seq=4 ttl=64 time=0.125 ms
+^Z
+[4]+  Stopped                 docker exec ubuntu3 ping ubuntu2
+root@ird-6-0:~# docker exec ubuntu3 ping ubuntu4
+PING ubuntu4 (172.18.0.4) 56(84) bytes of data.
+64 bytes from ubuntu4.my_bridge (172.18.0.4): icmp_seq=1 ttl=64 time=0.251 ms
+64 bytes from ubuntu4.my_bridge (172.18.0.4): icmp_seq=2 ttl=64 time=0.429 ms
+64 bytes from ubuntu4.my_bridge (172.18.0.4): icmp_seq=3 ttl=64 time=0.125 ms
+64 bytes from ubuntu4.my_bridge (172.18.0.4): icmp_seq=4 ttl=64 time=0.093 ms
+^Z
+[5]+  Stopped                 docker exec ubuntu3 ping ubuntu4
+root@ird-6-0:~# 
+```
+## Manual port mapping
+
+```ruby
+root@ird-6-0:~# docker run -d -p 80:80 nginx
+bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a
+
+root@ird-6-0:~# docker port bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a
+80/tcp -> 0.0.0.0:80
+
+http://159.203.67.250/:80
+```
 ## Url
 
 https://hub.docker.com/
