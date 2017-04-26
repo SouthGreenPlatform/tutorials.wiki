@@ -50,7 +50,7 @@ using a Docker client on ubuntu 16.03
 - [Docker file `CMD` instruction ](#docker-file-CMD)
 - [Docker file `COPY` instruction](#docker-file-COPY)
 - [Specify a working directory `WORKDIR`](#docker-file-WORKDIR)
-
+- [Specify maintener MAINTENER](#docker-file-MAINTENER)
 
 
 
@@ -2054,30 +2054,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 5b67d22a81b2        ubuntu:14.04        "bash"                   About a minute ago   Up About a minute                       stupefied_heyrovsky
 97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   14 hours ago         Up 14 hours         80/tcp, 443/tcp     elated_bose
 190eecb7b362        ubuntu:latest       "bash"                   17 hours ago         Up 17 hours                             nifty_neumann
-root@ird-6-0:~/javahelloworld# docker image
 
-Usage:	docker image COMMAND
-
-Manage images
-
-Options:
-      --help   Print usage
-
-Commands:
-  build       Build an image from a Dockerfile
-  history     Show the history of an image
-  import      Import the contents from a tarball to create a filesystem image
-  inspect     Display detailed information on one or more images
-  load        Load an image from a tar archive or STDIN
-  ls          List images
-  prune       Remove unused images
-  pull        Pull an image or a repository from a registry
-  push        Push an image or a repository to a registry
-  rm          Remove one or more images
-  save        Save one or more images to a tar archive (streamed to STDOUT by default)
-  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
-
-Run 'docker image COMMAND --help' for more information on a command.
 root@ird-6-0:~/javahelloworld# docker images
 REPOSITORY                TAG                 IMAGE ID            CREATED              SIZE
 test                      1.0                 dc66e7a6ac88        About a minute ago   188MB
@@ -2306,11 +2283,11 @@ root@ird-6-0:~/javahelloworld# docker inspect 5b67d22a81b2
         }
     }
 ]
-root@ird-6-0:~/javahelloworld# 
+
 
 root@ird-6-0:~/javahelloworld# ls /var/lib/docker/volumes/test1/_data
 test.txt
-root@ird-6-0:~/javahelloworld#
+
 
 root@ird-6-0:~/javahelloworld# cd /var/lib/docker/volumes/test1/_data
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# ls
@@ -2329,8 +2306,40 @@ root@5b67d22a81b2:/#
 
 
 ```
+#### Deleting volumes
+
+Delete the volume called test1
+docker volume rm test1
+Delete a container and remove it’s associated volumes
+docker rm -v <container ID>
 
 ```ruby
+root@ird-6-0:~# docker rm -f 5b67d22a81b2
+5b67d22a81b2
+root@ird-6-0:~# docker volume ls
+DRIVER              VOLUME NAME
+local               test1
+root@ird-6-0:~# ls /var/lib/docker/volumes/test1/_data/
+test2.txt  test.txt
+
+root@ird-6-0:~# docker volume ls
+DRIVER              VOLUME NAME
+local               test1
+
+root@ird-6-0:~# docker volume rm test1 
+Error response from daemon: unable to remove volume: remove test1: volume is in use - [4140806a3be8a5612267184428235f60d08d7ecd5c3c6d1087e9d56f8836a543, da2e99b5dffa236e75190db030e8706fb9733cbcbf6969347719f02bac65670f]
+
+root@ird-6-0:~# docker rm 4140806a3be8a5612267184428235f60d08d7ecd5c3c6d1087e9d56f8836a543
+4140806a3be8a5612267184428235f60d08d7ecd5c3c6d1087e9d56f8836a543
+
+root@ird-6-0:~# docker rm da2e99b5dffa236e75190db030e8706fb9733cbcbf6969347719f02bac65670f
+da2e99b5dffa236e75190db030e8706fb9733cbcbf6969347719f02bac65670f
+
+root@ird-6-0:~# docker volume rm test1 
+test1
+root@ird-6-0:~# docker volume ls
+DRIVER              VOLUME NAME
+root@ird-6-0:~# 
 
 ```
 ## Url
