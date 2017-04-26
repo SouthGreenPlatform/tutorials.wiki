@@ -52,7 +52,7 @@ using a Docker client on ubuntu 16.03
 - [Specify a working directory `WORKDIR`](#docker-file-WORKDIR)
 - [Specify maintener MAINTENER](#docker-file-MAINTENER)
 - [Specify environnement `ENV`](#docker-file-ENV)
-
+- [Add instruction `ADD`](#docker-file-ADD)
 
 <!-- /TOC -->
 
