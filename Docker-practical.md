@@ -1837,6 +1837,116 @@ root@ird-6-0:~/javahelloworld#
 
 # Redefine our Dockerfile
 root@ird-6-0:~/javahelloworld# vi Dockerfile 
+
+# use java:7 as your base image. This image contains the JDK needed to build and run our application
+FROM java:7
+
+# Copy your source file into the container root folder
+COPY src /home/root/javahelloworld/src
+
+# Add an instruction to compile your code
+RUN javac -d bin src/HelloWorld.java
+
+#
+ENTRYPOINT ["java", "-cp", "bin",  "HelloWorld"]
+
+root@ird-6-0:~/javahelloworld# docker build -t tranchant/mynewjava:1.0 .
+Sending build context to Docker daemon   5.12kB
+Step 1/4 : FROM java:7
+ ---> 5dc48a6b75af
+Step 2/4 : COPY src /home/root/javahelloworld/src
+ ---> 39a4a46c6f66
+Removing intermediate container d55624cb71cb
+Step 3/4 : RUN javac -d bin src/HelloWorld.java
+ ---> Running in f11c038c4996
+javac: file not found: src/HelloWorld.java
+Usage: javac <options> <source files>
+use -help for a list of possible options
+The command '/bin/sh -c javac -d bin src/HelloWorld.java' returned a non-zero code: 2
+root@ird-6-0:~/javahelloworld#
+
+root@ird-6-0:~/javahelloworld# vi Dockerfile 
+
+# use java:7 as your base image. This image contains the JDK needed to build and run our application
+FROM java:7
+
+# Copy your source file into the container root folder
+COPY src /home/root/javahelloworld/src
+
+# Add an instruction to compile your code
+RUN javac -d bin /home/root/javahelloworld/src/HelloWorld.java
+
+#
+ENTRYPOINT ["java", "-cp", "bin",  "HelloWorld"]
+
+root@ird-6-0:~/javahelloworld# docker build -t tranchant/mynewjava:1.0 .
+Sending build context to Docker daemon   5.12kB
+Step 1/4 : FROM java:7
+ ---> 5dc48a6b75af
+Step 2/4 : COPY src /home/root/javahelloworld/src
+ ---> Using cache
+ ---> 39a4a46c6f66
+Step 3/4 : RUN javac -d bin /home/root/javahelloworld/src/HelloWorld.java
+ ---> Running in d083774b6b8f
+ ---> 17a34a7a5cce
+Removing intermediate container d083774b6b8f
+Step 4/4 : ENTRYPOINT java -cp bin HelloWorld
+ ---> Running in aea1db0a6eb9
+ ---> bf1fe4d91e25
+Removing intermediate container aea1db0a6eb9
+Successfully built bf1fe4d91e25
+root@ird-6-0:~/javahelloworld# docker run tranchant/mynewjava:1.0
+HELLO WORLD
+root@ird-6-0:~/javahelloworld#
+
+
+
+FROM java:7
+
+WORKDIR /home/root/javahelloworld/
+
+# Copy your source file into the container root folder
+COPY src ./src
+
+RUN mkdir bin
+# Add an instruction to compile your code
+RUN javac -d bin src/HelloWorld.java
+
+#
+ENTRYPOINT ["java", "-cp", "bin",  "HelloWorld"]
+
+
+root@ird-6-0:~/javahelloworld# docker build -t tranchant/mynewjava:1.0 .
+Sending build context to Docker daemon   5.12kB
+Step 1/6 : FROM java:7
+ ---> 5dc48a6b75af
+Step 2/6 : WORKDIR /home/root/javahelloworld/
+ ---> Using cache
+ ---> 1a4e121c8e09
+Step 3/6 : COPY src ./src
+ ---> 762df88fe10b
+Removing intermediate container 62f06c9275ac
+Step 4/6 : RUN mkdir bin
+ ---> Running in 994756b7f0de
+ ---> 6fd68eba1c62
+Removing intermediate container 994756b7f0de
+Step 5/6 : RUN javac -d bin src/HelloWorld.java
+ ---> Running in a2f79ff69261
+ ---> df53959243bb
+Removing intermediate container a2f79ff69261
+Step 6/6 : ENTRYPOINT java -cp bin HelloWorld
+ ---> Running in 5097b35b5717
+ ---> 0b4cf47b7c50
+Removing intermediate container 5097b35b5717
+Successfully built 0b4cf47b7c50
+root@ird-6-0:~/javahelloworld# docker run tranchant/mynewjava:1.0
+HELLO WORLD
+root@ird-6-0:~/javahelloworld# docker run -it --entrypoint bash tranchant/mynewjava:1.0
+root@08063ee2e640:/home/root/javahelloworld# ls
+bin  src
+root@08063ee2e640:/home/root/javahelloworld# exit
+exit
+
 ```
 
 
