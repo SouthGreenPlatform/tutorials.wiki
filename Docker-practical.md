@@ -31,6 +31,7 @@ using a Docker client on ubuntu 16.03
 
 <!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
 
+**Running Docker Container**
 - [Checking Client and Daemon version `docker version`](#checking-client-version)
 - [Searching for images `docker search`](#searching-for-images)
 - [Displaying Local Images `docker images`](#displaying-local-images)
@@ -45,6 +46,8 @@ using a Docker client on ubuntu 16.03
 - [Starting a container `docker start` ](#starting-container)
 - [Stopping a container `docker stop` or `docker kill`](#stopping-container)
 - [Deleting containers `docker rm`](#deleting-container)
+
+**Building Docker Image**
 - [Building image from a container](#building-images-from-container)
 - [Viewing Image layers and history `docker history`](#docker-history)
 - [Docker file `CMD` instruction ](#docker-file-CMD)
@@ -64,6 +67,8 @@ using a Docker client on ubuntu 16.03
 <!-- /TOC -->
 
 ***
+
+# Running Docker Container
 <a name="checking-client-version"></a>
 ##  Checking Client and Daemon version `docker version`
 
