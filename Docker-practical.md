@@ -153,23 +153,7 @@ isuper/java-oracle     This repository contains all java releases...   53       
 lwieske/java-8         Oracle Java 8 Container - Full + Slim - Ba...   33                   [OK]
 nimmis/java-centos     This is docker images of CentOS 7 with dif...   25                   [OK]
 ibmjava                Official IBM® SDK, Java™ Technology Editio...   24        [OK]       
-nimmis/alpine-java     This is docker images of Alpine 3.5 with d...   10                   [OK]
-nimmis/java            This is docker images of Ubuntu 14.04 LTS ...   10                   [OK]
-1science/java          Java Docker images based on Alpine Linux        6                    [OK]
-cardcorp/r-java        Minimal R environment with Java for hadoop...   6                    [OK]
-andreluiznsilva/java   Docker images for java applications             4                    [OK]
-blacklabelops/java     Oracle Java Base Images. Alpine and CentOS...   4                    [OK]
-frekele/java           docker run --rm --name java frekele/java        4                    [OK]
-tsuru/java             Image for the Java (OpenJDK) platform in t...   1                    [OK]
-dwolla/java            Dwolla’s custom Java image                      1                    [OK]
-beevelop/java          Personal Java image based on Ubuntu 15.10 ...   1                    [OK]
-infotechsoft/java      Java on CentOS                                  0                    [OK]
-konstruktoid/java      Java base image                                 0                    [OK]
-instructure/java       A java base image based on instructure/core     0                    [OK]
-synopsis/java          Docker image with Java                          0                    [OK]
-anduin/java            Anduin Java base image                          0                    [OK]
-vicamo/java                                                            0                    [OK]
-bigtruedata/java       Base image for java applications                0                    [OK]
+...
 esycat/java            Oracle Java 8 on Ubuntu LTS                     0                    [OK]
 axeclbr/java           Java on Alpinelinux in Docker.                  0                    [OK]
 ```
@@ -1009,12 +993,11 @@ root@ird-6-0:~/myimage# vi Dockerfile
 root@ird-6-0:~/myimage# 
 ```
 * Dockerfile 
-```ruby
+```
 FROM ubuntu:14.04
 
 RUN apt-get update
 RUN apt-get install -y wget
-
 ```
 
 #### Build an image
