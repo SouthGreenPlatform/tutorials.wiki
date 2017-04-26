@@ -50,6 +50,7 @@ using a Docker client on ubuntu 16.03
 
 ### Building Docker Image
 - [Building image from a container](#building-images-from-container)
+- [Building image from a docker file](#building-images-from-docker-file)
 - [Viewing Image layers and history `docker history`](#docker-history)
 - [Docker file `CMD` instruction ](#docker-file-CMD)
 - [Docker file `COPY` instruction](#docker-file-COPY)
