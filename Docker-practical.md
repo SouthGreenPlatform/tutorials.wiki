@@ -55,6 +55,8 @@ using a Docker client on ubuntu 16.03
 - [Add instruction `ADD`](#docker-file-ADD)
 - [Deleting local images `docker rmi`](#deleting-local-images)
 - [Volumes](#volumes)
+- [Deleting volumes](#deleting-volumes)
+- [Mounting host folders to a volume](#mounting-host-folders)
 
 <!-- /TOC -->
 
@@ -2311,6 +2313,8 @@ root@5b67d22a81b2:/#
 
 
 ```
+
+<a name="deleting-volumes"></a>
 #### Deleting volumes
 
 Delete the volume called test1
