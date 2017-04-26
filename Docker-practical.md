@@ -1026,7 +1026,8 @@ Removing intermediate container b0dfc152a050
 Successfully built d68b225ac671
 ```
 
-### Checking image creation
+<a name=checking-image-version></a>
+## Checking image creation `docker images`
 
 ```ruby
 root@ird-6-0:~/myimage# docker images
