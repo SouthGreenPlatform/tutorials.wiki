@@ -1631,6 +1631,56 @@ d0714b38a665        About a minute ago   /bin/sh -c apt-get install -y wget vim 
 <missing>           12 days ago          /bin/sh -c #(nop) ADD file:cd830d3aacc66aa...   188MB               
 root@ird-6-0:~/myimage# 
 ```
+#### Docker file `CMD` instruction 
+
+```ruby
+FROM ubuntu:14.04
+
+# pour installer package
+RUN apt-get update
+RUN apt-get install -y wget vim
+
+# pour executer commande qui seront lancées , comportement par defaut de l application qu on demarre par defaut
+#CMD ["ping", "127.0.0.1", "-c", "30"]
+
+ENTRYPOINT ["ping"]
+
+# argument
+docker build  -t tranchant/mynewimage:1.0 .
+
+#docker log
+
+docker run tranchant/mynewimage:1.0 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.096 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.071 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.078 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.055 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.047 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.084 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.062 ms
+64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=0.067 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.065 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.062 ms
+64 bytes from 127.0.0.1: icmp_seq=11 ttl=64 time=0.083 ms
+64 bytes from 127.0.0.1: icmp_seq=12 ttl=64 time=0.075 ms
+64 bytes from 127.0.0.1: icmp_seq=13 ttl=64 time=
+```
+```ruby
+FROM ubuntu:14.04
+
+# pour installer package
+RUN apt-get update
+RUN apt-get install -y wget vim
+
+# pour executer commande qui seront lancées , comportement par defaut de l application qu on demarre par defaut
+#CMD ["ping", "127.0.0.1", "-c", "30"]
+# en general lance script shell (ex creation repertoire, set variable environnement avec argument par defaut)
+ENTRYPOINT ["ping", "-c", "50"]
+
+# Par defaut lance le CMD comme argument
+CMD ["127.0.0.1"]
+```
 
 #### 
 http:/ip:32769
