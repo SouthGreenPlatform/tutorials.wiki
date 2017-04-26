@@ -2348,9 +2348,54 @@ root@ird-6-0:~#
 
 ```
 
-<a name="Volum"></a>
-## Volumes
+<a name="mounting-host-folders"></a>
+## Mounting host folders to a volume
 
+`docker run -v [host path]:[container path]:[rw|ro]``
+rw or ro controls the write status of the volume
+
+```ruby
+# Mount the contents of the public_html folder on the hosts to the container volume at /data/www
+docker run –d -v /home/user/public_html:/data/www ubuntu
+```
+
+```ruby
+root@ird-6-0:~# ls
+javahelloworld  myimage
+
+root@ird-6-0:~# pwd
+/root
+
+root@ird-6-0:~# mkdir public_html
+
+root@ird-6-0:~# ls
+javahelloworld  myimage  public_html
+
+root@ird-6-0:~# docker run -it -v /root/public_html/:/daww
+
+root@ird-6-0:~# touch public_html/index.html
+
+root@ird-6-0:~# ls public_html/
+index.html
+
+root@ird-6-0:~# docker run -it -v /root/public_html/:/data/www ubuntu:14.04 bash
+root@5861b11da622:/# ls /data/www/
+index.html
+
+root@5861b11da622:/# root@ird-6-0:~# vi public_html/index.html
+
+root@ird-6-0:~# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
+5861b11da622        ubuntu:14.04        "bash"                   3 minutes ago       Up 3 minutes                            serene_liskov
+97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   16 hours ago        Up 16 hours         80/tcp, 443/tcp     elated_bose
+190eecb7b362        ubuntu:latest       "bash"                   19 hours ago        Up 19 hours                             nifty_neumann
+root@ird-6-0:~# docker attach 5861b11da622
+root@5861b11da622:/# 
+root@5861b11da622:/# ls
+bin  boot  data  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@5861b11da622:/# ls /data/www/
+index.html
+```
 
 ## Url
 
