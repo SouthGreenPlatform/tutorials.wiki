@@ -71,7 +71,7 @@ using a Docker client on ubuntu 16.03
 
 # Running Docker Container
 
-<a name="cdisplaying-docker-info"></a>
+<a name="displaying-docker-info"></a>
 ##  Displaying Docker Info `docker info`
 
 ```ruby
