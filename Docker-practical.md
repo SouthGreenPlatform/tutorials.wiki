@@ -861,7 +861,6 @@ docker system prune
 
 <a name="building-images-from-container"></a>
 ## Building image from a container  
-* Commit changes from a container as a new image
 
 #### Make changes in a container
 
@@ -872,30 +871,13 @@ root@5ce9b596993a:/ apt-get update
 Ign http://archive.ubuntu.com trusty InRelease
 Get:1 http://archive.ubuntu.com trusty-updates InRelease [65.9 kB]
 Get:2 http://archive.ubuntu.com trusty-security InRelease [65.9 kB]
-Get:3 http://archive.ubuntu.com trusty Release.gpg [933 B]
-Get:4 http://archive.ubuntu.com trusty Release [58.5 kB]
-Get:5 http://archive.ubuntu.com trusty-updates/main Sources [489 kB]
-Get:6 http://archive.ubuntu.com trusty-updates/restricted Sources [6467 B]
-Get:7 http://archive.ubuntu.com trusty-updates/universe Sources [225 kB]
-Get:8 http://archive.ubuntu.com trusty-updates/main amd64 Packages [1223 kB]   
-Get:9 http://archive.ubuntu.com trusty-updates/restricted amd64 Packages [21.2 kB]
-Get:10 http://archive.ubuntu.com trusty-updates/universe amd64 Packages [522 kB]
-Get:11 http://archive.ubuntu.com trusty-security/main Sources [164 kB]         
-Get:12 http://archive.ubuntu.com trusty-security/restricted Sources [5066 B]   
-Get:13 http://archive.ubuntu.com trusty-security/universe Sources [62.1 kB]    
-Get:14 http://archive.ubuntu.com trusty-security/main amd64 Packages [757 kB]  
-Get:15 http://archive.ubuntu.com trusty-security/restricted amd64 Packages [17.8 kB]
-Get:16 http://archive.ubuntu.com trusty-security/universe amd64 Packages [201 kB]
-Get:17 http://archive.ubuntu.com trusty/main Sources [1335 kB]                 
-Get:18 http://archive.ubuntu.com trusty/restricted Sources [5335 B]            
-Get:19 http://archive.ubuntu.com trusty/universe Sources [7926 kB]             
-Get:20 http://archive.ubuntu.com trusty/main amd64 Packages [1743 kB]          
+..       
 Get:21 http://archive.ubuntu.com trusty/restricted amd64 Packages [16.0 kB]    
 Get:22 http://archive.ubuntu.com trusty/universe amd64 Packages [7589 kB]      
 Fetched 22.5 MB in 11s (2001 kB/s)                                             
 Reading package lists... Done
 
-root@5ce9b596993a:/ root@5ce9b596993a:/ apt-get install -y wget vim
+root@5ce9b596993a:/ apt-get install -y wget vim
 Reading package lists... Done
 Building dependency tree       
 Reading state information... Done
@@ -952,7 +934,7 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 root@ird-6-0:~ docker commit 5ce9b596993a tranchant/myimage:1.0
 sha256:06bf6c7e7ce09feb8ce56b9124e30bef57526650f2cfb080f8e0e12020471380
 
-#C heck that you can see your new image
+# check that you can see your new image
 root@ird-6-0:~ docker images
 REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 tranchant/myimage   1.0                 06bf6c7e7ce0        6 seconds ago       259MB
