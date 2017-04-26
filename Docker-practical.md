@@ -2105,6 +2105,234 @@ busybox                   latest              00f017a8c2a6        6 weeks ago   
 java                      7                   5dc48a6b75af        3 months ago         584MB
 root@ird-6-0:~/javahelloworld# 
 ```
+
+```ruby
+root@ird-6-0:~/javahelloworld# docker inspect test1 
+[
+    {
+        "Driver": "local",
+        "Labels": {},
+        "Mountpoint": "/var/lib/docker/volumes/test1/_data",
+        "Name": "test1",
+        "Options": {},
+        "Scope": "local"
+    }
+]
+
+root@ird-6-0:~/javahelloworld# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
+5b67d22a81b2        ubuntu:14.04        "bash"                   12 minutes ago      Up 12 minutes                           stupefied_heyrovsky
+97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   14 hours ago        Up 14 hours         80/tcp, 443/tcp     elated_bose
+190eecb7b362        ubuntu:latest       "bash"                   17 hours ago        Up 17 hours                             nifty_neumann
+root@ird-6-0:~/javahelloworld# docker inspect 5b67d22a81b2
+[
+    {
+        "Id": "5b67d22a81b2d3185f861ae85a59a7236a4cd51665bed842faccf7e1ba69705a",
+        "Created": "2017-04-26T10:28:46.608478705Z",
+        "Path": "bash",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4939,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2017-04-26T10:28:47.14221237Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:302fa07d8117297adb599cc4ed7400348de5fe0f7950291e4bc32938324371b2",
+        "ResolvConfPath": "/var/lib/docker/containers/5b67d22a81b2d3185f861ae85a59a7236a4cd51665bed842faccf7e1ba69705a/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/5b67d22a81b2d3185f861ae85a59a7236a4cd51665bed842faccf7e1ba69705a/hostname",
+        "HostsPath": "/var/lib/docker/containers/5b67d22a81b2d3185f861ae85a59a7236a4cd51665bed842faccf7e1ba69705a/hosts",
+        "LogPath": "/var/lib/docker/containers/5b67d22a81b2d3185f861ae85a59a7236a4cd51665bed842faccf7e1ba69705a/5b67d22a81b2d3185f861ae85a59a7236a4cd51665bed842faccf7e1ba69705a-json.log",
+        "Name": "/stupefied_heyrovsky",
+        "RestartCount": 0,
+        "Driver": "aufs",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "test1:/www/website"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "CapAdd": null,
+            "CapDrop": null,
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DiskQuota": 0,
+            "KernelMemory": 0,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": -1,
+            "OomKillDisable": false,
+            "PidsLimit": 0,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0
+        },
+        "GraphDriver": {
+            "Data": null,
+            "Name": "aufs"
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "test1",
+                "Source": "/var/lib/docker/volumes/test1/_data",
+                "Destination": "/www/website",
+                "Driver": "local",
+                "Mode": "z",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "5b67d22a81b2",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": true,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": true,
+            "OpenStdin": true,
+            "StdinOnce": true,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "bash"
+            ],
+            "Image": "ubuntu:14.04",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "d8a3255d9258853ea38abd7c96d024b02f1273aadce71cbf0e5c335c86d4de48",
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "Ports": {},
+            "SandboxKey": "/var/run/docker/netns/d8a3255d9258",
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "9516bc70582f25f179f6269bed4f4f0baf367cffa0a45da80db87846aa61705c",
+            "Gateway": "172.17.0.1",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "172.17.0.3",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "MacAddress": "02:42:ac:11:00:03",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "NetworkID": "bb54616150c984116cc181e8c7a34dee298c66dd1621e08901a603e0b5c6a042",
+                    "EndpointID": "9516bc70582f25f179f6269bed4f4f0baf367cffa0a45da80db87846aa61705c",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.3",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "MacAddress": "02:42:ac:11:00:03"
+                }
+            }
+        }
+    }
+]
+root@ird-6-0:~/javahelloworld# 
+
+root@ird-6-0:~/javahelloworld# ls /var/lib/docker/volumes/test1/_data
+test.txt
+root@ird-6-0:~/javahelloworld#
+
+root@ird-6-0:~/javahelloworld# cd /var/lib/docker/volumes/test1/_data
+root@ird-6-0:/var/lib/docker/volumes/test1/_data# ls
+test.txt
+root@ird-6-0:/var/lib/docker/volumes/test1/_data# touch test2.txt
+
+root@ird-6-0:/var/lib/docker/volumes/test1/_data# docker ps 
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
+5b67d22a81b2        ubuntu:14.04        "bash"                   15 minutes ago      Up 15 minutes                           stupefied_heyrovsky
+97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   15 hours ago        Up 15 hours         80/tcp, 443/tcp     elated_bose
+190eecb7b362        ubuntu:latest       "bash"                   17 hours ago        Up 17 hours                             nifty_neumann
+root@ird-6-0:/var/lib/docker/volumes/test1/_data# docker exec -it 5b67d22a81b2 bash
+root@5b67d22a81b2:/# ls /www/website/
+test.txt  test2.txt
+root@5b67d22a81b2:/# 
+
+
+```
+
+```ruby
+
+```
 ## Url
 
 https://hub.docker.com/
