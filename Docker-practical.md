@@ -2017,6 +2017,94 @@ root@ird-6-0:~/javahelloworld#
 ```
 ## Volumes
 
+#### Create a volume
+
+```ruby
+root@ird-6-0:~/javahelloworld# docker volume create --name test1
+test1
+root@ird-6-0:~/javahelloworld# docker volume ls
+DRIVER              VOLUME NAME
+local               test1
+root@ird-6-0:~/javahelloworld# docker run -it -v test1:/www/website ubuntu:14.04 bash
+root@5b67d22a81b2:/# cd /www/website/
+root@5b67d22a81b2:/www/website# ls
+root@5b67d22a81b2:/www/website# touch test.txt
+root@5b67d22a81b2:/www/website# root@ird-6-0:~/javahelloworld# docker ps 
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
+5b67d22a81b2        ubuntu:14.04        "bash"                   46 seconds ago      Up 45 seconds                           stupefied_heyrovsky
+97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   14 hours ago        Up 14 hours         80/tcp, 443/tcp     elated_bose
+190eecb7b362        ubuntu:latest       "bash"                   17 hours ago        Up 17 hours                             nifty_neumann
+root@ird-6-0:~/javahelloworld# docker commit 5b67d22a81b2 test:1.0
+sha256:dc66e7a6ac8845f233b6a33510da246f38239ad73c84f44851a71af5a5866732
+root@ird-6-0:~/javahelloworld# docker run -it test
+test      test:1.0  
+root@ird-6-0:~/javahelloworld# docker run -it test
+test      test:1.0  
+root@ird-6-0:~/javahelloworld# docker run -it test:1.0 bash
+root@de921fee5cdd:/# cd /www/website/
+root@de921fee5cdd:/www/website# ls
+root@de921fee5cdd:/www/website# exit
+exit
+root@ird-6-0:~/javahelloworld# ps
+  PID TTY          TIME CMD
+ 5281 pts/1    00:00:00 ps
+32323 pts/1    00:00:01 bash
+root@ird-6-0:~/javahelloworld# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED              STATUS              PORTS               NAMES
+5b67d22a81b2        ubuntu:14.04        "bash"                   About a minute ago   Up About a minute                       stupefied_heyrovsky
+97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   14 hours ago         Up 14 hours         80/tcp, 443/tcp     elated_bose
+190eecb7b362        ubuntu:latest       "bash"                   17 hours ago         Up 17 hours                             nifty_neumann
+root@ird-6-0:~/javahelloworld# docker image
+
+Usage:	docker image COMMAND
+
+Manage images
+
+Options:
+      --help   Print usage
+
+Commands:
+  build       Build an image from a Dockerfile
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Display detailed information on one or more images
+  load        Load an image from a tar archive or STDIN
+  ls          List images
+  prune       Remove unused images
+  pull        Pull an image or a repository from a registry
+  push        Push an image or a repository to a registry
+  rm          Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+
+Run 'docker image COMMAND --help' for more information on a command.
+root@ird-6-0:~/javahelloworld# docker images
+REPOSITORY                TAG                 IMAGE ID            CREATED              SIZE
+test                      1.0                 dc66e7a6ac88        About a minute ago   188MB
+18092004/javahelloworld   1.1                 a6121ec6a6c4        39 minutes ago       584MB
+18092004/javahelloworld   1.0                 91473d3b8a90        2 hours ago          584MB
+tranchant/mynewjava       1.0                 91473d3b8a90        2 hours ago          584MB
+<none>                    <none>              0b4cf47b7c50        2 hours ago          584MB
+<none>                    <none>              3d7b25481bda        2 hours ago          584MB
+<none>                    <none>              bf1fe4d91e25        2 hours ago          584MB
+<none>                    <none>              73facd5d728a        2 hours ago          584MB
+tranchant/mynewimage      1.0                 1cb383192409        3 hours ago          259MB
+<none>                    <none>              29d150b1bfed        3 hours ago          259MB
+<none>                    <none>              227336e84e7a        3 hours ago          259MB
+<none>                    <none>              5e3ec5deaf88        20 hours ago         260MB
+<none>                    <none>              d02c8732fe4c        20 hours ago         260MB
+tranchant/myimage         1.1                 2bb7abf1ab43        20 hours ago         259MB
+18092004/myimage          1.0                 06bf6c7e7ce0        20 hours ago         259MB
+tranchant/myimage         1.0                 06bf6c7e7ce0        20 hours ago         259MB
+tomcat                    latest              1f6eab5f63d3        33 hours ago         367MB
+ubuntu                    latest              f7b3f317ec73        36 hours ago         117MB
+ubuntu                    14.04               302fa07d8117        13 days ago          188MB
+centos                    7                   a8493f5f50ff        2 weeks ago          192MB
+nginx                     latest              5766334bdaa0        2 weeks ago          183MB
+busybox                   latest              00f017a8c2a6        6 weeks ago          1.11MB
+java                      7                   5dc48a6b75af        3 months ago         584MB
+root@ird-6-0:~/javahelloworld# 
+```
 ## Url
 
 https://hub.docker.com/
