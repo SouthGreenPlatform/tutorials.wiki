@@ -298,14 +298,14 @@ root@ird-6-0:~# docker ps
 <a name="listing-containers"></a>
 ## Listing containers `docker ps`
 
-* List running containers `docker ps`
+#### List running containers `docker ps`
 
 ```ruby
 root@ird-6-0:~ docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 ````
 
-* List all containers (including containers that are stopped) `docker ps -a`
+#### List all containers (including containers that are stopped) `docker ps -a`
 ```ruby
 root@ird-6-0:~ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                CREATED              STATUS                          PORTS               NAMES
@@ -315,7 +315,7 @@ c7f596997107        ubuntu:14.04        "echo 'Hello world'"   About a minute ag
 root@ird-6-0:~# 
 ```
 
-* Getting long ID `docker ps -a --no-trunc``
+#### Getting long ID `docker ps -a --no-trunc``
 
 ```ruby
 root@ird-6-0:~ docker ps -a --no-trunc
@@ -330,7 +330,7 @@ c7f5969971073330a2fa4bbe53a44162ba0e53dbc264a359ac26188df7a2351a   ubuntu:14.04 
 root@ird-6-0:~# 
 ```
 
-* Viewing only the short container ID's (active) `docker ps -q`
+#### Viewing only the short container ID's (active) `docker ps -q`
 
 ```ruby
 root@ird-6-0:~ docker ps -q
@@ -350,7 +350,7 @@ c7f596997107
 2285688a10fd
 ````
 
-* Viewing the last container that was started docker ps -l
+#### Viewing the last container that was started docker ps -l
 
 ```ruby
 root@ird-6-0:~ docker ps -lq
