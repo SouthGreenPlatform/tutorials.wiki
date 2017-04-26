@@ -1791,8 +1791,54 @@ RUN javac HelloWorld.java
 #
 ENTRYPOINT ["java",  "HelloWorld"]
 
+root@ird-6-0:~/javahelloworld# docker build -t tranchant/mynewjava:1.0 .
 
+root@ird-6-0:~/javahelloworld# docker run tranchant/mynewjava:1.0
+HELLO WORLD
+root@ird-6-0:~/javahelloworld# docker run -it --entrypoint bash tranchant/mynewjava:1.0
+root@be4a8ddb4c52:/# ls
+HelloWorld.class  HelloWorld.java  bin	boot  dev  etc	home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@be4a8ddb4c52:/# 
 ```
+
+
+
+
+<a name="docker-file-WORKDIR"></a>
+## Specify a working directory `WORKDIR`
+
+```ruby
+
+# Restructure our application locally, host
+root@ird-6-0:~/javahelloworld# ls
+Dockerfile  HelloWorld.class  HelloWorld.java
+root@ird-6-0:~/javahelloworld# mkdir src
+root@ird-6-0:~/javahelloworld# mkdir bin
+root@ird-6-0:~/javahelloworld# mv HelloWorld.java src/
+root@ird-6-0:~/javahelloworld# ls
+bin  Dockerfile  HelloWorld.class  src
+root@ird-6-0:~/javahelloworld# ll
+total 24
+drwxr-xr-x 4 root root 4096 Apr 26 08:26 ./
+drwx------ 6 root root 4096 Apr 26 08:20 ../
+drwxr-xr-x 2 root root 4096 Apr 26 08:26 bin/
+-rw-r--r-- 1 root root  301 Apr 26 08:20 Dockerfile
+-rw-r--r-- 1 root root  425 Apr 26 08:15 HelloWorld.class
+drwxr-xr-x 2 root root 4096 Apr 26 08:26 src/
+root@ird-6-0:~/javahelloworld# javac -d bin src/HelloWorld.java 
+root@ird-6-0:~/javahelloworld# ls
+bin  Dockerfile  HelloWorld.class  src
+root@ird-6-0:~/javahelloworld# ls bin/
+HelloWorld.class
+
+root@ird-6-0:~/javahelloworld# java -cp bin HelloWorld 
+HELLO WORLD
+root@ird-6-0:~/javahelloworld# 
+
+# Redefine our Dockerfile
+root@ird-6-0:~/javahelloworld# vi Dockerfile 
+```
+
 
 
 #### 
