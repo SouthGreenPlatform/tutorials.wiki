@@ -48,6 +48,9 @@ using a Docker client on ubuntu 16.03
 - [Building image from a container](#building-images-from-container)
 - [Viewing Image layers and history `docker history`](#docker-history)
 - [Docker file `CMD` instruction ](#docker-file-CMD)
+- [Docker file `COPY` instruction](#docker-file-COPY)
+
+##  
 
 
 
