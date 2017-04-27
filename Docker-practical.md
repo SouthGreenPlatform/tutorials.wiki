@@ -69,6 +69,7 @@ using a Docker client on ubuntu 16.03
 - [Creating a volume `docker volume create`](#creating-volume)
 - [Listing volumes `docker volume ls`](#listing-volume)
 - [Mounting volumes `docker run -v`](#mounting-volume)
+- [Inspecting the mapped volume `docker inspect`](#inspecting-volume)
 - [Deleting volumes](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
@@ -2089,6 +2090,9 @@ java                      7                   5dc48a6b75af        3 months ago  
 root@ird-6-0:~/javahelloworld# 
 ```
 
+
+<a name="inspecting-volume"></a>
+#### Inspecting the mapped volume `docker inspect`
 ```ruby
 root@ird-6-0:~/javahelloworld# docker inspect test1 
 [
@@ -3737,7 +3741,27 @@ root@89bd9ce857fe:/#
 # Registry
 
 ```ruby
+# EX4.1 – Setup a registry server
+root@ird-6-0:~# docker run -d -p 5000:5000 registry:2.5
+Unable to find image 'registry:2.5' locally
+2.5: Pulling from library/registry
+b7f33cc0b48e: Pull complete 
+46730e1e05c9: Pull complete 
+b7574c100797: Pull complete 
+2e5b74c7b611: Pull complete 
+ba42bd458a59: Pull complete 
+Digest: sha256:946480a23b33480b8e7cdb89b82c1bd6accae91a8e66d017e21e8b56551f6209
+Status: Downloaded newer image for registry:2.5
+2a5da67f7935186d9d8e56899cb5c2658620d2343b2e1a4ea600bc14f7c8314d
+root@ird-6-0:~# curl -i http://localhost:5000/v2/
+HTTP/1.1 200 OK
+Content-Length: 2
+Content-Type: application/json; charset=utf-8
+Docker-Distribution-Api-Version: registry/2.0
+X-Content-Type-Options: nosniff
+Date: Thu, 27 Apr 2017 09:41:47 GMT
 
+{}root@ird-6-0:~# 
 ```
 ## Url
 
