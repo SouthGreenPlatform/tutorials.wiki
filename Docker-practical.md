@@ -66,7 +66,7 @@ using a Docker client on ubuntu 16.03
 - [Deleting local images `docker rmi`](#deleting-local-images)
 
 ### Volumes
-- [Creating a volume 'docker volume create'](#creating-volumes)
+- [Creating a volume `docker volume create`](#creating-volume)
 - [Deleting volumes](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
@@ -2008,7 +2008,7 @@ root@ird-6-0:~/javahelloworld#
 ## Volumes
 
 <a name="creating-volume"></a>
-#### Create a volume
+#### Creating a volume `docker volume create`
 
 ```ruby
 root@ird-6-0:~/javahelloworld# docker volume create --name test1
