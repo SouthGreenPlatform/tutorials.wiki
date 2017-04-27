@@ -5500,7 +5500,47 @@ veyc81zqcl039t07yoau6xdzp    ird-6-2   Ready   Active        Reachable
 root@ird-6-0:~# 
 
 ```
+## Creating a service
 
+```ruby
+root@ird-6-0:~# docker service create alpine ping 8.8.8.8
+rl9fxjroqvsgtxqwqxhn2zkf0
+
+root@ird-6-0:~# docker service ps rl9fxjroqvsgtxqwqxhn2zkf0
+ID                  NAME                IMAGE               NODE                DESIRED STATE       CURRENT STATE            ERROR               PORTS
+l7pqmar6vvq1        gifted_meitner.1    alpine:latest       ird-6-0             Running             Running 19 seconds ago                       
+root@ird-6-0:~#
+
+root@ird-6-0:~# docker service create alpine ping 8.8.8.8
+
+root@ird-6-0:~# docker service ps rl9fxjroqvsgtxqwqxhn2zkf0
+ID                  NAME                IMAGE               NODE                DESIRED STATE       CURRENT STATE            ERROR               PORTS
+l7pqmar6vvq1        gifted_meitner.1    alpine:latest       ird-6-0             Running             Running 19 seconds ago                       
+root@ird-6-0:~#
+
+#scale
+root@ird-6-0:~# docker service ls
+ID                  NAME                 MODE                REPLICAS            IMAGE
+r5kkirqhbqz8        determined_almeida   replicated          8/8                 alpine:latest
+root@ird-6-0:~# docker service ps r5kkirqhbqz8 
+ID                  NAME                   IMAGE               NODE                DESIRED STATE       CURRENT STATE            ERROR               PORTS
+jba3fvwdoqrb        determined_almeida.1   alpine:latest       ird-6-2             Running             Running 5 minutes ago                        
+y8s6n9c01jwc        determined_almeida.2   alpine:latest       ird-6-1             Running             Running 17 seconds ago                       
+rwmkty9flc0j        determined_almeida.3   alpine:latest       ird-6-0             Running             Running 18 seconds ago                       
+nlpg2uq60f7y        determined_almeida.4   alpine:latest       ird-6-2             Running             Running 18 seconds ago                       
+3jihp5o1tlqd        determined_almeida.5   alpine:latest       ird-6-1             Running             Running 17 seconds ago                       
+ittt9gyzjx4a        determined_almeida.6   alpine:latest       ird-6-0             Running             Running 17 seconds ago                       
+dxziiho6gjjl        determined_almeida.7   alpine:latest       ird-6-0             Running             Running 18 seconds ago                       
+eh0zvbdbfjuf        determined_almeida.8   alpine:latest       ird-6-2             Running             Running 18 seconds ago                       
+root@ird-6-0:~# 
+
+# node1
+root@ird-6-1:~# docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+d8d91c6a1050        alpine:latest       "ping 8.8.8.8"      54 seconds ago      Up 53 seconds                           determined_almeida.5.3jihp5o1tlqdpa5g242wxsbgr
+90a3714a95ce        alpine:latest       "ping 8.8.8.8"      55 seconds ago      Up 53 seconds                           determined_almeida.2.y8s6n9c01jwcg06ld9azuu7p8
+root@ird-6-1:~# 
+```
 ## Url
 
 https://hub.docker.com/
