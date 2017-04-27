@@ -3908,7 +3908,8 @@ Installing Docker...
 <a name="listing-host"></a>
 ## Listing host `docker-machine ls`
 * gere certifciat, network etc.
-
+* displays all the host machines that have been provisioned
+* Can easily see hosts across different cloud providers
 ```ruby
 root@ird-6-0:~# docker-machine ls
 NAME       ACTIVE   DRIVER         STATE     URL                       SWARM   DOCKER        ERRORS
