@@ -69,7 +69,7 @@ using a Docker client on ubuntu 16.03
 - [Creating a volume `docker volume create`](#creating-volume)
 - [Listing volumes `docker volume ls`](#listing-volume)
 - [Mounting volumes `docker run -v`](#mounting-volume)
-- [Inspecting the mapped volume `docker inspect`](#inspecting-volume)
+- [Inspecting the mapped volume `docker inspect volume-name`](#inspecting-volume)
 - [Deleting volumes](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
