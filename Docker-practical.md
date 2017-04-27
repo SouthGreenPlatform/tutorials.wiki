@@ -74,7 +74,10 @@ using a Docker client on ubuntu 16.03
 - [Mounting host folders to a volume `docker run -v [host path]:[container path]`](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
 
+### Docker machine
 
+- [Installation docker-machine](#installation-docker-machine)
+- [Creating a host `docker-machine create`](#creating-host)
 
 <!-- /TOC -->
 
@@ -2402,21 +2405,19 @@ index.html
 * A data persistence example with NGINX
 
 ```ruby
-# A data persistence example with NGINX
-docker run -d -P nginx
-
+# Create a volume called nginx_logs
 root@ird-6-0:~# docker volume create --name nginx_logs
 nginx_logs
-root@ird-6-0:~# ls
-javahelloworld  myimage  public_html
-root@ird-6-0:~# ls public_html/
-index.html
-root@ird-6-0:~# ls public_html/
-index.html
 
+# Run the custom trainingteam/nginx container and map your public_html folder to a volume at /usr/share/nginx/html. 
+# Also mount your nginx_logs volume to the /var/log/nginx folder. Name the container nginx_server
+root@ird-6-0:~# ls public_html/
+index.html
+# run container
 root@ird-6-0:~# docker run -d -P --name nginx_server -v /root/public_html:/usr/share/nginx/html -v nginx_logs:/var/log/nginx  trainingteam/nginx
 97b6f63df6a5d301c74589d473896d5e301cef6512f79316c0f33db4b0935442
 
+# Get terminal access to your container
 root@ird-6-0:~# docker exec -it nginx_server bash
 root@97b6f63df6a5:/# cd /usr/share/nginx/html/
 root@97b6f63df6a5:/usr/share/nginx/html# ls
@@ -3808,6 +3809,81 @@ REPOSITORY                                TAG                 IMAGE ID          
 18092004/trustedubuntu                    1.0                 f7b3f317ec73        2 days ago          117MB
 159.203.67.250:5000/tranchant/mybusybox   1.0                 00f017a8c2a6        6 weeks ago         1.11MB
 ```
+
+<a name="docker-machine>
+# Docker machine
+
+<a name="installation-docker-machine"></a>
+## Installation docker-machine
+
+* Automatise la creation de machines docker
+
+```ruby
+# on node0
+#https://github.com/docker/machine/releases
+
+root@ird-6-0:~# curl -L https://github.com/docker/machine/releases/download/v0.11.0/docker-machine-`uname -s`-`uname -m` >/tmp/docker-machine &&
+>     chmod +x /tmp/docker-machine &&
+>     sudo cp /tmp/docker-machine /usr/local/bin/docker-machine
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   600    0   600    0     0   2188      0 --:--:-- --:--:-- --:--:--  2197
+100 24.4M  100 24.4M    0     0  23.1M      0  0:00:01  0:00:01 --:--:-- 32.7M
+root@ird-6-0:~# 
+
+# test installation
+root@ird-6-0:~# docker-machine
+Usage: docker-machine [OPTIONS] COMMAND [arg...]
+
+Create and manage machines running Docker.
+
+Version: 0.11.0, build 5b27455
+
+Author:
+  Docker Machine Contributors - <https://github.com/docker/machine>
+
+Options:
+  --debug, -D					Enable debug mode
+  --storage-path, -s "/root/.docker/machine"	Configures storage path [$MACHINE_STORAGE_PATH]
+  --tls-ca-cert 				CA to verify remotes against [$MACHINE_TLS_CA_CERT]
+  --tls-ca-key 					Private key to generate certificates [$MACHINE_TLS_CA_KEY]
+  --tls-client-cert 				Client cert to use for TLS [$MACHINE_TLS_CLIENT_CERT]
+  --tls-client-key 				Private key used in client TLS auth [$MACHINE_TLS_CLIENT_KEY]
+  --github-api-token 				Token to use for requests to the Github API [$MACHINE_GITHUB_API_TOKEN]
+  --native-ssh					Use the native (Go-based) SSH implementation. [$MACHINE_NATIVE_SSH]
+  --bugsnag-api-token 				BugSnag API token for crash reporting [$MACHINE_BUGSNAG_API_TOKEN]
+  --help, -h					show help
+  --version, -v					print the version
+  
+Commands:
+  active		Print which machine is active
+  config		Print the connection config for machine
+  create		Create a machine
+  env			Display the commands to set up the environment for the Docker client
+  inspect		Inspect information about a machine
+  ip			Get the IP address of a machine
+  kill			Kill a machine
+  ls			List machines
+  provision		Re-provision existing machines
+  regenerate-certs	Regenerate TLS Certificates for a machine
+  restart		Restart a machine
+  rm			Remove a machine
+  ssh			Log into or run a command on a machine with SSH.
+  scp			Copy files between machines
+  start			Start a machine
+  status		Get the status of a machine
+  stop			Stop a machine
+  upgrade		Upgrade a machine to the latest version of Docker
+  url			Get the URL of a machine
+  version		Show the Docker Machine version or a machine docker version
+  help			Shows a list of commands or help for one command
+  
+Run 'docker-machine COMMAND --help' for more information on a command.
+root@ird-6-0:~#
+```
+
+<a name="creating-host"></a>
+## Creating a host `docker-machine create`
 
 
 ## Url
