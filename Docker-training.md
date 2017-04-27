@@ -95,3 +95,8 @@ pas automatisable!
 * programs to install
 * base images to use **FROM**
 * commands to run ** RUN cmde **
+
+### Module 8 : volume
+
+### Advanced docker topics
+
