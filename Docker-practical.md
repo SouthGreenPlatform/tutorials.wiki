@@ -67,6 +67,7 @@ using a Docker client on ubuntu 16.03
 
 ### Volumes
 - [Creating a volume `docker volume create`](#creating-volume)
+- [Listing volumes `docker volume ls`](#listing-volume)
 - [Deleting volumes](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
@@ -2013,6 +2014,13 @@ root@ird-6-0:~/javahelloworld#
 ```ruby
 root@ird-6-0:~/javahelloworld# docker volume create --name test1
 test1
+```
+
+<a name="listing-volume"></a>
+#### Listing volume `docker volume ls`
+
+```ruby
+
 root@ird-6-0:~/javahelloworld# docker volume ls
 DRIVER              VOLUME NAME
 local               test1
