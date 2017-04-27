@@ -66,7 +66,7 @@ using a Docker client on ubuntu 16.03
 - [Deleting local images `docker rmi`](#deleting-local-images)
 
 ### Volumes
-- [Volumes](#volumes)
+- [Creating a volume 'docker volume create'](#creating-volumes)
 - [Deleting volumes](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
@@ -2004,9 +2004,10 @@ Deleted: sha256:b0053647bc72f97b7a9709a505a20a7a74a556c6aa025979e36532ff3df7cb8d
 root@ird-6-0:~/javahelloworld#
 ```
 
-<a name="Volumes"></a>
+
 ## Volumes
 
+<a name="creating-volume"></a>
 #### Create a volume
 
 ```ruby
