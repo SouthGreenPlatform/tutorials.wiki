@@ -62,6 +62,7 @@ using a Docker client on ubuntu 16.03
 - [Add instruction `ADD`](#docker-file-ADD)
 
 ### Managing images
+- [Push image to Docker Hub `docker push`](#push-image)
 - [Deleting local images `docker rmi`](#deleting-local-images)
 - [Volumes](#volumes)
 - [Deleting volumes](#deleting-volumes)
@@ -1757,13 +1758,14 @@ zippe et dezippe dans le container
 chemin repertoire ou url
 - si fichier lourd, priviligier COPY
 
-<a name="push-mage"></a>
-## Push image to Docker Hub `docker 
+<a name="push-image"></a>
+## Push image to Docker Hub `docker push`
 
 ```ruby
 root@ird-6-0:~/javahelloworld# docker push javahelloworld:1.0
 The push refers to a repository [docker.io/library/javahelloworld]
 An image does not exist locally with the tag: javahelloworld
+
 root@ird-6-0:~/javahelloworld# docker images
 REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
 tranchant/mynewjava    1.0                 91473d3b8a90        45 minutes ago      584MB
@@ -1772,10 +1774,6 @@ tranchant/mynewjava    1.0                 91473d3b8a90        45 minutes ago   
 <none>                 <none>              bf1fe4d91e25        About an hour ago   584MB
 <none>                 <none>              73facd5d728a        About an hour ago   584MB
 tranchant/mynewimage   1.0                 1cb383192409        2 hours ago         259MB
-<none>                 <none>              29d150b1bfed        2 hours ago         259MB
-<none>                 <none>              227336e84e7a        2 hours ago         259MB
-<none>                 <none>              5e3ec5deaf88        19 hours ago        260MB
-<none>                 <none>              d02c8732fe4c        19 hours ago        260MB
 tranchant/myimage      1.1                 2bb7abf1ab43        19 hours ago        259MB
 tranchant/myimage      1.0                 06bf6c7e7ce0        20 hours ago        259MB
 tomcat                 latest              1f6eab5f63d3        32 hours ago        367MB
@@ -1785,9 +1783,11 @@ centos                 7                   a8493f5f50ff        2 weeks ago      
 nginx                  latest              5766334bdaa0        2 weeks ago         183MB
 busybox                latest              00f017a8c2a6        6 weeks ago         1.11MB
 java                   7                   5dc48a6b75af        3 months ago        584MB
+
 root@ird-6-0:~/javahelloworld# docker push mynewjava:1.0
 The push refers to a repository [docker.io/library/mynewjava]
 An image does not exist locally with the tag: mynewjava
+
 root@ird-6-0:~/javahelloworld# docker tag tranchant/mynewjava:1.0 18092004/javahelloworld:1.0
 
 root@ird-6-0:~/javahelloworld# docker images
@@ -1799,10 +1799,6 @@ tranchant/mynewjava       1.0                 91473d3b8a90        About an hour 
 <none>                    <none>              bf1fe4d91e25        About an hour ago   584MB
 <none>                    <none>              73facd5d728a        About an hour ago   584MB
 tranchant/mynewimage      1.0                 1cb383192409        2 hours ago         259MB
-<none>                    <none>              29d150b1bfed        2 hours ago         259MB
-<none>                    <none>              227336e84e7a        2 hours ago         259MB
-<none>                    <none>              5e3ec5deaf88        19 hours ago        260MB
-<none>                    <none>              d02c8732fe4c        19 hours ago        260MB
 tranchant/myimage         1.1                 2bb7abf1ab43        20 hours ago        259MB
 tranchant/myimage         1.0                 06bf6c7e7ce0        20 hours ago        259MB
 tomcat                    latest              1f6eab5f63d3        32 hours ago        367MB
@@ -1812,6 +1808,7 @@ centos                    7                   a8493f5f50ff        2 weeks ago   
 nginx                     latest              5766334bdaa0        2 weeks ago         183MB
 busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
 java                      7                   5dc48a6b75af        3 months ago        584MB
+
 root@ird-6-0:~/javahelloworld# docker push 18092004/javahelloworld
 The push refers to a repository [docker.io/18092004/javahelloworld]
 dadbfdde3fe4: Preparing 
@@ -1825,11 +1822,13 @@ ce6c8756685b: Waiting
 0eb22bfb707d: Waiting 
 a2ae92ffcd29: Waiting 
 denied: requested access to the resource is denied
+
 root@ird-6-0:~/javahelloworld# docker login 
 Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
 Username: 18092004
 Password: 
 Login Succeeded
+
 root@ird-6-0:~/javahelloworld# docker push 18092004/javahelloworld
 The push refers to a repository [docker.io/18092004/javahelloworld]
 dadbfdde3fe4: Pushed 
@@ -1843,8 +1842,6 @@ ce6c8756685b: Pushed
 0eb22bfb707d: Pushed 
 a2ae92ffcd29: Pushed 
 1.0: digest: sha256:31bec2da6af0124eb22271788394ab932477dfa44e8d235a5c79548c3e4ccd74 size: 2411
-root@ird-6-0:~/javahelloworld# 
-
 
 ```
 
