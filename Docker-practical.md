@@ -5127,6 +5127,148 @@ dockercoins_webui_1    node webui.js                    Up      0.0.0.0:8080->80
 dockercoins_worker_1   python worker.py                 Up                           
 dockercoins_worker_2   python worker.py                 Up                           
 root@ird-6-0:~/orchestration-workshop/dockercoins# 
+
+root@ird-6-0:~/orchestration-workshop/dockercoins# apt-get install httping
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following package was automatically installed and is no longer required:
+  snap-confine
+Use 'apt autoremove' to remove it.
+The following NEW packages will be installed:
+  httping
+0 upgraded, 1 newly installed, 0 to remove and 7 not upgraded.
+Need to get 43.8 kB of archives.
+After this operation, 121 kB of additional disk space will be used.
+Get:1 http://mirrors.digitalocean.com/ubuntu xenial/universe amd64 httping amd64 2.4-1 [43.8 kB]
+Fetched 43.8 kB in 0s (1,747 kB/s) 
+Selecting previously unselected package httping.
+(Reading database ... 107117 files and directories currently installed.)
+Preparing to unpack .../httping_2.4-1_amd64.deb ...
+Unpacking httping (2.4-1) ...
+Processing triggers for man-db (2.7.5-1) ...
+Setting up httping (2.4-1) ...
+root@ird-6-0:~/orchestration-workshop/dockercoins# httping -c 10 localhost:8001
+PING localhost:8001 (/):
+connected to 127.0.0.1:8001 (158 bytes), seq=0 time=801.54 ms 
+connected to 127.0.0.1:8001 (158 bytes), seq=1 time=821.71 ms 
+connected to 127.0.0.1:8001 (158 bytes), seq=2 time=843.52 ms 
+connected to 127.0.0.1:8001 (158 bytes), seq=3 time=874.05 ms 
+connected to 127.0.0.1:8001 (158 bytes), seq=4 time=854.44 ms 
+connected to 127.0.0.1:8001 (158 bytes), seq=5 time=759.73 ms 
+^Z
+[3]+  Stopped                 httping -c 10 localhost:8001
+root@ird-6-0:~/orchestration-workshop/dockercoins# httping -c 10 localhost:8002
+PING localhost:8002 (/):
+connected to 127.0.0.1:8002 (210 bytes), seq=0 time=  6.54 ms 
+connected to 127.0.0.1:8002 (210 bytes), seq=1 time=  4.34 ms 
+connected to 127.0.0.1:8002 (210 bytes), seq=2 time=  8.66 ms 
+connected to 127.0.0.1:8002 (210 bytes), seq=3 time=  4.02 ms 
+connected to 127.0.0.1:8002 (210 bytes), seq=4 time=  3.24 ms 
+connected to 127.0.0.1:8002 (210 bytes), seq=5 time=  4.99 ms 
+connected to 127.0.0.1:8002 (210 bytes), seq=6 time=  3.68 ms 
+connected to 127.0.0.1:8002 (210 bytes), seq=7 time=  3.78 ms 
+^Z
+[4]+  Stopped                 httping -c 10 localhost:8002
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+        Name                       Command               State          Ports         
+-------------------------------------------------------------------------------------
+dockercoins_hasher_1    ruby hasher.rb                   Up      0.0.0.0:8002->80/tcp 
+dockercoins_redis_1     docker-entrypoint.sh redis ...   Up      6379/tcp             
+dockercoins_rng_1       python rng.py                    Up      0.0.0.0:8001->80/tcp 
+dockercoins_webui_1     node webui.js                    Up      0.0.0.0:8080->80/tcp 
+dockercoins_worker_1    python worker.py                 Up                           
+dockercoins_worker_10   python worker.py                 Up                           
+dockercoins_worker_2    python worker.py                 Up                           
+dockercoins_worker_3    python worker.py                 Up                           
+dockercoins_worker_4    python worker.py                 Up                           
+dockercoins_worker_5    python worker.py                 Up                           
+dockercoins_worker_6    python worker.py                 Up                           
+dockercoins_worker_7    python worker.py                 Up                           
+dockercoins_worker_8    python worker.py                 Up                           
+dockercoins_worker_9    python worker.py                 Up                           
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose images
+      Container             Repository        Tag       Image Id      Size   
+----------------------------------------------------------------------------
+dockercoins_hasher_1    dockercoins_hasher   latest   363a9620dc8f   216 MB  
+dockercoins_redis_1     redis                latest   e32ef7250bc1   175 MB  
+dockercoins_rng_1       dockercoins_rng      latest   c01b58a6bac5   94.9 MB 
+dockercoins_webui_1     dockercoins_webui    latest   96fe8c4598c4   205 MB  
+dockercoins_worker_1    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_10   dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_2    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_3    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_4    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_5    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_6    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_7    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_8    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+dockercoins_worker_9    dockercoins_worker   latest   8f659dafe3dd   92.5 MB 
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose dowb
+No such command: dowb
+
+Commands:
+  build              Build or rebuild services
+  bundle             Generate a Docker bundle from the Compose file
+  config             Validate and view the compose file
+  create             Create services
+  down               Stop and remove containers, networks, images, and volumes
+  events             Receive real time events from containers
+  exec               Execute a command in a running container
+  help               Get help on a command
+  images             List images
+  kill               Kill containers
+  logs               View output from containers
+  pause              Pause services
+  port               Print the public port for a port binding
+  ps                 List containers
+  pull               Pull service images
+  push               Push service images
+  restart            Restart services
+  rm                 Remove stopped containers
+  run                Run a one-off command
+  scale              Set number of containers for a service
+  start              Start services
+  stop               Stop services
+  top                Display the running processes
+  unpause            Unpause services
+  up                 Create and start containers
+  version            Show the Docker-Compose version information
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose down
+Stopping dockercoins_worker_9 ... done
+Stopping dockercoins_worker_10 ... done
+Stopping dockercoins_worker_8 ... done
+Stopping dockercoins_worker_7 ... done
+Stopping dockercoins_worker_4 ... done
+Stopping dockercoins_worker_6 ... done
+Stopping dockercoins_worker_5 ... done
+Stopping dockercoins_worker_3 ... done
+Stopping dockercoins_worker_2 ... done
+Stopping dockercoins_webui_1 ... done
+Stopping dockercoins_rng_1 ... done
+Stopping dockercoins_worker_1 ... done
+Stopping dockercoins_redis_1 ... done
+Stopping dockercoins_hasher_1 ... done
+Removing dockercoins_worker_9 ... done
+Removing dockercoins_worker_10 ... done
+Removing dockercoins_worker_8 ... done
+Removing dockercoins_worker_7 ... done
+Removing dockercoins_worker_4 ... done
+Removing dockercoins_worker_6 ... done
+Removing dockercoins_worker_5 ... done
+Removing dockercoins_worker_3 ... done
+Removing dockercoins_worker_2 ... done
+Removing dockercoins_webui_1 ... done
+Removing dockercoins_rng_1 ... done
+Removing dockercoins_worker_1 ... done
+Removing dockercoins_redis_1 ... done
+Removing dockercoins_hasher_1 ... done
+Removing network dockercoins_default
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+Name   Command   State   Ports 
+------------------------------
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
 ...
 
 
