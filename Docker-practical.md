@@ -71,7 +71,7 @@ using a Docker client on ubuntu 16.03
 - [Mounting volumes `docker run -v`](#mounting-volume)
 - [Inspecting the mapped volume `docker inspect volume-name`](#inspecting-volume)
 - [Deleting volumes `docker volume rm <volume_name>` or `docker rm -v <container_id>`](#deleting-volumes)
-- [Mounting host folders to a volume](#mounting-host-folders)
+- [Mounting host folders to a volume `docker run -v [host path]:[container path]:[rw|ro]`](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
 
 
@@ -2359,10 +2359,10 @@ root@ird-6-0:~#
 
 
 <a name="mounting-host-folders"></a>
-## Mounting host folders to a volume
+## Mounting host folders to a volume `docker run -v [host path]:[container path]:[rw|ro]`
 
-`docker run -v [host path]:[container path]:[rw|ro]``
-rw or ro controls the write status of the volume
+* command `docker run -v [host path]:[container path]:[rw|ro]``
+###### rw or ro controls the write status of the volume
 
 ```ruby
 # Mount the contents of the public_html folder on the hosts to the container volume at /data/www
