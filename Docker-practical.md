@@ -3650,6 +3650,87 @@ root@ird-6-0:~# docker run -it ubuntu:latest
 root@770d03c14c8d:/# exit
 exit
 
+#unset
+
+root@ird-6-0:~# unset DOCKER_CONTENT_TRUST
+root@ird-6-0:~# docker run -it 18092004/trustedubuntu:1.0 
+root@62f969ec88d7:/# touch unsigned.txt
+root@62f969ec88d7:/# exit
+exit
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE                        COMMAND                  CREATED             STATUS                           PORTS                         NAMES
+62f969ec88d7        18092004/trustedubuntu:1.0   "/bin/bash"              30 seconds ago      Exited (0) 19 seconds ago                                      peaceful_lumiere
+770d03c14c8d        ubuntu                       "/bin/bash"              4 minutes ago       Exited (0) 2 minutes ago                                       friendly_shannon
+70516e4a17b6        18092004/trustedubuntu       "/bin/bash"              5 minutes ago       Exited (0) 5 minutes ago                                       silly_colden
+9d4fed96e6a0        tranchant/myimage:1.0        "bash"                   19 hours ago        Exited (0) 19 hours ago                                        thirsty_hodgkin
+bbdb23f8b127        nginx                        "nginx -g 'daemon ..."   19 hours ago        Exited (255) About an hour ago   0.0.0.0:80->80/tcp, 443/tcp   serene_wing
+579ef85742d9        ubuntu:14.04                 "/bin/bash"              19 hours ago        Exited (255) About an hour ago                                 ubuntu4
+90060b15d155        ubuntu:14.04                 "/bin/bash"              20 hours ago        Exited (255) About an hour ago                                 ubuntu3
+a7db47e51868        ubuntu:14.04                 "bash"                   20 hours ago        Exited (255) About an hour ago                                 ubuntu2
+a83bc1d603a1        ubuntu:14.04                 "/bin/bash"              20 hours ago        Exited (255) About an hour ago                                 ubuntu1
+root@ird-6-0:~# docker commit 62f969ec88d7 18092004/trustedubuntu:1.0 
+sha256:b24aed948f426798938d8d0b7a1382c93f6f86ed0c70e6205099a2958ee49071
+root@ird-6-0:~# docker push 18092004/trustedubuntu:1.0 
+The push refers to a repository [docker.io/18092004/trustedubuntu]
+4dee7b676842: Pushed 
+73e5d2de6e3e: Layer already exists 
+08f405d988e4: Layer already exists 
+511ddc11cf68: Layer already exists 
+a1a54d352248: Layer already exists 
+9d3227c1793b: Layer already exists 
+1.0: digest: sha256:6a4bfe4e9b635fe9fdbe41b594cb18d7c0a5ea37fe9a9388f857cf383245908d size: 1564
+
+
+# connect node1
+MacBook-Pro-de-Christine:~ tranchan$ ssh 159.203.75.217 -l root
+The authenticity of host '159.203.75.217 (159.203.75.217)' can't be established.
+RSA key fingerprint is 4f:6e:0f:77:51:4a:90:f8:6e:15:fa:a7:e0:cf:d9:29.
+Are you sure you want to continue connecting (yes/no)? yes
+Warning: Permanently added '159.203.75.217' (RSA) to the list of known hosts.
+root@159.203.75.217's password: 
+Welcome to Ubuntu 16.04.2 LTS (GNU/Linux 4.4.0-72-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+  Get cloud support with Ubuntu Advantage Cloud Guest:
+    http://www.ubuntu.com/business/services/cloud
+
+5 packages can be updated.
+0 updates are security updates.
+
+
+*** System restart required ***
+root@ird-6-1:~# docker run -it 18092004/trustedubuntu:1.0 bash
+Unable to find image '18092004/trustedubuntu:1.0' locally
+1.0: Pulling from 18092004/trustedubuntu
+aafe6b5e13de: Pull complete 
+0a2b43a72660: Pull complete 
+18bdd1e546d2: Pull complete 
+8198342c3e05: Pull complete 
+f56970a44fd4: Pull complete 
+b2979c74c7f5: Pull complete 
+Digest: sha256:6a4bfe4e9b635fe9fdbe41b594cb18d7c0a5ea37fe9a9388f857cf383245908d
+Status: Downloaded newer image for 18092004/trustedubuntu:1.0
+root@a37f289af87c:/# ls 
+bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  unsigned.txt  usr  var
+root@a37f289af87c:/# exit
+exit
+root@ird-6-1:~# docker run -it --disable-content-trust=false 18092004/trustedubuntu:1.0 bash
+Unable to find image '18092004/trustedubuntu:1.0' locally
+sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028: Pulling from 18092004/trustedubuntu
+aafe6b5e13de: Already exists 
+0a2b43a72660: Already exists 
+18bdd1e546d2: Already exists 
+8198342c3e05: Already exists 
+f56970a44fd4: Already exists 
+Digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028
+Status: Downloaded newer image for 18092004/trustedubuntu@sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028
+Tagging 18092004/trustedubuntu@sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028 as 18092004/trustedubuntu:1.0
+root@89bd9ce857fe:/# ls
+bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@89bd9ce857fe:/# 
 
 ```
 ## Url
