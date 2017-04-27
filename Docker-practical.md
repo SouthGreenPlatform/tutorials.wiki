@@ -68,6 +68,7 @@ using a Docker client on ubuntu 16.03
 ### Volumes
 - [Creating a volume `docker volume create`](#creating-volume)
 - [Listing volumes `docker volume ls`](#listing-volume)
+- [Mounting volumes `docker run -v`](#mounting-volume)
 - [Deleting volumes](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
@@ -2024,6 +2025,12 @@ test1
 root@ird-6-0:~/javahelloworld# docker volume ls
 DRIVER              VOLUME NAME
 local               test1
+```
+
+<a name="mounting-volume"></a>
+#### Mounting volume `docker run -v`
+
+```ruby
 root@ird-6-0:~/javahelloworld# docker run -it -v test1:/www/website ubuntu:14.04 bash
 root@5b67d22a81b2:/# cd /www/website/
 root@5b67d22a81b2:/www/website# ls
