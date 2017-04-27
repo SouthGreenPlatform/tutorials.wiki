@@ -4312,6 +4312,8 @@ root@ird-6-0:~/.docker/machine/machines#
 ## Building Micro Service Applications
 
 ```ruby
+
+# Install en local pour tester avant de faire le container composé du container redis (bd) + container appli (nodejc)
 sudo apt-get install nodejs
 sudo apt-get install npm
 
@@ -4324,6 +4326,8 @@ Checking connectivity... done.
 root@ird-6-0:~# cd inventory-service/
 root@ird-6-0:~/inventory-service# ls
 Dockerfile  inventoryService.js
+
+#install client redis utilisé par l appli java pour se connecter à la bd redis 
 root@ird-6-0:~/inventory-service# npm install redis
 /root/inventory-service
 └─┬ redis@2.7.1 
@@ -4337,6 +4341,140 @@ npm WARN inventory-service No repository field.
 npm WARN inventory-service No README data
 npm WARN inventory-service No license field.
 root@ird-6-0:~/inventory-service#
+
+# lance container bd redis
+root@ird-6-0:~/inventory-service# docker run -d -p 6379:6379 --name redisdb redis
+Unable to find image 'redis:latest' locally
+latest: Pulling from library/redis
+cd0a524342ef: Already exists 
+2832b8d33a94: Pull complete 
+11ba129f304a: Pull complete 
+fa9bf5ac8bc6: Pull complete 
+6b5348ede0fa: Pull complete 
+e367ab303b30: Pull complete 
+9fe8eaef9981: Pull complete 
+Digest: sha256:079a8abb332d42953d72040baeb7beae1585b2ca08502e154fc761d5b1a32ade
+Status: Downloaded newer image for redis:latest
+0d8639c6e9dc9f594e7d61718de0ca381e1454289672f3010fbd5a2c9eb2cf43
+
+root@ird-6-0:~/inventory-service# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+0d8639c6e9dc        redis               "docker-entrypoint..."   4 minutes ago       Up 4 minutes        0.0.0.0:6379->6379/tcp   redisdb
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+
+# lance appli java qui appelle le container bd et interroge la bd à distabnce
+root@ird-6-0:~/inventory-service# nodejs inventoryService.js
+connected
+Reply: OK
+books_count = 123
+
+# notre appli fonctionne, on va la dockerizer du coup en utilisant le Docker file suivant 
+
+#Dockerfile
+FROM node:slim
+
+COPY inventoryService.js /src/ 
+WORKDIR /src
+
+RUN npm install redis
+CMD ["nodejs", "inventoryService.js"]
+
+
+root@ird-6-0:~/inventory-service# docker build -t inventory-service .
+Sending build context to Docker daemon  388.6kB
+Step 1/5 : FROM node:slim
+slim: Pulling from library/node
+cd0a524342ef: Already exists 
+e39c3ffe4133: Already exists 
+f444da5fa2cd: Pull complete 
+69ee8980874a: Pull complete 
+d5c8431f000e: Pull complete 
+e4b75d719b75: Pull complete 
+Digest: sha256:027768a2d778d5b1a2ac393307d643faac8e7c4faf3d511e9a9c31854df17052
+Status: Downloaded newer image for node:slim
+ ---> 754e0c30495a
+Step 2/5 : COPY inventoryService.js /src/
+ ---> 69fbb510a2cb
+Removing intermediate container e50b7b6fd25b
+Step 3/5 : WORKDIR /src
+ ---> 4032f8536a31
+Removing intermediate container 734c64ebc530
+Step 4/5 : RUN npm install redis
+ ---> Running in 1a2ffe556b6b
+npm info it worked if it ends with ok
+npm info using npm@4.2.0
+npm info using node@v7.9.0
+npm info attempt registry request try #1 at 12:35:24 PM
+npm http request GET https://registry.npmjs.org/redis
+npm http 200 https://registry.npmjs.org/redis
+npm info addNameTag [ 'redis', 'latest' ]
+npm info retry fetch attempt 1 at 12:35:24 PM
+npm info attempt registry request try #1 at 12:35:24 PM
+npm http fetch GET https://registry.npmjs.org/redis/-/redis-2.7.1.tgz
+npm http fetch 200 https://registry.npmjs.org/redis/-/redis-2.7.1.tgz
+npm info attempt registry request try #1 at 12:35:24 PM
+npm http request GET https://registry.npmjs.org/double-ended-queue
+npm info attempt registry request try #1 at 12:35:24 PM
+npm http request GET https://registry.npmjs.org/redis-commands
+npm info attempt registry request try #1 at 12:35:24 PM
+npm http request GET https://registry.npmjs.org/redis-parser
+npm http 200 https://registry.npmjs.org/double-ended-queue
+npm http 200 https://registry.npmjs.org/redis-commands
+npm http 200 https://registry.npmjs.org/redis-parser
+npm info addNameTag [ 'double-ended-queue', 'latest' ]
+npm info retry fetch attempt 1 at 12:35:24 PM
+npm info attempt registry request try #1 at 12:35:24 PM
+npm http fetch GET https://registry.npmjs.org/double-ended-queue/-/double-ended-queue-2.1.0-0.tgz
+npm http fetch 200 https://registry.npmjs.org/double-ended-queue/-/double-ended-queue-2.1.0-0.tgz
+npm info addNameTag [ 'redis-commands', 'latest' ]
+npm info retry fetch attempt 1 at 12:35:25 PM
+npm info attempt registry request try #1 at 12:35:25 PM
+npm http fetch GET https://registry.npmjs.org/redis-commands/-/redis-commands-1.3.1.tgz
+npm info addNameTag [ 'redis-parser', 'latest' ]
+npm http fetch 200 https://registry.npmjs.org/redis-commands/-/redis-commands-1.3.1.tgz
+npm info retry fetch attempt 1 at 12:35:25 PM
+npm info attempt registry request try #1 at 12:35:25 PM
+npm http fetch GET https://registry.npmjs.org/redis-parser/-/redis-parser-2.6.0.tgz
+npm http fetch 200 https://registry.npmjs.org/redis-parser/-/redis-parser-2.6.0.tgz
+npm info lifecycle double-ended-queue@2.1.0-0~preinstall: double-ended-queue@2.1.0-0
+npm info lifecycle redis-commands@1.3.1~preinstall: redis-commands@1.3.1
+npm info lifecycle redis-parser@2.6.0~preinstall: redis-parser@2.6.0
+npm info lifecycle redis@2.7.1~preinstall: redis@2.7.1
+npm info linkStuff double-ended-queue@2.1.0-0
+npm info linkStuff redis-commands@1.3.1
+npm info linkStuff redis-parser@2.6.0
+npm info linkStuff redis@2.7.1
+npm info lifecycle double-ended-queue@2.1.0-0~install: double-ended-queue@2.1.0-0
+npm info lifecycle redis-commands@1.3.1~install: redis-commands@1.3.1
+npm info lifecycle redis-parser@2.6.0~install: redis-parser@2.6.0
+npm info lifecycle redis@2.7.1~install: redis@2.7.1
+npm info lifecycle double-ended-queue@2.1.0-0~postinstall: double-ended-queue@2.1.0-0
+npm info lifecycle redis-commands@1.3.1~postinstall: redis-commands@1.3.1
+npm info lifecycle redis-parser@2.6.0~postinstall: redis-parser@2.6.0
+npm info lifecycle redis@2.7.1~postinstall: redis@2.7.1
+/src
+`-- redis@2.7.1 
+  +-- double-ended-queue@2.1.0-0 
+  +-- redis-commands@1.3.1 
+  `-- redis-parser@2.6.0 
+
+npm WARN enoent ENOENT: no such file or directory, open '/src/package.json'
+npm WARN src No description
+npm WARN src No repository field.
+npm WARN src No README data
+npm WARN src No license field.
+npm info ok 
+ ---> e39eeeeeea37
+Removing intermediate container 1a2ffe556b6b
+Step 5/5 : CMD nodejs inventoryService.js
+ ---> Running in 33bd215e17cd
+ ---> 2a7697959ab6
+Removing intermediate container 33bd215e17cd
+Successfully built 2a7697959ab6
+root@ird-6-0:~/inventory-service# 
+
+
+
 ```
 
 ## Url
