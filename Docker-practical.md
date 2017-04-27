@@ -71,7 +71,7 @@ using a Docker client on ubuntu 16.03
 - [Mounting volumes `docker run -v`](#mounting-volume)
 - [Inspecting the mapped volume `docker inspect volume-name`](#inspecting-volume)
 - [Deleting volumes `docker volume rm <volume_name>` or `docker rm -v <container_id>`](#deleting-volumes)
-- [Mounting host folders to a volume `docker run -v [host path]:[container path]:[rw|ro]`](#mounting-host-folders)
+- [Mounting host folders to a volume `docker run -v [host path]:[container path]`](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
 
 
@@ -2359,9 +2359,9 @@ root@ird-6-0:~#
 
 
 <a name="mounting-host-folders"></a>
-## Mounting host folders to a volume `docker run -v [host path]:[container path]:[rw|ro]`
+#### Mounting host folders to a volume `docker run -v [host path]:[container path]`
 
-* command `docker run -v [host path]:[container path]:[rw|ro]``
+command `docker run -v [host path]:[container path]:[rw|ro]`
 ###### rw or ro controls the write status of the volume
 
 ```ruby
@@ -2370,35 +2370,31 @@ docker run –d -v /home/user/public_html:/data/www ubuntu
 ```
 
 ```ruby
-root@ird-6-0:~# ls
-javahelloworld  myimage
-
 root@ird-6-0:~# pwd
 /root
-
+ 
 root@ird-6-0:~# mkdir public_html
-
-root@ird-6-0:~# ls
-javahelloworld  myimage  public_html
-
-root@ird-6-0:~# docker run -it -v /root/public_html/:/daww
 
 root@ird-6-0:~# touch public_html/index.html
 
-root@ird-6-0:~# ls public_html/
-index.html
-
+# Run an Ubuntu container and mount the public_html folder to the volume /data/www
 root@ird-6-0:~# docker run -it -v /root/public_html/:/data/www ubuntu:14.04 bash
 root@5861b11da622:/# ls /data/www/
 index.html
 
-root@5861b11da622:/# root@ird-6-0:~# vi public_html/index.html
+#Exit the container without stopping it CTRL + P + Q
+
+# Modify the index.html file on the host by adding some new lines
+root@ird-6-0:~# root@ird-6-0:~# vi public_html/index.html
 
 root@ird-6-0:~# docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
 5861b11da622        ubuntu:14.04        "bash"                   3 minutes ago       Up 3 minutes                            serene_liskov
 97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   16 hours ago        Up 16 hours         80/tcp, 443/tcp     elated_bose
 190eecb7b362        ubuntu:latest       "bash"                   19 hours ago        Up 19 hours                             nifty_neumann
+
+#Attach to the container and check the index.html file inside /data/www
+for the changes
 root@ird-6-0:~# docker attach 5861b11da622
 root@5861b11da622:/# 
 root@5861b11da622:/# ls
@@ -2406,6 +2402,7 @@ bin  boot  data  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  s
 root@5861b11da622:/# ls /data/www/
 index.html
 ```
+
 ```ruby
 # A data persistence example with NGINX
 docker run -d -P nginx
