@@ -78,6 +78,8 @@ using a Docker client on ubuntu 16.03
 
 - [Installation docker-machine](#installation-docker-machine)
 - [Creating a host `docker-machine create`](#creating-host)
+- [Listing host `docker-machine ls`](#listing-host)
+
 
 <!-- /TOC -->
 
@@ -3885,7 +3887,34 @@ root@ird-6-0:~#
 <a name="creating-host"></a>
 ## Creating a host `docker-machine create`
 
+```ruby
+root@ird-6-0:~# docker-machine create --driver digitalocean --digitalocean-access-token 576aa209c7e0bf04fbdf0085897d42fa432278a8c8a2a5efd70ef5d8ab8e0a4f --digitalocean-size 2gb testhost
+Creating CA: /root/.docker/machine/certs/ca.pem
+Creating client certificate: /root/.docker/machine/certs/cert.pem
+Running pre-create checks...
+Creating machine...
+(testhost) Creating SSH key...
+(testhost) Creating Digital Ocean droplet...
+(testhost) Waiting for IP address to be assigned to the Droplet...
+Waiting for machine to be running, this may take a few minutes...
+Detecting operating system of created instance...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Provisioning with ubuntu(systemd)...
+Installing Docker...
 
+```
+
+<a name="listing-host"></a>
+## Listing host `docker-machine ls`
+* gere certifciat, network etc.
+
+```ruby
+root@ird-6-0:~# docker-machine ls
+NAME       ACTIVE   DRIVER         STATE     URL                       SWARM   DOCKER        ERRORS
+testhost   -        digitalocean   Running   tcp://45.55.81.249:2376           v17.04.0-ce   
+root@ird-6-0:~# 
+```
 ## Url
 
 https://hub.docker.com/
