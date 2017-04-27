@@ -2010,6 +2010,8 @@ root@ird-6-0:~/javahelloworld#
 
 ## Volumes
 
+* a designated directory in a container, which is designed to persist data, independent of the container’s life cycle
+
 <a name="creating-volume"></a>
 #### Creating a volume `docker volume create`
 
@@ -2092,7 +2094,7 @@ root@ird-6-0:~/javahelloworld#
 
 
 <a name="inspecting-volume"></a>
-#### Inspecting the mapped volume `docker inspect`
+#### Inspecting the mapped volume `docker inspect volume-name`
 ```ruby
 root@ird-6-0:~/javahelloworld# docker inspect test1 
 [
@@ -2355,9 +2357,7 @@ root@ird-6-0:~#
 
 ```
 
-# Volumes
 
-* a designated directory in a container, which is designed to persist data, independent of the container’s life cycle
 
 <a name="mounting-host-folders"></a>
 ## Mounting host folders to a volume
@@ -3781,6 +3781,38 @@ root@ird-6-0:~# docker push localhost:5000/tranchant/mybusybox:1.1
 The push refers to a repository [localhost:5000/tranchant/mybusybox]
 c0de73ac9968: Layer already exists 
 1.1: digest: sha256:68effe31a4ae8312e47f54bec52d1fc925908009ce7e6f734e1b54a4169081c5 size: 527
+
+#node1 pull
+root@ird-6-1:~# curl http://159.203.67.250:5000/v2/tranchant/mybusybox/tags/list
+{"name":"tranchant/mybusybox","tags":["1.0","1.1"]}
+$
+root@ird-6-1:~# docker pull 159.203.67.250:5000/tranchant/mybusybox:1.0
+Error response from daemon: Get https://159.203.67.250:5000/v1/_ping: http: server gave HTTP response to HTTPS client
+root@ird-6-1:~# docker pull 159.203.67.250:5000/tranchant/mybusybox:1.0
+
+root@ird-6-1:~# docker pull 159.203.67.250:5000/tranchant/mybusybox:1.0
+Error response from daemon: Get https://159.203.67.250:5000/v1/_ping: http: server gave HTTP response to HTTPS client
+root@ird-6-1:~# 
+root@ird-6-1:~# 
+root@ird-6-1:~# vi /etc/systemd/system/docker.service 
+root@ird-6-1:~# service docker restart
+Warning: docker.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+root@ird-6-1:~# systemctl daemon-reload
+root@ird-6-1:~# service docker restart
+root@ird-6-1:~# docker images
+REPOSITORY               TAG                 IMAGE ID            CREATED             SIZE
+18092004/trustedubuntu   <none>              b24aed948f42        About an hour ago   117MB
+18092004/trustedubuntu   1.0                 f7b3f317ec73        2 days ago          117MB
+root@ird-6-1:~# docker pull 159.203.67.250:5000/tranchant/mybusybox:1.0
+1.0: Pulling from tranchant/mybusybox
+04176c8b224a: Pull complete 
+Digest: sha256:68effe31a4ae8312e47f54bec52d1fc925908009ce7e6f734e1b54a4169081c5
+Status: Downloaded newer image for 159.203.67.250:5000/tranchant/mybusybox:1.0
+root@ird-6-1:~# docker images
+REPOSITORY                                TAG                 IMAGE ID            CREATED             SIZE
+18092004/trustedubuntu                    <none>              b24aed948f42        About an hour ago   117MB
+18092004/trustedubuntu                    1.0                 f7b3f317ec73        2 days ago          117MB
+159.203.67.250:5000/tranchant/mybusybox   1.0                 00f017a8c2a6        6 weeks ago         1.11MB
 ```
 
 
