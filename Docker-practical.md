@@ -2361,7 +2361,7 @@ root@ird-6-0:~#
 <a name="mounting-host-folders"></a>
 #### Mounting host folders to a volume `docker run -v [host path]:[container path]`
 
-command `docker run -v [host path]:[container path]:[rw|ro]`
+* `docker run -v [host path]:[container path]:[rw|ro]`
 ###### rw or ro controls the write status of the volume
 
 ```ruby
@@ -2370,11 +2370,7 @@ docker run –d -v /home/user/public_html:/data/www ubuntu
 ```
 
 ```ruby
-root@ird-6-0:~# pwd
-/root
- 
 root@ird-6-0:~# mkdir public_html
-
 root@ird-6-0:~# touch public_html/index.html
 
 # Run an Ubuntu container and mount the public_html folder to the volume /data/www
@@ -2402,6 +2398,8 @@ bin  boot  data  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  s
 root@5861b11da622:/# ls /data/www/
 index.html
 ```
+
+* A data persistence example with NGINX
 
 ```ruby
 # A data persistence example with NGINX
