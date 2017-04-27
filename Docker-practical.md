@@ -64,6 +64,8 @@ using a Docker client on ubuntu 16.03
 ### Managing images
 - [Push image to Docker Hub `docker push`](#push-image)
 - [Deleting local images `docker rmi`](#deleting-local-images)
+
+### Volumes
 - [Volumes](#volumes)
 - [Deleting volumes](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
@@ -2332,6 +2334,10 @@ DRIVER              VOLUME NAME
 root@ird-6-0:~# 
 
 ```
+
+# Volumes
+
+* a designated directory in a container, which is designed to persist data, independent of the container’s life cycle
 
 <a name="mounting-host-folders"></a>
 ## Mounting host folders to a volume
