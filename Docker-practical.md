@@ -2894,6 +2894,567 @@ root@ird-6-0:~# docker port bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160
 
 http://159.203.67.250/:80
 ```
+
+
+### Advanced docker topics
+
+### Start and stop docker daemon
+
+```ruby
+root@ird-6-0:~# sudo service docker stop
+root@ird-6-0:~# docker version
+Client:
+ Version:      17.04.0-ce
+ API version:  1.28
+ Go version:   go1.7.5
+ Git commit:   4845c56
+ Built:        Mon Apr  3 18:07:42 2017
+ OS/Arch:      linux/amd64
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+
+#  mode debbugage pour avoir log mais utilisé service de preference si ça fonctionne
+root@ird-6-0:~# sudo dockerd &
+[1] 19416
+root@ird-6-0:~# INFO[0000] libcontainerd: new containerd process, pid: 19423 
+WARN[0000] containerd: low RLIMIT_NOFILE changing to max  current=1024 max=65536
+WARN[0000] containerd: 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01:init (pid 11978) does not exist 
+ERRO[0000] containerd: notify OOM events                 error="open /proc/11978/cgroup: no such file or directory"
+WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:45439947b7ccbb67aed4a9cc98160c0b7c2996d968cf502684a3c5800c497e70 (pid 12143) does not exist 
+WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:8d7bbc9bfd3ddf3ab04cb5e50bf9d0537cafc6f3a9e2f91a6de6319e70a40f0a (pid 12113) does not exist 
+WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:init (pid 11314) does not exist 
+ERRO[0000] containerd: notify OOM events                 error="open /proc/11314/cgroup: no such file or directory"
+WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:4262573512b94324b10c91fe1d4cbb1e58085ead5d372f533a4af6507a9bb603 (pid 12069) does not exist 
+WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:f20d3f0019c0f6621c65d3f436e72b022b8843bab289e8473acf28c3c6bafc26 (pid 11834) does not exist 
+WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:init (pid 11032) does not exist 
+ERRO[0000] containerd: notify OOM events                 error="open /proc/11032/cgroup: no such file or directory"
+WARN[0000] containerd: a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220:init (pid 10773) does not exist 
+ERRO[0000] containerd: notify OOM events                 error="open /proc/10773/cgroup: no such file or directory"
+WARN[0000] containerd: bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a:init shim died, killing associated process 
+ERRO[0000] containerd: notify OOM events                 error="open /proc/12253/cgroup: no such file or directory"
+WARN[0000] containerd: 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01:init (pid 11978) does not exist 
+WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:45439947b7ccbb67aed4a9cc98160c0b7c2996d968cf502684a3c5800c497e70 (pid 12143) does not exist 
+WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:8d7bbc9bfd3ddf3ab04cb5e50bf9d0537cafc6f3a9e2f91a6de6319e70a40f0a (pid 12113) does not exist 
+WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:init (pid 11314) does not exist 
+WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:4262573512b94324b10c91fe1d4cbb1e58085ead5d372f533a4af6507a9bb603 (pid 12069) does not exist 
+WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:f20d3f0019c0f6621c65d3f436e72b022b8843bab289e8473acf28c3c6bafc26 (pid 11834) does not exist 
+WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:init (pid 11032) does not exist 
+WARN[0000] containerd: a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220:init (pid 10773) does not exist 
+WARN[0000] containerd: bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a:init (pid 12253) does not exist 
+WARN[0001] libcontainerd: unknown container 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01 
+WARN[0001] libcontainerd: unknown container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 
+WARN[0001] libcontainerd: unknown container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 
+WARN[0001] libcontainerd: unknown container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 
+WARN[0001] libcontainerd: unknown container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 
+WARN[0001] libcontainerd: unknown container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 
+WARN[0001] libcontainerd: unknown container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 
+WARN[0001] libcontainerd: unknown container a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220 
+WARN[0001] libcontainerd: unknown container bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a 
+INFO[0001] [graphdriver] using prior storage driver: aufs 
+INFO[0001] Graph migration to content-addressability took 0.00 seconds 
+WARN[0001] Your kernel does not support swap memory limit 
+WARN[0001] Your kernel does not support cgroup rt period 
+WARN[0001] Your kernel does not support cgroup rt runtime 
+INFO[0001] Loading containers: start.                   
+WARN[0001] libcontainerd: failed to retrieve container bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a state: rpc error: code = 2 desc = containerd: container not found 
+WARN[0001] failed to cleanup ipc mounts:
+failed to umount /var/lib/docker/containers/bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a/shm: invalid argument 
+WARN[0001] libcontainerd: failed to retrieve container 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01 state: rpc error: code = 2 desc = containerd: container not found 
+WARN[0001] failed to cleanup ipc mounts:
+failed to umount /var/lib/docker/containers/579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01/shm: invalid argument 
+WARN[0001] libcontainerd: failed to retrieve container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 state: rpc error: code = 2 desc = containerd: container not found 
+WARN[0001] failed to cleanup ipc mounts:
+failed to umount /var/lib/docker/containers/a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20/shm: invalid argument 
+WARN[0001] libcontainerd: failed to retrieve container a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220 state: rpc error: code = 2 desc = containerd: container not found 
+WARN[0001] failed to cleanup ipc mounts:
+failed to umount /var/lib/docker/containers/a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220/shm: invalid argument 
+WARN[0001] libcontainerd: failed to retrieve container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 state: rpc error: code = 2 desc = containerd: container not found 
+WARN[0001] failed to cleanup ipc mounts:
+failed to umount /var/lib/docker/containers/90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276/shm: invalid argument 
+INFO[0001] Firewalld running: false                     
+INFO[0001] Removing stale sandbox 6a39ddf157315f595ae41b2fe8a9c9546e29b0684ef8ee318f1716105381b30e (bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a) 
+INFO[0002] Removing stale sandbox 7a9599b2b6bd8e891462e232c0dbfc97b3c4e3f841cff15fb873dc6d3d3c2df0 (579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01) 
+INFO[0002] Removing stale sandbox 8c9df368c658feaf72bb96179447b1dbb62c1d2d6b52ec0e216f12268590d92c (a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220) 
+INFO[0002] Removing stale sandbox 28173be4f11b5e856ce787ad7aba670407eddac45bcda617f54743c85d004a13 (90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276) 
+INFO[0002] Removing stale sandbox 638abd1958210b922f9311935e74e5d53ff1c4d6ba4c2680f0c05c99be5ec78f (a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20) 
+INFO[0002] Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon option --bip can be used to set a preferred IP address 
+INFO[0002] Loading containers: done.                    
+INFO[0002] Daemon has completed initialization          
+INFO[0002] Docker daemon                                 commit=4845c56 graphdriver=aufs version=17.04.0-ce
+INFO[0003] API listen on /var/run/docker.sock           
+
+root@ird-6-0:~# docker version
+Client:
+ Version:      17.04.0-ce
+ API version:  1.28
+ Go version:   go1.7.5
+ Git commit:   4845c56
+ Built:        Mon Apr  3 18:07:42 2017
+ OS/Arch:      linux/amd64
+
+Server:
+ Version:      17.04.0-ce
+ API version:  1.28 (minimum version 1.12)
+ Go version:   go1.7.5
+ Git commit:   4845c56
+ Built:        Mon Apr  3 18:07:42 2017
+ OS/Arch:      linux/amd64
+ Experimental: false
+root@ird-6-0:~# pidof dockerd
+19417
+root@ird-6-0:~# sudo kill $(pidof dockerd)
+INFO[0114] Processing signal 'terminated'               
+root@ird-6-0:~# INFO[0114] stopping containerd after receiving terminated 
+
+[1]+  Done                    sudo dockerd
+root@ird-6-0:~# service docker start
+root@ird-6-0:~# docker version
+
+```
+```ruby
+
+root@ird-6-0:~# cat  /etc/default/docker
+# Docker Upstart and SysVinit configuration file
+
+#
+# THIS FILE DOES NOT APPLY TO SYSTEMD
+#
+#   Please see the documentation for "systemd drop-ins":
+#   https://docs.docker.com/engine/admin/systemd/
+#
+
+# Customize location of Docker binary (especially for development testing).
+#DOCKERD="/usr/local/bin/dockerd"
+
+# Use DOCKER_OPTS to modify the daemon startup options.
+#DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
+
+# If you need Docker to use an HTTP proxy, it can also be specified here.
+#export http_proxy="http://127.0.0.1:3128/"
+
+# This is also a handy place to tweak where Docker's temporary files go.
+#export DOCKER_TMPDIR="/mnt/bigdrive/docker-tmp"
+root@ird-6-0:~# 
+
+
+
+root@ird-6-0:~# systemctl status docker
+● docker.service
+   Loaded: loaded (/etc/systemd/system/docker.service; enabled; vendor preset: enabled)
+   Active: active (running) since Thu 2017-04-27 07:53:39 UTC; 4min 45s ago
+ Main PID: 19718 (dockerd)
+    Tasks: 19
+   Memory: 21.4M
+      CPU: 1.945s
+   CGroup: /system.slice/docker.service
+           ├─19718 /usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/doc
+           └─19726 docker-containerd -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libc
+
+Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.902256104Z" level=warning msg="Your kernel does not support cgroup rt period"
+Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.902588876Z" level=warning msg="Your kernel does not support cgroup rt runtime"
+Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.903806882Z" level=info msg="Loading containers: start."
+Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.956442270Z" level=info msg="Firewalld running: false"
+Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.203237753Z" level=info msg="Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon 
+Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.286418193Z" level=info msg="Loading containers: done."
+Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.353034074Z" level=info msg="Daemon has completed initialization"
+Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.353699286Z" level=info msg="Docker daemon" commit=4845c56 graphdriver=aufs version=17.04.0-ce
+Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.390197980Z" level=info msg="API listen on [::]:2376"
+Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.390186452Z" level=info msg="API listen on /var/run/docker.sock"
+lines 1-21/21 (END)
+[2]+  Stopped                 systemctl status docker
+
+# visaulaition fichier service indiquant comment a été lancé docker avec quelles daemons options
+root@ird-6-0:~# vi /etc/systemd/system/docker.service
+
+[Service]
+ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=digitalocean
+MountFlags=slave
+LimitNOFILE=1048576
+LimitNPROC=1048576
+LimitCORE=infinity
+Environment=
+
+[Install]
+WantedBy=multi-user.target
+~        
+
+
+
+
+Ex 1.2
+root@ird-6-0:~# sudo service docker stop
+root@ird-6-0:~# sudo dockerd -D &
+[4] 19936
+root@ird-6-0:~# DEBU[0000] Listener created for HTTP on unix (/var/run/docker.sock) 
+INFO[0000] libcontainerd: new containerd process, pid: 19943 
+WARN[0000] containerd: low RLIMIT_NOFILE changing to max  current=1024 max=65536
+DEBU[0000] containerd: grpc api on /var/run/docker/libcontainerd/docker-containerd.sock 
+DEBU[0000] containerd: read past events                  count=0
+DEBU[0000] containerd: supervisor running                cpus=2 memory=2000 runtime=docker-runc runtimeArgs=[] stateDir="/var/run/docker/libcontainerd/containerd"
+DEBU[0000] libcontainerd: containerd health check returned error: rpc error: code = 14 desc = grpc: the connection is unavailable 
+DEBU[0001] libcontainerd: containerd health check returned error: rpc error: code = 14 desc = grpc: the connection is unavailable 
+DEBU[0001] Using default logging driver json-file       
+DEBU[0001] Golang's threads limit set to 14220          
+INFO[0001] [graphdriver] using prior storage driver: aufs 
+DEBU[0001] Using graph driver aufs                      
+DEBU[0001] Max Concurrent Downloads: 3                  
+DEBU[0001] Max Concurrent Uploads: 5                    
+INFO[0001] Graph migration to content-addressability took 0.00 seconds 
+WARN[0001] Your kernel does not support swap memory limit 
+WARN[0001] Your kernel does not support cgroup rt period 
+WARN[0001] Your kernel does not support cgroup rt runtime 
+INFO[0001] Loading containers: start.                   
+DEBU[0001] Loaded container 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01 
+DEBU[0001] Loaded container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 
+DEBU[0001] Loaded container 9d4fed96e6a06c77e6b29f8dfb0a6a36a69c146414820b6af980fc2b58a59d0f 
+DEBU[0001] Loaded container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 
+DEBU[0001] Loaded container a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220 
+DEBU[0001] Loaded container bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a 
+DEBU[0001] Option Experimental: false                   
+DEBU[0001] Option DefaultDriver: bridge                 
+DEBU[0001] Option DefaultNetwork: bridge                
+INFO[0001] Firewalld running: false                     
+DEBU[0001] /sbin/iptables, [--wait -t nat -D PREROUTING -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -D OUTPUT -m addrtype --dst-type LOCAL ! --dst 127.0.0.0/8 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -D OUTPUT -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -D PREROUTING] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -D OUTPUT]    
+DEBU[0001] /sbin/iptables, [--wait -t nat -F DOCKER]    
+DEBU[0001] /sbin/iptables, [--wait -t nat -X DOCKER]    
+DEBU[0001] /sbin/iptables, [--wait -t filter -F DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -X DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -F DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -X DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -n -L DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -N DOCKER]    
+DEBU[0001] /sbin/iptables, [--wait -t filter -n -L DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -n -L DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C DOCKER-ISOLATION -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -I DOCKER-ISOLATION -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C DOCKER -i docker0 -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -I DOCKER -i docker0 -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -i docker0 -o docker0 -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i docker0 -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i docker0 ! -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C PREROUTING -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C OUTPUT -m addrtype --dst-type LOCAL -j DOCKER ! --dst 127.0.0.0/8] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -A OUTPUT -m addrtype --dst-type LOCAL -j DOCKER ! --dst 127.0.0.0/8] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -I FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] Network (601235c) restored                   
+DEBU[0001] /sbin/iptables, [--wait -t nat -C POSTROUTING -s 172.18.0.0/16 ! -o br-ded4841859fd -j MASQUERADE] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C DOCKER -i br-ded4841859fd -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -I DOCKER -i br-ded4841859fd -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -i br-ded4841859fd -o br-ded4841859fd -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i br-ded4841859fd -o br-ded4841859fd -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i br-ded4841859fd ! -o br-ded4841859fd -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C PREROUTING -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C PREROUTING -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C OUTPUT -m addrtype --dst-type LOCAL -j DOCKER ! --dst 127.0.0.0/8] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C OUTPUT -m addrtype --dst-type LOCAL -j DOCKER ! --dst 127.0.0.0/8] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o br-ded4841859fd -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o br-ded4841859fd -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o br-ded4841859fd -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o br-ded4841859fd -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -I FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C DOCKER-ISOLATION -i br-ded4841859fd -o docker0 -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -I DOCKER-ISOLATION -i br-ded4841859fd -o docker0 -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C DOCKER-ISOLATION -i docker0 -o br-ded4841859fd -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -I DOCKER-ISOLATION -i docker0 -o br-ded4841859fd -j DROP] 
+DEBU[0001] Network (ded4841) restored                   
+DEBU[0001] Allocating IPv4 pools for network bridge (601235c9460674d4317562c340df8172657fdfa62fe4c8a193471e370587c5b2) 
+DEBU[0001] RequestPool(LocalDefault, 172.17.0.0/16, , map[], false) 
+DEBU[0001] RequestAddress(LocalDefault/172.17.0.0/16, 172.17.0.1, map[RequestAddressType:com.docker.network.gateway]) 
+DEBU[0001] Allocating IPv4 pools for network my_bridge (ded4841859fd644ec6b926d45d43f7ec02a1f2557908c5855126e769e43b3c52) 
+DEBU[0001] RequestPool(LocalDefault, 172.18.0.0/16, , map[], false) 
+DEBU[0001] RequestAddress(LocalDefault/172.18.0.0/16, 172.18.0.1, map[RequestAddressType:com.docker.network.gateway]) 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -D POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C DOCKER -i docker0 -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -D DOCKER -i docker0 -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i docker0 -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -i docker0 -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i docker0 ! -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -i docker0 ! -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -o docker0 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C DOCKER-ISOLATION -i docker0 -o br-ded4841859fd -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -D DOCKER-ISOLATION -i docker0 -o br-ded4841859fd -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C DOCKER-ISOLATION -i br-ded4841859fd -o docker0 -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -D DOCKER-ISOLATION -i br-ded4841859fd -o docker0 -j DROP] 
+DEBU[0001] releasing IPv4 pools from network bridge (601235c9460674d4317562c340df8172657fdfa62fe4c8a193471e370587c5b2) 
+DEBU[0001] ReleaseAddress(LocalDefault/172.17.0.0/16, 172.17.0.1) 
+DEBU[0001] ReleasePool(LocalDefault/172.17.0.0/16)      
+INFO[0001] Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon option --bip can be used to set a preferred IP address 
+DEBU[0001] Allocating IPv4 pools for network bridge (d4a56d1c240878c224b4f8a75f117a7f46d4fa2229cc6925b5a21654c0b48dba) 
+DEBU[0001] RequestPool(LocalDefault, 172.17.0.0/16, , map[], false) 
+DEBU[0001] RequestAddress(LocalDefault/172.17.0.0/16, 172.17.0.1, map[RequestAddressType:com.docker.network.gateway]) 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -I POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C DOCKER -i docker0 -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -I DOCKER -i docker0 -j RETURN] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -i docker0 -o docker0 -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i docker0 -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -I FORWARD -i docker0 -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -i docker0 ! -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -I FORWARD -i docker0 ! -o docker0 -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C PREROUTING -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C PREROUTING -m addrtype --dst-type LOCAL -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C OUTPUT -m addrtype --dst-type LOCAL -j DOCKER ! --dst 127.0.0.0/8] 
+DEBU[0001] /sbin/iptables, [--wait -t nat -C OUTPUT -m addrtype --dst-type LOCAL -j DOCKER ! --dst 127.0.0.0/8] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -I FORWARD -o docker0 -j DOCKER] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -I FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -D FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -I FORWARD -j DOCKER-ISOLATION] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C DOCKER-ISOLATION -i docker0 -o br-ded4841859fd -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -I DOCKER-ISOLATION -i docker0 -o br-ded4841859fd -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -t filter -C DOCKER-ISOLATION -i br-ded4841859fd -o docker0 -j DROP] 
+DEBU[0001] /sbin/iptables, [--wait -I DOCKER-ISOLATION -i br-ded4841859fd -o docker0 -j DROP] 
+INFO[0001] Loading containers: done.                    
+INFO[0001] Daemon has completed initialization          
+INFO[0001] Docker daemon                                 commit=4845c56 graphdriver=aufs version=17.04.0-ce
+DEBU[0001] Registering routers                          
+DEBU[0001] Registering GET, /containers/{name:.*}/checkpoints 
+DEBU[0001] Registering POST, /containers/{name:.*}/checkpoints 
+DEBU[0001] Registering DELETE, /containers/{name}/checkpoints/{checkpoint} 
+DEBU[0001] Registering HEAD, /containers/{name:.*}/archive 
+DEBU[0001] Registering GET, /containers/json            
+DEBU[0001] Registering GET, /containers/{name:.*}/export 
+DEBU[0001] Registering GET, /containers/{name:.*}/changes 
+DEBU[0001] Registering GET, /containers/{name:.*}/json  
+DEBU[0001] Registering GET, /containers/{name:.*}/top   
+DEBU[0001] Registering GET, /containers/{name:.*}/logs  
+DEBU[0001] Registering GET, /containers/{name:.*}/stats 
+DEBU[0001] Registering GET, /containers/{name:.*}/attach/ws 
+DEBU[0001] Registering GET, /exec/{id:.*}/json          
+DEBU[0001] Registering GET, /containers/{name:.*}/archive 
+DEBU[0001] Registering POST, /containers/create         
+DEBU[0001] Registering POST, /containers/{name:.*}/kill 
+DEBU[0001] Registering POST, /containers/{name:.*}/pause 
+DEBU[0001] Registering POST, /containers/{name:.*}/unpause 
+DEBU[0001] Registering POST, /containers/{name:.*}/restart 
+DEBU[0001] Registering POST, /containers/{name:.*}/start 
+DEBU[0001] Registering POST, /containers/{name:.*}/stop 
+DEBU[0001] Registering POST, /containers/{name:.*}/wait 
+DEBU[0001] Registering POST, /containers/{name:.*}/resize 
+DEBU[0001] Registering POST, /containers/{name:.*}/attach 
+DEBU[0001] Registering POST, /containers/{name:.*}/copy 
+DEBU[0001] Registering POST, /containers/{name:.*}/exec 
+DEBU[0001] Registering POST, /exec/{name:.*}/start      
+DEBU[0001] Registering POST, /exec/{name:.*}/resize     
+DEBU[0001] Registering POST, /containers/{name:.*}/rename 
+DEBU[0001] Registering POST, /containers/{name:.*}/update 
+DEBU[0001] Registering POST, /containers/prune          
+DEBU[0001] Registering PUT, /containers/{name:.*}/archive 
+DEBU[0001] Registering DELETE, /containers/{name:.*}    
+DEBU[0001] Registering GET, /images/json                
+DEBU[0001] Registering GET, /images/search              
+DEBU[0001] Registering GET, /images/get                 
+DEBU[0001] Registering GET, /images/{name:.*}/get       
+DEBU[0001] Registering GET, /images/{name:.*}/history   
+DEBU[0001] Registering GET, /images/{name:.*}/json      
+DEBU[0001] Registering POST, /commit                    
+DEBU[0001] Registering POST, /images/load               
+DEBU[0001] Registering POST, /images/create             
+DEBU[0001] Registering POST, /images/{name:.*}/push     
+DEBU[0001] Registering POST, /images/{name:.*}/tag      
+DEBU[0001] Registering POST, /images/prune              
+DEBU[0001] Registering DELETE, /images/{name:.*}        
+DEBU[0001] Registering OPTIONS, /{anyroute:.*}          
+DEBU[0001] Registering GET, /_ping                      
+DEBU[0001] Registering GET, /events                     
+DEBU[0001] Registering GET, /info                       
+DEBU[0001] Registering GET, /version                    
+DEBU[0001] Registering GET, /system/df                  
+DEBU[0001] Registering POST, /auth                      
+DEBU[0001] Registering GET, /volumes                    
+DEBU[0001] Registering GET, /volumes/{name:.*}          
+DEBU[0001] Registering POST, /volumes/create            
+DEBU[0001] Registering POST, /volumes/prune             
+DEBU[0001] Registering DELETE, /volumes/{name:.*}       
+DEBU[0001] Registering POST, /build                     
+DEBU[0001] Registering POST, /swarm/init                
+DEBU[0001] Registering POST, /swarm/join                
+DEBU[0001] Registering POST, /swarm/leave               
+DEBU[0001] Registering GET, /swarm                      
+DEBU[0001] Registering GET, /swarm/unlockkey            
+DEBU[0001] Registering POST, /swarm/update              
+DEBU[0001] Registering POST, /swarm/unlock              
+DEBU[0001] Registering GET, /services                   
+DEBU[0001] Registering GET, /services/{id}              
+DEBU[0001] Registering POST, /services/create           
+DEBU[0001] Registering POST, /services/{id}/update      
+DEBU[0001] Registering DELETE, /services/{id}           
+DEBU[0001] Registering GET, /services/{id}/logs         
+DEBU[0001] Registering GET, /nodes                      
+DEBU[0001] Registering GET, /nodes/{id}                 
+DEBU[0001] Registering DELETE, /nodes/{id}              
+DEBU[0001] Registering POST, /nodes/{id}/update         
+DEBU[0001] Registering GET, /tasks                      
+DEBU[0001] Registering GET, /tasks/{id}                 
+DEBU[0001] Registering GET, /secrets                    
+DEBU[0001] Registering POST, /secrets/create            
+DEBU[0001] Registering DELETE, /secrets/{id}            
+DEBU[0001] Registering GET, /secrets/{id}               
+DEBU[0001] Registering POST, /secrets/{id}/update       
+DEBU[0001] Registering GET, /plugins                    
+DEBU[0001] Registering GET, /plugins/{name:.*}/json     
+DEBU[0001] Registering GET, /plugins/privileges         
+DEBU[0001] Registering DELETE, /plugins/{name:.*}       
+DEBU[0001] Registering POST, /plugins/{name:.*}/enable  
+DEBU[0001] Registering POST, /plugins/{name:.*}/disable 
+DEBU[0001] Registering POST, /plugins/pull              
+DEBU[0001] Registering POST, /plugins/{name:.*}/push    
+DEBU[0001] Registering POST, /plugins/{name:.*}/upgrade 
+DEBU[0001] Registering POST, /plugins/{name:.*}/set     
+DEBU[0001] Registering POST, /plugins/create            
+DEBU[0001] Registering GET, /networks                   
+DEBU[0001] Registering GET, /networks/                  
+DEBU[0001] Registering GET, /networks/{id:.+}           
+DEBU[0001] Registering POST, /networks/create           
+DEBU[0001] Registering POST, /networks/{id:.*}/connect  
+DEBU[0001] Registering POST, /networks/{id:.*}/disconnect 
+DEBU[0001] Registering POST, /networks/prune            
+DEBU[0001] Registering DELETE, /networks/{id:.*}        
+INFO[0001] API listen on /var/run/docker.sock           
+
+root@ird-6-0:~# docker ps
+DEBU[0023] Calling GET /_ping                           
+DEBU[0023] Calling GET /v1.28/containers/json           
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+root@ird-6-0:~# docker ps -a
+DEBU[0027] Calling GET /_ping                           
+DEBU[0027] Calling GET /v1.28/containers/json?all=1     
+CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS                        PORTS                         NAMES
+9d4fed96e6a0        tranchant/myimage:1.0   "bash"                   18 hours ago        Exited (0) 18 hours ago                                     thirsty_hodgkin
+bbdb23f8b127        nginx                   "nginx -g 'daemon ..."   18 hours ago        Exited (255) 12 minutes ago   0.0.0.0:80->80/tcp, 443/tcp   serene_wing
+579ef85742d9        ubuntu:14.04            "/bin/bash"              18 hours ago        Exited (255) 12 minutes ago                                 ubuntu4
+90060b15d155        ubuntu:14.04            "/bin/bash"              19 hours ago        Exited (255) 12 minutes ago                                 ubuntu3
+a7db47e51868        ubuntu:14.04            "bash"                   19 hours ago        Exited (255) 12 minutes ago                                 ubuntu2
+a83bc1d603a1        ubuntu:14.04            "/bin/bash"              19 hours ago        Exited (255) 12 minutes ago                                 ubuntu1
+root@ird-6-0:~# sudo kill $(pidof dockerd)
+INFO[0060] Processing signal 'terminated'               
+DEBU[0060] start clean shutdown of all containers with a 15 seconds timeout... 
+root@ird-6-0:~# DEBU[0060] Cleaning up old mountid : start.             
+DEBU[0060] Unix socket /run/docker/libnetwork/2f92f6a7c28b8373021dd19f8f010dbaafc3c1f737307221114dd16f1091cec7.sock doesn't exist. cannot accept client connections 
+DEBU[0060] Cleaning up old mountid : done.              
+DEBU[0060] Clean shutdown succeeded                     
+INFO[0060] stopping containerd after receiving terminated 
+DEBU[0060] libcontainerd: containerd health check returned error: rpc error: code = 9 desc = grpc: the client connection is closing 
+
+[4]   Done                    sudo dockerd -D
+root@ird-6-0:~# sudo dockerd --log-level=info &
+[4] 20080
+root@ird-6-0:~# INFO[0000] libcontainerd: new containerd process, pid: 20087 
+WARN[0000] containerd: low RLIMIT_NOFILE changing to max  current=1024 max=65536
+INFO[0001] [graphdriver] using prior storage driver: aufs 
+INFO[0001] Graph migration to content-addressability took 0.00 seconds 
+WARN[0001] Your kernel does not support swap memory limit 
+WARN[0001] Your kernel does not support cgroup rt period 
+WARN[0001] Your kernel does not support cgroup rt runtime 
+INFO[0001] Loading containers: start.                   
+INFO[0001] Firewalld running: false                     
+INFO[0001] Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon option --bip can be used to set a preferred IP address 
+INFO[0001] Loading containers: done.                    
+INFO[0001] Daemon has completed initialization          
+INFO[0001] Docker daemon                                 commit=4845c56 graphdriver=aufs version=17.04.0-ce
+INFO[0001] API listen on /var/run/docker.sock           
+
+root@ird-6-0:~# docker ps -a
+CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS                        PORTS                         NAMES
+9d4fed96e6a0        tranchant/myimage:1.0   "bash"                   18 hours ago        Exited (0) 18 hours ago                                     thirsty_hodgkin
+bbdb23f8b127        nginx                   "nginx -g 'daemon ..."   18 hours ago        Exited (255) 13 minutes ago   0.0.0.0:80->80/tcp, 443/tcp   serene_wing
+579ef85742d9        ubuntu:14.04            "/bin/bash"              18 hours ago        Exited (255) 13 minutes ago                                 ubuntu4
+90060b15d155        ubuntu:14.04            "/bin/bash"              19 hours ago        Exited (255) 13 minutes ago                                 ubuntu3
+a7db47e51868        ubuntu:14.04            "bash"                   19 hours ago        Exited (255) 13 minutes ago                                 ubuntu2
+a83bc1d603a1        ubuntu:14.04            "/bin/bash"              19 hours ago        Exited (255) 13 minutes ago                                 ubuntu1
+root@ird-6-0:~# docker image
+
+Usage:	docker image COMMAND
+
+Manage images
+
+Options:
+      --help   Print usage
+
+Commands:
+  build       Build an image from a Dockerfile
+  history     Show the history of an image
+  import      Import the contents from a tarball to create a filesystem image
+  inspect     Display detailed information on one or more images
+  load        Load an image from a tar archive or STDIN
+  ls          List images
+  prune       Remove unused images
+  pull        Pull an image or a repository from a registry
+  push        Push an image or a repository to a registry
+  rm          Remove one or more images
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+
+Run 'docker image COMMAND --help' for more information on a command.
+root@ird-6-0:~# docker images
+REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
+myimage                   latest              6ad0afd0e636        18 hours ago        259MB
+tranchant/myimage         10.1                6ad0afd0e636        18 hours ago        259MB
+test                      1.0                 dc66e7a6ac88        22 hours ago        188MB
+18092004/javahelloworld   1.1                 a6121ec6a6c4        22 hours ago        584MB
+18092004/javahelloworld   1.0                 91473d3b8a90        23 hours ago        584MB
+tranchant/mynewjava       1.0                 91473d3b8a90        23 hours ago        584MB
+<none>                    <none>              0b4cf47b7c50        23 hours ago        584MB
+<none>                    <none>              3d7b25481bda        23 hours ago        584MB
+<none>                    <none>              bf1fe4d91e25        23 hours ago        584MB
+<none>                    <none>              73facd5d728a        24 hours ago        584MB
+tranchant/mynewimage      1.0                 1cb383192409        24 hours ago        259MB
+<none>                    <none>              29d150b1bfed        24 hours ago        259MB
+<none>                    <none>              227336e84e7a        24 hours ago        259MB
+<none>                    <none>              5e3ec5deaf88        41 hours ago        260MB
+<none>                    <none>              d02c8732fe4c        41 hours ago        260MB
+tranchant/myimage         1.1                 2bb7abf1ab43        42 hours ago        259MB
+18092004/myimage          1.0                 06bf6c7e7ce0        42 hours ago        259MB
+tranchant/myimage         1.0                 06bf6c7e7ce0        42 hours ago        259MB
+tomcat                    latest              1f6eab5f63d3        2 days ago          367MB
+ubuntu                    latest              f7b3f317ec73        2 days ago          117MB
+ubuntu                    14.04               302fa07d8117        2 weeks ago         188MB
+centos                    7                   a8493f5f50ff        2 weeks ago         192MB
+nginx                     latest              5766334bdaa0        2 weeks ago         183MB
+busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
+java                      7                   5dc48a6b75af        3 months ago        584MB
+trainingteam/nginx        latest              7a1b7351fc6b        7 months ago        183MB
+root@ird-6-0:~# 
+
+#1.3
+kill daeomon
+root@ird-6-0:~# vi /etc/systemd/system/docker.service 
+[Service]
+ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=digitalocean --log-level=info
+MountFlags=slave
+LimitNOFILE=1048576
+LimitNPROC=1048576
+LimitCORE=infinity
+Environment=
+         
+[Install] 
+WantedBy=multi-user.target 
+
+root@ird-6-0:~# systemctl daemon-reload
+root@ird-6-0:~# sudo service docker start
+root@ird-6-0:~# journalctl -u docker.service                    
+```
 ## Url
 
 https://hub.docker.com/
