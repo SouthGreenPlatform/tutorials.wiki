@@ -2371,10 +2371,7 @@ root@ird-6-0:~#
 
 ```ruby
 # Mount the contents of the public_html folder on the hosts to the container volume at /data/www
-docker run –d -v /home/user/public_html:/data/www ubuntu
-```
 
-```ruby
 root@ird-6-0:~# mkdir public_html
 root@ird-6-0:~# touch public_html/index.html
 
@@ -4310,6 +4307,36 @@ WARNING: This action will delete both local reference and remote instance.
 Are you sure? (y/n): y
 Successfully removed testhost
 root@ird-6-0:~/.docker/machine/machines# 
+```
+
+## Building Micro Service Applications
+
+```ruby
+sudo apt-get install nodejs
+sudo apt-get install npm
+
+root@ird-6-0:~# git clone https://github.com/johnny-tu/inventory-service.git
+Cloning into 'inventory-service'...
+remote: Counting objects: 16, done.
+remote: Total 16 (delta 0), reused 0 (delta 0), pack-reused 16
+Unpacking objects: 100% (16/16), done.
+Checking connectivity... done.
+root@ird-6-0:~# cd inventory-service/
+root@ird-6-0:~/inventory-service# ls
+Dockerfile  inventoryService.js
+root@ird-6-0:~/inventory-service# npm install redis
+/root/inventory-service
+└─┬ redis@2.7.1 
+  ├── double-ended-queue@2.1.0-0 
+  ├── redis-commands@1.3.1 
+  └── redis-parser@2.6.0 
+
+npm WARN enoent ENOENT: no such file or directory, open '/root/inventory-service/package.json'
+npm WARN inventory-service No description
+npm WARN inventory-service No repository field.
+npm WARN inventory-service No README data
+npm WARN inventory-service No license field.
+root@ird-6-0:~/inventory-service#
 ```
 
 ## Url
