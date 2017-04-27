@@ -3763,6 +3763,27 @@ Date: Thu, 27 Apr 2017 09:41:47 GMT
 
 {}root@ird-6-0:~# 
 ```
+
+```ruby
+#EX4.2 – Push images
+{}root@ird-6-0:~# docker pull busybox
+Using default tag: latest
+latest: Pulling from library/busybox
+Digest: sha256:32f093055929dbc23dec4d03e09dfe971f5973a9ca5cf059cbfb644c206aa83f
+Status: Image is up to date for busybox:latest
+root@ird-6-0:~# docker tag busybox localhost:5000/tranchant/mybusybox:1.0
+root@ird-6-0:~# docker push localhost:5000/tranchant/mybusybox:1.0 
+The push refers to a repository [localhost:5000/tranchant/mybusybox]
+c0de73ac9968: Pushed 
+1.0: digest: sha256:68effe31a4ae8312e47f54bec52d1fc925908009ce7e6f734e1b54a4169081c5 size: 527
+root@ird-6-0:~# docker tag busybox localhost:5000/tranchant/mybusybox:1.1
+root@ird-6-0:~# docker push localhost:5000/tranchant/mybusybox:1.1 
+The push refers to a repository [localhost:5000/tranchant/mybusybox]
+c0de73ac9968: Layer already exists 
+1.1: digest: sha256:68effe31a4ae8312e47f54bec52d1fc925908009ce7e6f734e1b54a4169081c5 size: 527
+```
+
+
 ## Url
 
 https://hub.docker.com/
