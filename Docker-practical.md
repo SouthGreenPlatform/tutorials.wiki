@@ -3915,7 +3915,403 @@ root@ird-6-0:~# docker-machine ls
 NAME       ACTIVE   DRIVER         STATE     URL                       SWARM   DOCKER        ERRORS
 testhost   -        digitalocean   Running   tcp://45.55.81.249:2376           v17.04.0-ce   
 root@ird-6-0:~# 
+
+root@ird-6-0:~# docker-machine ssh testhost
+Welcome to Ubuntu 16.04.2 LTS (GNU/Linux 4.4.0-71-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+  Get cloud support with Ubuntu Advantage Cloud Guest:
+    http://www.ubuntu.com/business/services/cloud
+
+39 packages can be updated.
+18 updates are security updates.
+
+
+*** System restart required ***
+root@testhost:~# 
+
+#envt machine hote
+root@ird-6-0:~# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   About an hour ago   Up About an hour    0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~# docker-machine testhost
+docker-machine: 'testhost' is not a docker-machine command. See 'docker-machine --help'.
+root@ird-6-0:~# docker-machine env testhost
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://45.55.81.249:2376"
+export DOCKER_CERT_PATH="/root/.docker/machine/machines/testhost"
+export DOCKER_MACHINE_NAME="testhost"
+# Run this command to configure your shell: 
+# eval $(docker-machine env testhost)
+root@ird-6-0:~# eval $(docker-machine env testhost)
+root@ird-6-0:~# docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+root@ird-6-0:~# docker-machine ls
+NAME       ACTIVE   DRIVER         STATE     URL                       SWARM   DOCKER        ERRORS
+testhost   *        digitalocean   Running   tcp://45.55.81.249:2376           v17.04.0-ce   
+root@ird-6-0:~# 
+
+root@ird-6-0:~# docker-machine active
+testhost
+
+root@ird-6-0:~/.docker/machine/machines# pwd
+/root/.docker/machine/machines
+root@ird-6-0:~/.docker/machine/machines# ls
+testhost
+root@ird-6-0:~/.docker/machine/machines# 
 ```
+
+```ruby
+root@ird-6-0:~/.docker/machine/machines# docker-machine ssh testhost -- ps -ef
+UID        PID  PPID  C STIME TTY          TIME CMD
+root         1     0  0 10:51 ?        00:00:06 /sbin/init
+root         2     0  0 10:51 ?        00:00:00 [kthreadd]
+root         3     2  0 10:51 ?        00:00:00 [ksoftirqd/0]
+root         5     2  0 10:51 ?        00:00:00 [kworker/0:0H]
+root         6     2  0 10:51 ?        00:00:00 [kworker/u4:0]
+root         7     2  0 10:51 ?        00:00:00 [rcu_sched]
+root         8     2  0 10:51 ?        00:00:00 [rcu_bh]
+root         9     2  0 10:51 ?        00:00:00 [migration/0]
+root        10     2  0 10:51 ?        00:00:00 [watchdog/0]
+root        11     2  0 10:51 ?        00:00:00 [watchdog/1]
+root        12     2  0 10:51 ?        00:00:00 [migration/1]
+root        13     2  0 10:51 ?        00:00:00 [ksoftirqd/1]
+root        14     2  0 10:51 ?        00:00:00 [kworker/1:0]
+root        15     2  0 10:51 ?        00:00:00 [kworker/1:0H]
+root        16     2  0 10:51 ?        00:00:00 [kdevtmpfs]
+root        17     2  0 10:51 ?        00:00:00 [netns]
+root        18     2  0 10:51 ?        00:00:00 [perf]
+root        19     2  0 10:51 ?        00:00:00 [khungtaskd]
+root        20     2  0 10:51 ?        00:00:00 [writeback]
+root        21     2  0 10:51 ?        00:00:00 [ksmd]
+root        22     2  0 10:51 ?        00:00:00 [khugepaged]
+root        23     2  0 10:51 ?        00:00:00 [crypto]
+root        24     2  0 10:51 ?        00:00:00 [kintegrityd]
+root        25     2  0 10:51 ?        00:00:00 [bioset]
+root        26     2  0 10:51 ?        00:00:00 [kblockd]
+root        27     2  0 10:51 ?        00:00:00 [ata_sff]
+root        28     2  0 10:51 ?        00:00:00 [md]
+root        29     2  0 10:51 ?        00:00:00 [devfreq_wq]
+root        34     2  0 10:51 ?        00:00:00 [kswapd0]
+root        35     2  0 10:51 ?        00:00:00 [vmstat]
+root        36     2  0 10:51 ?        00:00:00 [fsnotify_mark]
+root        37     2  0 10:51 ?        00:00:00 [ecryptfs-kthrea]
+root        53     2  0 10:51 ?        00:00:00 [kthrotld]
+root        54     2  0 10:51 ?        00:00:00 [acpi_thermal_pm]
+root        55     2  0 10:51 ?        00:00:00 [vballoon]
+root        56     2  0 10:51 ?        00:00:00 [bioset]
+root        57     2  0 10:51 ?        00:00:00 [bioset]
+root        58     2  0 10:51 ?        00:00:00 [bioset]
+root        59     2  0 10:51 ?        00:00:00 [bioset]
+root        60     2  0 10:51 ?        00:00:00 [bioset]
+root        61     2  0 10:51 ?        00:00:00 [bioset]
+root        62     2  0 10:51 ?        00:00:00 [bioset]
+root        63     2  0 10:51 ?        00:00:00 [bioset]
+root        64     2  0 10:51 ?        00:00:00 [bioset]
+root        65     2  0 10:51 ?        00:00:00 [scsi_eh_0]
+root        66     2  0 10:51 ?        00:00:00 [scsi_tmf_0]
+root        67     2  0 10:51 ?        00:00:00 [scsi_eh_1]
+root        68     2  0 10:51 ?        00:00:00 [scsi_tmf_1]
+root        70     2  0 10:51 ?        00:00:00 [kworker/u4:3]
+root        74     2  0 10:51 ?        00:00:00 [ipv6_addrconf]
+root        87     2  0 10:51 ?        00:00:00 [deferwq]
+root        88     2  0 10:51 ?        00:00:00 [charger_manager]
+root       126     2  0 10:51 ?        00:00:00 [scsi_eh_2]
+root       127     2  0 10:51 ?        00:00:00 [scsi_tmf_2]
+root       128     2  0 10:51 ?        00:00:00 [bioset]
+root       130     2  0 10:51 ?        00:00:00 [bioset]
+root       131     2  0 10:51 ?        00:00:00 [bioset]
+root       132     2  0 10:51 ?        00:00:00 [bioset]
+root       133     2  0 10:51 ?        00:00:00 [bioset]
+root       134     2  0 10:51 ?        00:00:00 [bioset]
+root       135     2  0 10:51 ?        00:00:00 [bioset]
+root       136     2  0 10:51 ?        00:00:00 [bioset]
+root       138     2  0 10:51 ?        00:00:00 [kpsmoused]
+root       488     2  0 10:51 ?        00:00:00 [raid5wq]
+root       518     2  0 10:51 ?        00:00:00 [bioset]
+root       538     2  0 10:51 ?        00:00:00 [jbd2/vda1-8]
+root       539     2  0 10:51 ?        00:00:00 [ext4-rsv-conver]
+root       616     2  0 10:51 ?        00:00:00 [iscsi_eh]
+root       625     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-journald
+root       631     2  0 10:51 ?        00:00:00 [kauditd]
+root       632     2  0 10:51 ?        00:00:00 [ib_addr]
+root       636     2  0 10:51 ?        00:00:00 [ib_mcast]
+root       637     2  0 10:51 ?        00:00:00 [ib_nl_sa_wq]
+root       638     2  0 10:51 ?        00:00:00 [ib_cm]
+root       639     2  0 10:51 ?        00:00:00 [iw_cm_wq]
+root       640     2  0 10:51 ?        00:00:00 [rdma_cm]
+root       667     1  0 10:51 ?        00:00:00 /sbin/lvmetad -f
+root       682     2  0 10:51 ?        00:00:00 [kworker/0:3]
+root       689     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-udevd
+systemd+   763     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-timesyncd
+root       769     2  0 10:51 ?        00:00:00 [kworker/1:1H]
+root       792     2  0 10:51 ?        00:00:00 [kvm-irqfd-clean]
+root      1163     2  0 10:51 ?        00:00:00 [kworker/0:1H]
+root      1256     1  0 10:51 ?        00:00:00 /sbin/iscsid
+root      1257     1  0 10:51 ?        00:00:00 /sbin/iscsid
+message+  1261     1  0 10:51 ?        00:00:00 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation
+root      1266     1  0 10:51 ?        00:00:00 /usr/lib/accountsservice/accounts-daemon
+root      1268     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-logind
+syslog    1270     1  0 10:51 ?        00:00:00 /usr/sbin/rsyslogd -n
+root      1276     1  0 10:51 ?        00:00:00 /usr/sbin/acpid
+root      1283     1  0 10:51 ?        00:00:00 /usr/lib/snapd/snapd
+root      1290     1  0 10:51 ?        00:00:00 /usr/bin/lxcfs /var/lib/lxcfs/
+root      1294     1  0 10:51 ?        00:00:00 /usr/sbin/cron -f
+daemon    1298     1  0 10:51 ?        00:00:00 /usr/sbin/atd -f
+root      1342     1  0 10:51 ?        00:00:00 /sbin/mdadm --monitor --pid-file /run/mdadm/monitor.pid --daemonise --scan --syslog
+root      1362     1  0 10:51 ?        00:00:00 /usr/lib/policykit-1/polkitd --no-debug
+root      1404     1  0 10:51 ?        00:00:00 /usr/sbin/irqbalance --pid=/var/run/irqbalance.pid
+root      1427     1  0 10:51 tty1     00:00:00 /sbin/agetty --noclear tty1 linux
+root      1436     1  0 10:51 ttyS0    00:00:00 /sbin/agetty --keep-baud 115200 38400 9600 ttyS0 vt220
+root      1631     1  0 10:51 ?        00:00:00 /usr/sbin/sshd -D
+root     13683     2  0 10:53 ?        00:00:00 [xfsalloc]
+root     13684     2  0 10:53 ?        00:00:00 [xfs_mru_cache]
+root     20575     2  0 10:53 ?        00:00:00 [jfsIO]
+root     20576     2  0 10:53 ?        00:00:00 [jfsCommit]
+root     20577     2  0 10:53 ?        00:00:00 [jfsCommit]
+root     20578     2  0 10:53 ?        00:00:00 [jfsSync]
+root     30609     1  0 10:54 ?        00:00:01 dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=digitalocean
+root     30619 30609  0 10:54 ?        00:00:00 docker-containerd -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libcontainerd/containerd --shim docker-containerd-shim --runtime docker-runc
+root     30907     2  0 10:59 ?        00:00:00 [kworker/1:1]
+root     30909     2  0 10:59 ?        00:00:00 [kworker/0:0]
+root     30963  1631  4 11:04 ?        00:00:00 sshd: root@notty
+root     30966     2  0 11:04 ?        00:00:00 [kworker/1:2]
+root     30968     1  0 11:04 ?        00:00:00 /lib/systemd/systemd --user
+root     30970     2  0 11:04 ?        00:00:00 [kworker/0:1]
+root     30972 30968  0 11:04 ?        00:00:00 (sd-pam)
+root     31004 30963  0 11:04 ?        00:00:00 ps -ef
+root@ird-6-0:~/.docker/machine/machines# 
+```
+```ruby
+root@ird-6-0:~/.docker/machine/machines# pwd
+/root/.docker/machine/machines
+root@ird-6-0:~/.docker/machine/machines# ls
+testhost
+root@ird-6-0:~/.docker/machine/machines# docker-machine ssh testhost -- ps -ef
+UID        PID  PPID  C STIME TTY          TIME CMD
+root         1     0  0 10:51 ?        00:00:06 /sbin/init
+root         2     0  0 10:51 ?        00:00:00 [kthreadd]
+root         3     2  0 10:51 ?        00:00:00 [ksoftirqd/0]
+root         5     2  0 10:51 ?        00:00:00 [kworker/0:0H]
+root         6     2  0 10:51 ?        00:00:00 [kworker/u4:0]
+root         7     2  0 10:51 ?        00:00:00 [rcu_sched]
+root         8     2  0 10:51 ?        00:00:00 [rcu_bh]
+root         9     2  0 10:51 ?        00:00:00 [migration/0]
+root        10     2  0 10:51 ?        00:00:00 [watchdog/0]
+root        11     2  0 10:51 ?        00:00:00 [watchdog/1]
+root        12     2  0 10:51 ?        00:00:00 [migration/1]
+root        13     2  0 10:51 ?        00:00:00 [ksoftirqd/1]
+root        14     2  0 10:51 ?        00:00:00 [kworker/1:0]
+root        15     2  0 10:51 ?        00:00:00 [kworker/1:0H]
+root        16     2  0 10:51 ?        00:00:00 [kdevtmpfs]
+root        17     2  0 10:51 ?        00:00:00 [netns]
+root        18     2  0 10:51 ?        00:00:00 [perf]
+root        19     2  0 10:51 ?        00:00:00 [khungtaskd]
+root        20     2  0 10:51 ?        00:00:00 [writeback]
+root        21     2  0 10:51 ?        00:00:00 [ksmd]
+root        22     2  0 10:51 ?        00:00:00 [khugepaged]
+root        23     2  0 10:51 ?        00:00:00 [crypto]
+root        24     2  0 10:51 ?        00:00:00 [kintegrityd]
+root        25     2  0 10:51 ?        00:00:00 [bioset]
+root        26     2  0 10:51 ?        00:00:00 [kblockd]
+root        27     2  0 10:51 ?        00:00:00 [ata_sff]
+root        28     2  0 10:51 ?        00:00:00 [md]
+root        29     2  0 10:51 ?        00:00:00 [devfreq_wq]
+root        34     2  0 10:51 ?        00:00:00 [kswapd0]
+root        35     2  0 10:51 ?        00:00:00 [vmstat]
+root        36     2  0 10:51 ?        00:00:00 [fsnotify_mark]
+root        37     2  0 10:51 ?        00:00:00 [ecryptfs-kthrea]
+root        53     2  0 10:51 ?        00:00:00 [kthrotld]
+root        54     2  0 10:51 ?        00:00:00 [acpi_thermal_pm]
+root        55     2  0 10:51 ?        00:00:00 [vballoon]
+root        56     2  0 10:51 ?        00:00:00 [bioset]
+root        57     2  0 10:51 ?        00:00:00 [bioset]
+root        58     2  0 10:51 ?        00:00:00 [bioset]
+root        59     2  0 10:51 ?        00:00:00 [bioset]
+root        60     2  0 10:51 ?        00:00:00 [bioset]
+root        61     2  0 10:51 ?        00:00:00 [bioset]
+root        62     2  0 10:51 ?        00:00:00 [bioset]
+root        63     2  0 10:51 ?        00:00:00 [bioset]
+root        64     2  0 10:51 ?        00:00:00 [bioset]
+root        65     2  0 10:51 ?        00:00:00 [scsi_eh_0]
+root        66     2  0 10:51 ?        00:00:00 [scsi_tmf_0]
+root        67     2  0 10:51 ?        00:00:00 [scsi_eh_1]
+root        68     2  0 10:51 ?        00:00:00 [scsi_tmf_1]
+root        70     2  0 10:51 ?        00:00:00 [kworker/u4:3]
+root        74     2  0 10:51 ?        00:00:00 [ipv6_addrconf]
+root        87     2  0 10:51 ?        00:00:00 [deferwq]
+root        88     2  0 10:51 ?        00:00:00 [charger_manager]
+root       126     2  0 10:51 ?        00:00:00 [scsi_eh_2]
+root       127     2  0 10:51 ?        00:00:00 [scsi_tmf_2]
+root       128     2  0 10:51 ?        00:00:00 [bioset]
+root       130     2  0 10:51 ?        00:00:00 [bioset]
+root       131     2  0 10:51 ?        00:00:00 [bioset]
+root       132     2  0 10:51 ?        00:00:00 [bioset]
+root       133     2  0 10:51 ?        00:00:00 [bioset]
+root       134     2  0 10:51 ?        00:00:00 [bioset]
+root       135     2  0 10:51 ?        00:00:00 [bioset]
+root       136     2  0 10:51 ?        00:00:00 [bioset]
+root       138     2  0 10:51 ?        00:00:00 [kpsmoused]
+root       488     2  0 10:51 ?        00:00:00 [raid5wq]
+root       518     2  0 10:51 ?        00:00:00 [bioset]
+root       538     2  0 10:51 ?        00:00:00 [jbd2/vda1-8]
+root       539     2  0 10:51 ?        00:00:00 [ext4-rsv-conver]
+root       616     2  0 10:51 ?        00:00:00 [iscsi_eh]
+root       625     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-journald
+root       631     2  0 10:51 ?        00:00:00 [kauditd]
+root       632     2  0 10:51 ?        00:00:00 [ib_addr]
+root       636     2  0 10:51 ?        00:00:00 [ib_mcast]
+root       637     2  0 10:51 ?        00:00:00 [ib_nl_sa_wq]
+root       638     2  0 10:51 ?        00:00:00 [ib_cm]
+root       639     2  0 10:51 ?        00:00:00 [iw_cm_wq]
+root       640     2  0 10:51 ?        00:00:00 [rdma_cm]
+root       667     1  0 10:51 ?        00:00:00 /sbin/lvmetad -f
+root       682     2  0 10:51 ?        00:00:00 [kworker/0:3]
+root       689     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-udevd
+systemd+   763     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-timesyncd
+root       769     2  0 10:51 ?        00:00:00 [kworker/1:1H]
+root       792     2  0 10:51 ?        00:00:00 [kvm-irqfd-clean]
+root      1163     2  0 10:51 ?        00:00:00 [kworker/0:1H]
+root      1256     1  0 10:51 ?        00:00:00 /sbin/iscsid
+root      1257     1  0 10:51 ?        00:00:00 /sbin/iscsid
+message+  1261     1  0 10:51 ?        00:00:00 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation
+root      1266     1  0 10:51 ?        00:00:00 /usr/lib/accountsservice/accounts-daemon
+root      1268     1  0 10:51 ?        00:00:00 /lib/systemd/systemd-logind
+syslog    1270     1  0 10:51 ?        00:00:00 /usr/sbin/rsyslogd -n
+root      1276     1  0 10:51 ?        00:00:00 /usr/sbin/acpid
+root      1283     1  0 10:51 ?        00:00:00 /usr/lib/snapd/snapd
+root      1290     1  0 10:51 ?        00:00:00 /usr/bin/lxcfs /var/lib/lxcfs/
+root      1294     1  0 10:51 ?        00:00:00 /usr/sbin/cron -f
+daemon    1298     1  0 10:51 ?        00:00:00 /usr/sbin/atd -f
+root      1342     1  0 10:51 ?        00:00:00 /sbin/mdadm --monitor --pid-file /run/mdadm/monitor.pid --daemonise --scan --syslog
+root      1362     1  0 10:51 ?        00:00:00 /usr/lib/policykit-1/polkitd --no-debug
+root      1404     1  0 10:51 ?        00:00:00 /usr/sbin/irqbalance --pid=/var/run/irqbalance.pid
+root      1427     1  0 10:51 tty1     00:00:00 /sbin/agetty --noclear tty1 linux
+root      1436     1  0 10:51 ttyS0    00:00:00 /sbin/agetty --keep-baud 115200 38400 9600 ttyS0 vt220
+root      1631     1  0 10:51 ?        00:00:00 /usr/sbin/sshd -D
+root     13683     2  0 10:53 ?        00:00:00 [xfsalloc]
+root     13684     2  0 10:53 ?        00:00:00 [xfs_mru_cache]
+root     20575     2  0 10:53 ?        00:00:00 [jfsIO]
+root     20576     2  0 10:53 ?        00:00:00 [jfsCommit]
+root     20577     2  0 10:53 ?        00:00:00 [jfsCommit]
+root     20578     2  0 10:53 ?        00:00:00 [jfsSync]
+root     30609     1  0 10:54 ?        00:00:01 dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=digitalocean
+root     30619 30609  0 10:54 ?        00:00:00 docker-containerd -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libcontainerd/containerd --shim docker-containerd-shim --runtime docker-runc
+root     30907     2  0 10:59 ?        00:00:00 [kworker/1:1]
+root     30909     2  0 10:59 ?        00:00:00 [kworker/0:0]
+root     30963  1631  4 11:04 ?        00:00:00 sshd: root@notty
+root     30966     2  0 11:04 ?        00:00:00 [kworker/1:2]
+root     30968     1  0 11:04 ?        00:00:00 /lib/systemd/systemd --user
+root     30970     2  0 11:04 ?        00:00:00 [kworker/0:1]
+root     30972 30968  0 11:04 ?        00:00:00 (sd-pam)
+root     31004 30963  0 11:04 ?        00:00:00 ps -ef
+root@ird-6-0:~/.docker/machine/machines# docker-machine ls
+NAME       ACTIVE   DRIVER         STATE     URL                       SWARM   DOCKER        ERRORS
+testhost   *        digitalocean   Running   tcp://45.55.81.249:2376           v17.04.0-ce   
+root@ird-6-0:~/.docker/machine/machines# docker-machine start testhost/
+Starting "testhost/"...
+Machine "testhost/" is already running.
+root@ird-6-0:~/.docker/machine/machines# docker-machine stop testhost/
+Stopping "testhost/"...
+Machine "testhost/" was stopped.
+root@ird-6-0:~/.docker/machine/machines# docker-machine start testhost
+Starting "testhost"...
+Machine "testhost" was started.
+Waiting for SSH to be available...
+Detecting the provisioner...
+Started machines may have new IP addresses. You may need to re-run the `docker-machine env` command.
+root@ird-6-0:~/.docker/machine/machines# docker-machine inspect testhost
+{
+    "ConfigVersion": 3,
+    "Driver": {
+        "IPAddress": "45.55.81.249",
+        "MachineName": "testhost",
+        "SSHUser": "root",
+        "SSHPort": 22,
+        "SSHKeyPath": "/root/.docker/machine/machines/testhost/id_rsa",
+        "StorePath": "/root/.docker/machine",
+        "SwarmMaster": false,
+        "SwarmHost": "tcp://0.0.0.0:3376",
+        "SwarmDiscovery": "",
+        "AccessToken": "576aa209c7e0bf04fbdf0085897d42fa432278a8c8a2a5efd70ef5d8ab8e0a4f",
+        "DropletID": 47090013,
+        "DropletName": "",
+        "Image": "ubuntu-16-04-x64",
+        "Region": "nyc3",
+        "SSHKeyID": 8547148,
+        "SSHKeyFingerprint": "",
+        "SSHKey": "",
+        "Size": "2gb",
+        "IPv6": false,
+        "Backups": false,
+        "PrivateNetworking": false,
+        "UserDataFile": "",
+        "Tags": ""
+    },
+    "DriverName": "digitalocean",
+    "HostOptions": {
+        "Driver": "",
+        "Memory": 0,
+        "Disk": 0,
+        "EngineOptions": {
+            "ArbitraryFlags": [],
+            "Dns": null,
+            "GraphDir": "",
+            "Env": [],
+            "Ipv6": false,
+            "InsecureRegistry": [],
+            "Labels": [],
+            "LogLevel": "",
+            "StorageDriver": "",
+            "SelinuxEnabled": false,
+            "TlsVerify": true,
+            "RegistryMirror": [],
+            "InstallURL": "https://get.docker.com"
+        },
+        "SwarmOptions": {
+            "IsSwarm": false,
+            "Address": "",
+            "Discovery": "",
+            "Agent": false,
+            "Master": false,
+            "Host": "tcp://0.0.0.0:3376",
+            "Image": "swarm:latest",
+            "Strategy": "spread",
+            "Heartbeat": 0,
+            "Overcommit": 0,
+            "ArbitraryFlags": [],
+            "ArbitraryJoinFlags": [],
+            "Env": null,
+            "IsExperimental": false
+        },
+        "AuthOptions": {
+            "CertDir": "/root/.docker/machine/certs",
+            "CaCertPath": "/root/.docker/machine/certs/ca.pem",
+            "CaPrivateKeyPath": "/root/.docker/machine/certs/ca-key.pem",
+            "CaCertRemotePath": "",
+            "ServerCertPath": "/root/.docker/machine/machines/testhost/server.pem",
+            "ServerKeyPath": "/root/.docker/machine/machines/testhost/server-key.pem",
+            "ClientKeyPath": "/root/.docker/machine/certs/key.pem",
+            "ServerCertRemotePath": "",
+            "ServerKeyRemotePath": "",
+            "ClientCertPath": "/root/.docker/machine/certs/cert.pem",
+            "ServerCertSANs": [],
+            "StorePath": "/root/.docker/machine/machines/testhost"
+        }
+    },
+    "Name": "testhost"
+}
+root@ird-6-0:~/.docker/machine/machines# docker-machine rm testhost
+About to remove testhost
+WARNING: This action will delete both local reference and remote instance.
+Are you sure? (y/n): y
+Successfully removed testhost
+root@ird-6-0:~/.docker/machine/machines# 
+```
+
 ## Url
 
 https://hub.docker.com/
