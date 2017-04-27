@@ -4473,10 +4473,189 @@ Removing intermediate container 33bd215e17cd
 Successfully built 2a7697959ab6
 root@ird-6-0:~/inventory-service# 
 
+# cree un reseau pour les 2 container
+root@ird-6-0:~/inventory-service# docker network create nodeapp
+b7005d130b33bd3ce29979c408cb02155f1c178e7a64fca95f9eb5bc965d46ea
+root@ird-6-0:~/inventory-service# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+0d8639c6e9dc        redis               "docker-entrypoint..."   14 minutes ago      Up 14 minutes       0.0.0.0:6379->6379/tcp   redisdb
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/inventory-service# docker rm -f redis
+Error response from daemon: No such container: redis
+root@ird-6-0:~/inventory-service# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+0d8639c6e9dc        redis               "docker-entrypoint..."   15 minutes ago      Up 15 minutes       0.0.0.0:6379->6379/tcp   redisdb
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/inventory-service# docker rm -f redisdb
+redisdb
+root@ird-6-0:~/inventory-service# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/inventory-service# docker run --net nodeapp inventory-service
+events.js:163
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: Redis connection to 127.0.0.1:6379 failed - connect ECONNREFUSED 127.0.0.1:6379
+    at Object.exports._errnoException (util.js:1050:11)
+    at exports._exceptionWithHostPort (util.js:1073:20)
+    at TCPConnectWrap.afterConnect [as oncomplete] (net.js:1097:14)
+root@ird-6-0:~/inventory-service# ls
+Dockerfile  inventoryService.js  node_modules
+root@ird-6-0:~/inventory-service# vi inventoryService.js 
+root@ird-6-0:~/inventory-service# docker build -t inventory-service .
+Sending build context to Docker daemon  388.6kB
+Step 1/5 : FROM node:slim
+ ---> 754e0c30495a
+Step 2/5 : COPY inventoryService.js /src/
+ ---> a71fcccccc84
+Removing intermediate container f299dc3dfad6
+Step 3/5 : WORKDIR /src
+ ---> 89f53c588248
+Removing intermediate container 5123d9a37a58
+Step 4/5 : RUN npm install redis
+ ---> Running in 6978f1cb1fe8
+npm info it worked if it ends with ok
+npm info using npm@4.2.0
+npm info using node@v7.9.0
+npm info attempt registry request try #1 at 12:44:48 PM
+npm http request GET https://registry.npmjs.org/redis
+npm http 200 https://registry.npmjs.org/redis
+npm info addNameTag [ 'redis', 'latest' ]
+npm info retry fetch attempt 1 at 12:44:49 PM
+npm info attempt registry request try #1 at 12:44:49 PM
+npm http fetch GET https://registry.npmjs.org/redis/-/redis-2.7.1.tgz
+npm http fetch 200 https://registry.npmjs.org/redis/-/redis-2.7.1.tgz
+npm info attempt registry request try #1 at 12:44:49 PM
+npm http request GET https://registry.npmjs.org/double-ended-queue
+npm info attempt registry request try #1 at 12:44:49 PM
+npm http request GET https://registry.npmjs.org/redis-commands
+npm info attempt registry request try #1 at 12:44:49 PM
+npm http request GET https://registry.npmjs.org/redis-parser
+npm http 200 https://registry.npmjs.org/double-ended-queue
+npm info addNameTag [ 'double-ended-queue', 'latest' ]
+npm info retry fetch attempt 1 at 12:44:49 PM
+npm info attempt registry request try #1 at 12:44:49 PM
+npm http fetch GET https://registry.npmjs.org/double-ended-queue/-/double-ended-queue-2.1.0-0.tgz
+npm http fetch 200 https://registry.npmjs.org/double-ended-queue/-/double-ended-queue-2.1.0-0.tgz
+npm http 200 https://registry.npmjs.org/redis-commands
+npm http 200 https://registry.npmjs.org/redis-parser
+npm info addNameTag [ 'redis-commands', 'latest' ]
+npm info addNameTag [ 'redis-parser', 'latest' ]
+npm info retry fetch attempt 1 at 12:44:49 PM
+npm info attempt registry request try #1 at 12:44:49 PM
+npm http fetch GET https://registry.npmjs.org/redis-commands/-/redis-commands-1.3.1.tgz
+npm info retry fetch attempt 1 at 12:44:49 PM
+npm info attempt registry request try #1 at 12:44:49 PM
+npm http fetch GET https://registry.npmjs.org/redis-parser/-/redis-parser-2.6.0.tgz
+npm http fetch 200 https://registry.npmjs.org/redis-commands/-/redis-commands-1.3.1.tgz
+npm http fetch 200 https://registry.npmjs.org/redis-parser/-/redis-parser-2.6.0.tgz
+npm info lifecycle double-ended-queue@2.1.0-0~preinstall: double-ended-queue@2.1.0-0
+npm info lifecycle redis-commands@1.3.1~preinstall: redis-commands@1.3.1
+npm info lifecycle redis-parser@2.6.0~preinstall: redis-parser@2.6.0
+npm info lifecycle redis@2.7.1~preinstall: redis@2.7.1
+npm info linkStuff double-ended-queue@2.1.0-0
+npm info linkStuff redis-commands@1.3.1
+npm info linkStuff redis-parser@2.6.0
+npm info linkStuff redis@2.7.1
+npm info lifecycle double-ended-queue@2.1.0-0~install: double-ended-queue@2.1.0-0
+npm info lifecycle redis-commands@1.3.1~install: redis-commands@1.3.1
+npm info lifecycle redis-parser@2.6.0~install: redis-parser@2.6.0
+npm info lifecycle redis@2.7.1~install: redis@2.7.1
+npm info lifecycle double-ended-queue@2.1.0-0~postinstall: double-ended-queue@2.1.0-0
+npm info lifecycle redis-commands@1.3.1~postinstall: redis-commands@1.3.1
+npm info lifecycle redis-parser@2.6.0~postinstall: redis-parser@2.6.0
+npm info lifecycle redis@2.7.1~postinstall: redis@2.7.1
+/src
+`-- redis@2.7.1 
+  +-- double-ended-queue@2.1.0-0 
+  +-- redis-commands@1.3.1 
+  `-- redis-parser@2.6.0 
+
+npm WARN enoent ENOENT: no such file or directory, open '/src/package.json'
+npm WARN src No description
+npm WARN src No repository field.
+npm WARN src No README data
+npm WARN src No license field.
+npm info ok 
+ ---> d11dcca10257
+Removing intermediate container 6978f1cb1fe8
+Step 5/5 : CMD nodejs inventoryService.js
+ ---> Running in 86cb515837e3
+ ---> 815296d633c1
+Removing intermediate container 86cb515837e3
+Successfully built 815296d633c1
+root@ird-6-0:~/inventory-service# 
+
+root@ird-6-0:~/inventory-service# docker run --net nodeapp inventory-service
+events.js:163
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: Redis connection to redisdb:6379 failed - getaddrinfo ENOTFOUND redisdb redisdb:6379
+    at errnoException (dns.js:28:10)
+    at GetAddrInfoReqWrap.onlookup [as oncomplete] (dns.js:73:26)
+root@ird-6-0:~/inventory-service# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/inventory-service# docker run -d -p 6379:6379 --name redisdb redis
+5f718505587a94552f5552e4b2bf6b1e28fb08e6c915835151e3c9b132de3140
+root@ird-6-0:~/inventory-service# docker rm -f redisdb
+redisdb
+root@ird-6-0:~/inventory-service# docker run -d -p 6379:6379 --name redisdb redis --net nodeapp
+db950260df03327503083cbda0f52b25b3cb7d1de3e3b239b4c2f87fb41bc043
+
+root@ird-6-0:~/inventory-service# docker run --net nodeapp inventory-service
+events.js:163
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: Redis connection to redisdb:6379 failed - getaddrinfo ENOTFOUND redisdb redisdb:6379
+    at errnoException (dns.js:28:10)
+    at GetAddrInfoReqWrap.onlookup [as oncomplete] (dns.js:73:26)
+
+root@ird-6-0:~/inventory-service# vi 
+Dockerfile           .git/                inventoryService.js  node_modules/        
+root@ird-6-0:~/inventory-service# vi inventoryService.js 
+root@ird-6-0:~/inventory-service# docker ps 
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+
+root@ird-6-0:~/inventory-service# docker container prune
+WARNING! This will remove all stopped containers.
+Are you sure you want to continue? [y/N] y
+Deleted Containers:
+e2d30c6d8dfc1857f64eb111907fed1d6e4fe624e543647504c0b212594a0a0b
+db950260df03327503083cbda0f52b25b3cb7d1de3e3b239b4c2f87fb41bc043
+08c0683ec672ac3fa5fd3d052affb04ace6ef75bbb2b786d373295339cb1340b
+8c25b55ac49b17666bf3294ec681a031f25496223873e11590308cc7bee52441
+62f969ec88d7d93d35c49e796eed185be09f732c7f59bb263a25337d0f743952
+770d03c14c8d7247b7dd20fa8387130fd8a56c2ac9c3263ed2cc4459fd3f0018
+70516e4a17b6d27e867fd2c98976dd523ad2be30ee62305e6910262429db2a15
+9d4fed96e6a06c77e6b29f8dfb0a6a36a69c146414820b6af980fc2b58a59d0f
+bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a
+579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01
+90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276
+a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20
+a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220
+
+Total reclaimed space: 65B
+root@ird-6-0:~/inventory-service# docker run -d -p 6379:6379 --net nodeapp --name redisdb redis
+a9193bad16237d34108f8b39b60114670c455967590bd028e2efaab2213b1d3e
+root@ird-6-0:~/inventory-service# docker run --net nodeapp inventory-service
+connected
+Reply: OK
+books_count = 123
+
 
 
 ```
 
+Comment automatiser avec un docker compose file?
+
+```ruby
+
+```
 ## Url
 
 https://hub.docker.com/
