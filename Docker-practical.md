@@ -1758,6 +1758,9 @@ zippe et dezippe dans le container
 chemin repertoire ou url
 - si fichier lourd, priviligier COPY
 
+
+# Managing images
+
 <a name="push-image"></a>
 ## Push image to Docker Hub `docker push`
 
@@ -1944,7 +1947,7 @@ Status: Downloaded newer image for guignon/myapplication:1.0
 root@ird-6-0:~/javahelloworld#
 ```
 
-### Managing images
+
 <a name="deleting-local-images"></a>
 ## Deleting local images `docker rmi`
 
