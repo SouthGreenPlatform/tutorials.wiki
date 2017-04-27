@@ -80,6 +80,217 @@ using a Docker client on ubuntu 16.03
 - [Creating a host `docker-machine create`](#creating-host)
 - [Listing host `docker-machine ls`](#listing-host)
 
+### Swarm
+
+```ruby
+root@ird-6-0:~# docker swarm init
+Error response from daemon: could not choose an IP address to advertise since this system has multiple addresses on interface eth0 (159.203.67.250 and 10.17.0.46) - specify one with --advertise-addr
+root@ird-6-0:~# docker swar init -h
+Flag shorthand -h has been deprecated, please use --help
+
+Usage: docker COMMAND
+
+A self-sufficient runtime for containers
+
+Options:
+      --config string      Location of client config files (default "/root/.docker")
+  -D, --debug              Enable debug mode
+      --help               Print usage
+  -H, --host list          Daemon socket(s) to connect to (default [])
+  -l, --log-level string   Set the logging level ("debug"|"info"|"warn"|"error"|"fatal") (default "info")
+      --tls                Use TLS; implied by --tlsverify
+      --tlscacert string   Trust certs signed only by this CA (default "/root/.docker/ca.pem")
+      --tlscert string     Path to TLS certificate file (default "/root/.docker/cert.pem")
+      --tlskey string      Path to TLS key file (default "/root/.docker/key.pem")
+      --tlsverify          Use TLS and verify the remote
+  -v, --version            Print version information and quit
+
+Management Commands:
+  container   Manage containers
+  image       Manage images
+  network     Manage networks
+  node        Manage Swarm nodes
+  plugin      Manage plugins
+  secret      Manage Docker secrets
+  service     Manage services
+  stack       Manage Docker stacks
+  swarm       Manage Swarm
+  system      Manage Docker
+  volume      Manage volumes
+
+Commands:
+  attach      Attach to a running container
+  build       Build an image from a Dockerfile
+  commit      Create a new image from a container's changes
+  cp          Copy files/folders between a container and the local filesystem
+  create      Create a new container
+  diff        Inspect changes to files or directories on a container's filesystem
+  events      Get real time events from the server
+  exec        Run a command in a running container
+  export      Export a container's filesystem as a tar archive
+  history     Show the history of an image
+  images      List images
+  import      Import the contents from a tarball to create a filesystem image
+  info        Display system-wide information
+  inspect     Return low-level information on Docker objects
+  kill        Kill one or more running containers
+  load        Load an image from a tar archive or STDIN
+  login       Log in to a Docker registry
+  logout      Log out from a Docker registry
+  logs        Fetch the logs of a container
+  pause       Pause all processes within one or more containers
+  port        List port mappings or a specific mapping for the container
+  ps          List containers
+  pull        Pull an image or a repository from a registry
+  push        Push an image or a repository to a registry
+  rename      Rename a container
+  restart     Restart one or more containers
+  rm          Remove one or more containers
+  rmi         Remove one or more images
+  run         Run a command in a new container
+  save        Save one or more images to a tar archive (streamed to STDOUT by default)
+  search      Search the Docker Hub for images
+  start       Start one or more stopped containers
+  stats       Display a live stream of container(s) resource usage statistics
+  stop        Stop one or more running containers
+  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
+  top         Display the running processes of a container
+  unpause     Unpause all processes within one or more containers
+  update      Update configuration of one or more containers
+  version     Show the Docker version information
+  wait        Block until one or more containers stop, then print their exit codes
+
+Run 'docker COMMAND --help' for more information on a command.
+root@ird-6-0:~# docker swarm init -h
+Flag shorthand -h has been deprecated, please use --help
+
+Usage: docker swarm init [OPTIONS]
+
+Initialize a swarm
+
+Options:
+      --advertise-addr string           Advertised address (format: <ip|interface>[:port])
+      --autolock                        Enable manager autolocking (requiring an unlock key to start a stopped manager)
+      --availability string             Availability of the node ("active"|"pause"|"drain") (default "active")
+      --cert-expiry duration            Validity period for node certificates (ns|us|ms|s|m|h) (default 2160h0m0s)
+      --dispatcher-heartbeat duration   Dispatcher heartbeat period (ns|us|ms|s|m|h) (default 5s)
+      --external-ca external-ca         Specifications of one or more certificate signing endpoints
+      --force-new-cluster               Force create a new cluster from current state
+      --help                            Print usage
+      --listen-addr node-addr           Listen address (format: <ip|interface>[:port]) (default 0.0.0.0:2377)
+      --max-snapshots uint              Number of additional Raft snapshots to retain
+      --snapshot-interval uint          Number of log entries between Raft snapshots (default 10000)
+      --task-history-limit int          Task history retention limit (default 5)
+root@ird-6-0:~# docker swarm init --advertise-addr 159.203.67.250
+Swarm initialized: current node (4xu1niz6wea3cwzpdlhc0n1x3) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join \
+    --token SWMTKN-1-66z98vcwsxo48u2jm1d4fuxm59ygi0mszmvfkl704e49sq4cpp-dcxsx140imu7xcf7z2lyddf2i \
+    159.203.67.250:2377
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+
+root@ird-6-0:~# docker info
+Containers: 3
+ Running: 2
+ Paused: 0
+ Stopped: 1
+Images: 82
+Server Version: 17.04.0-ce
+Storage Driver: aufs
+ Root Dir: /var/lib/docker/aufs
+ Backing Filesystem: extfs
+ Dirs: 112
+ Dirperm1 Supported: true
+Logging Driver: json-file
+Cgroup Driver: cgroupfs
+Plugins:
+ Volume: local
+ Network: bridge host macvlan null overlay
+Swarm: active
+ NodeID: 4xu1niz6wea3cwzpdlhc0n1x3
+ Is Manager: true
+ ClusterID: yz9e03gue5xfbwx3f1bv4edxs
+ Managers: 1
+ Nodes: 1
+ Orchestration:
+  Task History Retention Limit: 5
+ Raft:
+  Snapshot Interval: 10000
+  Number of Old Snapshots to Retain: 0
+  Heartbeat Tick: 1
+  Election Tick: 3
+ Dispatcher:
+  Heartbeat Period: 5 seconds
+ CA Configuration:
+  Expiry Duration: 3 months
+ Node Address: 159.203.67.250
+ Manager Addresses:
+  159.203.67.250:2377
+Runtimes: runc
+Default Runtime: runc
+Init Binary:
+containerd version: 422e31ce907fd9c3833a38d7b8fdd023e5a76e73
+runc version: 9c2d8d184e5da67c95d601382adf14862e4f2228
+init version: 949e6fa
+Security Options:
+ apparmor
+ seccomp
+  Profile: default
+Kernel Version: 4.4.0-72-generic
+Operating System: Ubuntu 16.04.2 LTS
+OSType: linux
+Architecture: x86_64
+CPUs: 2
+Total Memory: 1.953GiB
+Name: ird-6-0
+ID: Z4F7:T7MO:NF6E:VOG3:KJ5L:QVRC:QNLG:IVAL:E3XK:B2OL:LLRX:2XII
+Docker Root Dir: /var/lib/docker
+Debug Mode (client): false
+Debug Mode (server): false
+Username: 18092004
+Registry: https://index.docker.io/v1/
+Labels:
+ provider=digitalocean
+Experimental: false
+Insecure Registries:
+ 127.0.0.0/8
+Live Restore Enabled: false
+
+WARNING: No swap limit support
+
+root@ird-6-0:~#
+
+WARNING: No swap limit support
+root@ird-6-0:~# docker node ls
+ID                           HOSTNAME  STATUS  AVAILABILITY  MANAGER STATUS
+4xu1niz6wea3cwzpdlhc0n1x3 *  ird-6-0   Ready   Active        Leader
+
+#add node1
+ docker swarm join     --token SWMTKN-1-66z98vcwsxo48u2jm1d4fuxm59ygi0mszmvfkl704e49sq4cpp-dcxsx140imu7xcf7z2lyddf2i     159.203.67.250:2377
+This node joined a swarm as a worker.
+
+root@ird-6-0:~# docker swarm join-token worker
+To add a worker to this swarm, run the following command:
+
+    docker swarm join \
+    --token SWMTKN-1-66z98vcwsxo48u2jm1d4fuxm59ygi0mszmvfkl704e49sq4cpp-dcxsx140imu7xcf7z2lyddf2i \
+    159.203.67.250:2377
+
+root@ird-6-0:~#
+
+root@ird-6-1:~#
+
+#node0
+root@ird-6-0:~# docker node ls
+ID                           HOSTNAME  STATUS  AVAILABILITY  MANAGER STATUS
+3b489jzzdc9shihz37g1buz41    ird-6-1   Ready   Active
+4xu1niz6wea3cwzpdlhc0n1x3 *  ird-6-0   Ready   Active        Leader
+veyc81zqcl039t07yoau6xdzp    ird-6-2   Ready   Active
+root@ird-6-0:~#
+```
 
 <!-- /TOC -->
 
