@@ -3477,6 +3477,181 @@ root@ird-6-0:~# systemctl daemon-reload
 root@ird-6-0:~# sudo service docker start
 root@ird-6-0:~# journalctl -u docker.service                    
 ```
+
+# Cdertificates
+
+```ruby
+root@ird-6-0:~# sudo service docker start
+root@ird-6-0:~# docker login 
+Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
+Username (18092004): 
+Password: 
+Login Succeeded
+root@ird-6-0:~# docker pull ubuntu:latest
+latest: Pulling from library/ubuntu
+Digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028
+Status: Image is up to date for ubuntu:latest
+root@ird-6-0:~# docker images 
+REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
+myimage                   latest              6ad0afd0e636        19 hours ago        259MB
+tranchant/myimage         10.1                6ad0afd0e636        19 hours ago        259MB
+test                      1.0                 dc66e7a6ac88        22 hours ago        188MB
+18092004/javahelloworld   1.1                 a6121ec6a6c4        23 hours ago        584MB
+18092004/javahelloworld   1.0                 91473d3b8a90        24 hours ago        584MB
+tranchant/mynewjava       1.0                 91473d3b8a90        24 hours ago        584MB
+<none>                    <none>              0b4cf47b7c50        24 hours ago        584MB
+<none>                    <none>              3d7b25481bda        24 hours ago        584MB
+<none>                    <none>              bf1fe4d91e25        24 hours ago        584MB
+<none>                    <none>              73facd5d728a        24 hours ago        584MB
+tranchant/mynewimage      1.0                 1cb383192409        25 hours ago        259MB
+<none>                    <none>              29d150b1bfed        25 hours ago        259MB
+<none>                    <none>              227336e84e7a        25 hours ago        259MB
+<none>                    <none>              5e3ec5deaf88        42 hours ago        260MB
+<none>                    <none>              d02c8732fe4c        42 hours ago        260MB
+tranchant/myimage         1.1                 2bb7abf1ab43        43 hours ago        259MB
+18092004/myimage          1.0                 06bf6c7e7ce0        43 hours ago        259MB
+tranchant/myimage         1.0                 06bf6c7e7ce0        43 hours ago        259MB
+tomcat                    latest              1f6eab5f63d3        2 days ago          367MB
+ubuntu                    latest              f7b3f317ec73        2 days ago          117MB
+ubuntu                    14.04               302fa07d8117        2 weeks ago         188MB
+centos                    7                   a8493f5f50ff        2 weeks ago         192MB
+nginx                     latest              5766334bdaa0        2 weeks ago         183MB
+busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
+java                      7                   5dc48a6b75af        3 months ago        584MB
+trainingteam/nginx        latest              7a1b7351fc6b        7 months ago        183MB
+root@ird-6-0:~# docker tag ubuntu:latest 18092004/trustedubuntu:latest
+root@ird-6-0:~# docker images
+REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
+myimage                   latest              6ad0afd0e636        19 hours ago        259MB
+tranchant/myimage         10.1                6ad0afd0e636        19 hours ago        259MB
+test                      1.0                 dc66e7a6ac88        22 hours ago        188MB
+18092004/javahelloworld   1.1                 a6121ec6a6c4        23 hours ago        584MB
+18092004/javahelloworld   1.0                 91473d3b8a90        24 hours ago        584MB
+tranchant/mynewjava       1.0                 91473d3b8a90        24 hours ago        584MB
+<none>                    <none>              0b4cf47b7c50        24 hours ago        584MB
+<none>                    <none>              3d7b25481bda        24 hours ago        584MB
+<none>                    <none>              bf1fe4d91e25        24 hours ago        584MB
+<none>                    <none>              73facd5d728a        24 hours ago        584MB
+tranchant/mynewimage      1.0                 1cb383192409        25 hours ago        259MB
+<none>                    <none>              29d150b1bfed        25 hours ago        259MB
+<none>                    <none>              227336e84e7a        25 hours ago        259MB
+<none>                    <none>              5e3ec5deaf88        42 hours ago        260MB
+<none>                    <none>              d02c8732fe4c        42 hours ago        260MB
+tranchant/myimage         1.1                 2bb7abf1ab43        43 hours ago        259MB
+18092004/myimage          1.0                 06bf6c7e7ce0        43 hours ago        259MB
+tranchant/myimage         1.0                 06bf6c7e7ce0        43 hours ago        259MB
+tomcat                    latest              1f6eab5f63d3        2 days ago          367MB
+18092004/trustedubuntu    latest              f7b3f317ec73        2 days ago          117MB
+ubuntu                    latest              f7b3f317ec73        2 days ago          117MB
+ubuntu                    14.04               302fa07d8117        2 weeks ago         188MB
+centos                    7                   a8493f5f50ff        2 weeks ago         192MB
+nginx                     latest              5766334bdaa0        2 weeks ago         183MB
+busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
+java                      7                   5dc48a6b75af        3 months ago        584MB
+trainingteam/nginx        latest              7a1b7351fc6b        7 months ago        183MB
+root@ird-6-0:~# docker push 18092004/trustedubuntu:latest 
+The push refers to a repository [docker.io/18092004/trustedubuntu]
+73e5d2de6e3e: Mounted from library/ubuntu 
+08f405d988e4: Mounted from library/ubuntu 
+511ddc11cf68: Mounted from library/ubuntu 
+a1a54d352248: Mounted from library/ubuntu 
+9d3227c1793b: Mounted from library/ubuntu 
+latest: digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028 size: 1357
+
+root@ird-6-0:~# export DOCKER_CONTENT_TRUST=1
+root@ird-6-0:~# docker run -it 18092004/trustedubuntu:latest 
+docker: Error: remote trust data does not exist for docker.io/18092004/trustedubuntu: notary.docker.io does not have trust data for docker.io/18092004/trustedubuntu.
+See 'docker run --help'.
+root@ird-6-0:~# 
+
+retag avec certifcat + push
+root@ird-6-0:~# docker tag 18092004/trustedubuntu:latest 18092004/trustedubuntu:1.0
+root@ird-6-0:~# docker images 
+REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
+myimage                   latest              6ad0afd0e636        19 hours ago        259MB
+tranchant/myimage         10.1                6ad0afd0e636        19 hours ago        259MB
+test                      1.0                 dc66e7a6ac88        22 hours ago        188MB
+18092004/javahelloworld   1.1                 a6121ec6a6c4        23 hours ago        584MB
+tranchant/mynewjava       1.0                 91473d3b8a90        24 hours ago        584MB
+18092004/javahelloworld   1.0                 91473d3b8a90        24 hours ago        584MB
+<none>                    <none>              0b4cf47b7c50        24 hours ago        584MB
+<none>                    <none>              3d7b25481bda        24 hours ago        584MB
+<none>                    <none>              bf1fe4d91e25        24 hours ago        584MB
+<none>                    <none>              73facd5d728a        24 hours ago        584MB
+tranchant/mynewimage      1.0                 1cb383192409        25 hours ago        259MB
+<none>                    <none>              29d150b1bfed        25 hours ago        259MB
+<none>                    <none>              227336e84e7a        25 hours ago        259MB
+<none>                    <none>              5e3ec5deaf88        42 hours ago        260MB
+<none>                    <none>              d02c8732fe4c        42 hours ago        260MB
+tranchant/myimage         1.1                 2bb7abf1ab43        43 hours ago        259MB
+18092004/myimage          1.0                 06bf6c7e7ce0        43 hours ago        259MB
+tranchant/myimage         1.0                 06bf6c7e7ce0        43 hours ago        259MB
+tomcat                    latest              1f6eab5f63d3        2 days ago          367MB
+ubuntu                    latest              f7b3f317ec73        2 days ago          117MB
+18092004/trustedubuntu    1.0                 f7b3f317ec73        2 days ago          117MB
+18092004/trustedubuntu    latest              f7b3f317ec73        2 days ago          117MB
+ubuntu                    14.04               302fa07d8117        2 weeks ago         188MB
+centos                    7                   a8493f5f50ff        2 weeks ago         192MB
+nginx                     latest              5766334bdaa0        2 weeks ago         183MB
+busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
+java                      7                   5dc48a6b75af        3 months ago        584MB
+trainingteam/nginx        latest              7a1b7351fc6b        7 months ago        183MB
+root@ird-6-0:~# docker push 18092004/trustedubuntu:1.0 
+The push refers to a repository [docker.io/18092004/trustedubuntu]
+73e5d2de6e3e: Layer already exists 
+08f405d988e4: Layer already exists 
+511ddc11cf68: Layer already exists 
+a1a54d352248: Layer already exists 
+9d3227c1793b: Layer already exists 
+1.0: digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028 size: 1357
+Signing and pushing trust metadata
+You are about to create a new root signing key passphrase. This passphrase
+will be used to protect the most sensitive key in your signing system. Please
+choose a long, complex passphrase and be careful to keep the password and the
+key file itself secure and backed up. It is highly recommended that you use a
+password manager to generate the passphrase and keep it safe. There will be no
+way to recover this key. You can find the key in your config directory.
+Enter passphrase for new root key with ID 6e95bc8: 
+Repeat passphrase for new root key with ID 6e95bc8: 
+Enter passphrase for new repository key with ID de2d8d8 (docker.io/18092004/trustedubuntu): 
+Repeat passphrase for new repository key with ID de2d8d8 (docker.io/18092004/trustedubuntu): 
+Finished initializing "docker.io/18092004/trustedubuntu"
+Successfully signed "docker.io/18092004/trustedubuntu":1.0
+root@ird-6-0:~# cd .
+./       ../      .cache/  .docker/ .ssh/    
+root@ird-6-0:~# cd .docker/trust/private/root_keys/
+root@ird-6-0:~/.docker/trust/private/root_keys# ls
+6e95bc83a249dd32e0b453e7816cfa7d515ca4d8af3b8da56023a53c8d3040b1.key
+root@ird-6-0:~/.docker/trust/private/root_keys# cat 6e95bc83a249dd32e0b453e7816cfa7d515ca4d8af3b8da56023a53c8d3040b1.key 
+-----BEGIN EC PRIVATE KEY-----
+Proc-Type: 4,ENCRYPTED
+DEK-Info: AES-256-CBC,3a43d16cfc999b6a9fc201f30f6c030b
+role: root
+
+jdLCzVGMq3isRsbUJk5KhMT6nuJ6GlmndV4mvn4lPKWDS0jA2cFVLG9tUErUdWLN
+Av24rJAH/SW5x+inYRrgc4yXUIDxDXt1kJiqJ0KA+11a7ue6LIXeyrnIbAGSqSqh
+AoTTqmBrzR3AB3zunlTJJTWxbmYnJ0aohQAw4PL4Eyc=
+-----END EC PRIVATE KEY-----
+root@ird-6-0:~/.docker/trust/private/root_keys# cd 
+
+#certicat image
+root@ird-6-0:~/.docker/trust/private/tuf_keys/docker.io/18092004/trustedubuntu# readlink -f de2d8d8fab22f079c326d6db512ac7faaadbecdae984573b5436cdb8c3270534.key 
+/root/.docker/trust/private/tuf_keys/docker.io/18092004/trustedubuntu/de2d8d8fab22f079c326d6db512ac7faaadbecdae984573b5436cdb8c3270534.key
+root@ird-6-0:~/.docker/trust/private/tuf_keys/docker.io/18092004/trustedubuntu# 
+
+#certificat
+root@ird-6-0:~# docker run -it 18092004/trustedubuntu:latest 
+docker: No trust data for latest.
+See 'docker run --help'.
+root@ird-6-0:~# docker run -it 18092004/trustedubuntu:1.0 
+root@70516e4a17b6:/# exit
+exit
+root@ird-6-0:~# docker run -it ubuntu:latest 
+root@770d03c14c8d:/# exit
+exit
+
+
+```
 ## Url
 
 https://hub.docker.com/
