@@ -5482,6 +5482,22 @@ Name   Command   State   Ports
 root@ird-6-0:~/orchestration-workshop/dockercoins# 
 ...
 
+# Promote some nodes
+root@ird-6-0:~# docker node promote ird-6-1
+Node ird-6-1 promoted to a manager in the swarm.
+root@ird-6-0:~# docker node ls
+ID                           HOSTNAME  STATUS  AVAILABILITY  MANAGER STATUS
+3b489jzzdc9shihz37g1buz41    ird-6-1   Ready   Active        Reachable
+4xu1niz6wea3cwzpdlhc0n1x3 *  ird-6-0   Ready   Active        Leader
+veyc81zqcl039t07yoau6xdzp    ird-6-2   Ready   Active        
+root@ird-6-0:~# docker node promote ird-6-2
+Node ird-6-2 promoted to a manager in the swarm.
+root@ird-6-0:~# docker node ls
+ID                           HOSTNAME  STATUS  AVAILABILITY  MANAGER STATUS
+3b489jzzdc9shihz37g1buz41    ird-6-1   Ready   Active        Reachable
+4xu1niz6wea3cwzpdlhc0n1x3 *  ird-6-0   Ready   Active        Leader
+veyc81zqcl039t07yoau6xdzp    ird-6-2   Ready   Active        Reachable
+root@ird-6-0:~# 
 
 ```
 
