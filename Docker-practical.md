@@ -70,7 +70,7 @@ using a Docker client on ubuntu 16.03
 - [Listing volumes `docker volume ls`](#listing-volume)
 - [Mounting volumes `docker run -v`](#mounting-volume)
 - [Inspecting the mapped volume `docker inspect volume-name`](#inspecting-volume)
-- [Deleting volumes](#deleting-volumes)
+- [Deleting volumes `docker volume rm <volume_name> or `docker rm -v <container_id>`](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
 
@@ -2300,10 +2300,11 @@ root@ird-6-0:~/javahelloworld# docker inspect 5b67d22a81b2
 root@ird-6-0:~/javahelloworld# ls /var/lib/docker/volumes/test1/_data
 test.txt
 
-
 root@ird-6-0:~/javahelloworld# cd /var/lib/docker/volumes/test1/_data
+
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# ls
 test.txt
+
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# touch test2.txt
 
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# docker ps 
@@ -2320,12 +2321,10 @@ root@5b67d22a81b2:/#
 ```
 
 <a name="deleting-volumes"></a>
-#### Deleting volumes
+#### Deleting volumes `docker volume rm <volume_name> or `docker rm -v <container_id>`
 
-Delete the volume called test1
-docker volume rm test1
-Delete a container and remove it’s associated volumes
-docker rm -v <container ID>
+* Delete the volume called test1 `docker volume rm test1`
+* Delete a container and remove it’s associated volumes `docker rm -v <container ID>`
 
 ```ruby
 root@ird-6-0:~# docker rm -f 5b67d22a81b2
