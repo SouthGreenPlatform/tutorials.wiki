@@ -4651,11 +4651,487 @@ books_count = 123
 
 ```
 
-Comment automatiser avec un docker compose file?
+# Comment automatiser avec un docker compose file?
 
+## installation docker
 ```ruby
 
+# installation docker-compose https://github.com/docker/compose/releases
+curl -L https://github.com/docker/compose/releases/download/1.13.0-rc1/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+chmod +x /usr/local/bin/docker-compose
+
+# test installation
+root@ird-6-0:~# docker-compose 
+Define and run multi-container applications with Docker.
+
+Usage:
+  docker-compose [-f <arg>...] [options] [COMMAND] [ARGS...]
+  docker-compose -h|--help
+
+Options:
+  -f, --file FILE             Specify an alternate compose file (default: docker-compose.yml)
+  -p, --project-name NAME     Specify an alternate project name (default: directory name)
+  --verbose                   Show more output
+  -v, --version               Print version and exit
+  -H, --host HOST             Daemon socket to connect to
+
+  --tls                       Use TLS; implied by --tlsverify
+  --tlscacert CA_PATH         Trust certs signed only by this CA
+  --tlscert CLIENT_CERT_PATH  Path to TLS certificate file
+  --tlskey TLS_KEY_PATH       Path to TLS key file
+  --tlsverify                 Use TLS and verify the remote
+  --skip-hostname-check       Don't check the daemon's hostname against the name specified
+                              in the client certificate (for example if your docker host
+                              is an IP address)
+  --project-directory PATH    Specify an alternate working directory
+                              (default: the path of the compose file)
+
+Commands:
+  build              Build or rebuild services
+  bundle             Generate a Docker bundle from the Compose file
+  config             Validate and view the compose file
+  create             Create services
+  down               Stop and remove containers, networks, images, and volumes
+  events             Receive real time events from containers
+  exec               Execute a command in a running container
+  help               Get help on a command
+  images             List images
+  kill               Kill containers
+  logs               View output from containers
+  pause              Pause services
+  port               Print the public port for a port binding
+  ps                 List containers
+  pull               Pull service images
+  push               Push service images
+  restart            Restart services
+  rm                 Remove stopped containers
+  run                Run a one-off command
+  scale              Set number of containers for a service
+  start              Start services
+  stop               Stop services
+  top                Display the running processes
+  unpause            Unpause services
+  up                 Create and start containers
+  version            Show the Docker-Compose version information
+root@ird-6-0:~# 
+
+
 ```
+
+## Fichier docker-compose
+
+```ruby
+# dockercoins
+root@ird-6-0:~# git clone \ https://github.com/docker-training/orchestration-workshop
+Cloning into 'orchestration-workshop'...
+fatal: I don't handle protocol ' https'
+root@ird-6-0:~# git clone https://github.com/docker-training/orchestration-workshop
+Cloning into 'orchestration-workshop'...
+remote: Counting objects: 1746, done.
+remote: Total 1746 (delta 0), reused 0 (delta 0), pack-reused 1746
+Receiving objects: 100% (1746/1746), 8.57 MiB | 0 bytes/s, done.
+Resolving deltas: 100% (985/985), done.
+Checking connectivity... done.
+root@ird-6-0:~# cd orchestration-workshop/dockercoins/
+root@ird-6-0:~/orchestration-workshop/dockercoins# vi docker-compose.yml
+
+root@ird-6-0:~/orchestration-workshop/dockercoins# vi docker-compose.yml
+root@ird-6-0:~/orchestration-workshop/dockercoins# ls
+docker-compose.yml  docker-compose.yml-images  docker-compose.yml-logging  hasher  rng  webui  worker
+root@ird-6-0:~/orchestration-workshop/dockercoins# ls webui/
+Dockerfile  files  webui.js
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose up
+Creating network "dockercoins_default" with the default driver
+Building worker
+Step 1/5 : FROM python:alpine
+alpine: Pulling from library/python
+709515475419: Pull complete
+7f8ede2d2484: Pull complete
+bb42fdb18f87: Pull complete
+2fd3ea69d47d: Pull complete
+Digest: sha256:e07365eb9209e8f1820dbb634e5ad822d0072e8216065baf8b6e1b5763a46c6a
+Status: Downloaded newer image for python:alpine
+ ---> 02dcd3de5240
+Step 2/5 : RUN pip install redis
+ ---> Running in 7a542fa92ad1
+Collecting redis
+  Downloading redis-2.10.5-py2.py3-none-any.whl (60kB)
+Installing collected packages: redis
+Successfully installed redis-2.10.5
+ ---> da689afe436c
+Removing intermediate container 7a542fa92ad1
+Step 3/5 : RUN pip install requests
+ ---> Running in 155f1ce2afd6
+Collecting requests
+  Downloading requests-2.13.0-py2.py3-none-any.whl (584kB)
+Installing collected packages: requests
+Successfully installed requests-2.13.0
+ ---> 94c00bd8c635
+Removing intermediate container 155f1ce2afd6
+Step 4/5 : COPY worker.py /
+ ---> 33a46fb644ee
+Removing intermediate container 4efda7326911
+Step 5/5 : CMD python worker.py
+ ---> Running in 9bca242b5f6a
+ ---> 8f659dafe3dd
+Removing intermediate container 9bca242b5f6a
+Successfully built 8f659dafe3dd
+WARNING: Image for service worker was built because it did not already exist. To rebuild this image you must use `docker-compose build` or `docker-compose up --build`.
+Building hasher
+Step 1/7 : FROM ruby:alpine
+alpine: Pulling from library/ruby
+709515475419: Already exists
+7fb3cefb04d0: Pull complete
+90b9c8a10de7: Pull complete
+6b7eca1d4c36: Pull complete
+34fa769a4a3d: Pull complete
+Digest: sha256:a4b2dbffabfafdbf6aac2bed261c64b3fc242bf4ea3f3c7930bc141394b04425
+Status: Downloaded newer image for ruby:alpine
+ ---> 5eadd5d1419a
+Step 2/7 : RUN apk add --update build-base
+ ---> Running in b25c81c67875
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.4/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.4/community/x86_64/APKINDEX.tar.gz
+(1/17) Installing binutils-libs (2.26-r1)
+(2/17) Installing binutils (2.26-r1)
+(3/17) Installing gmp (6.1.0-r0)
+(4/17) Installing isl (0.14.1-r0)
+(5/17) Installing libgomp (5.3.0-r0)
+(6/17) Installing libatomic (5.3.0-r0)
+(7/17) Installing libgcc (5.3.0-r0)
+(8/17) Installing mpfr3 (3.1.2-r0)
+(9/17) Installing mpc1 (1.0.3-r0)
+(10/17) Installing libstdc++ (5.3.0-r0)
+(11/17) Installing gcc (5.3.0-r0)
+(12/17) Installing make (4.1-r1)
+(13/17) Installing musl-dev (1.1.14-r14)
+(14/17) Installing libc-dev (0.7-r0)
+(15/17) Installing fortify-headers (0.8-r0)
+(16/17) Installing g++ (5.3.0-r0)
+(17/17) Installing build-base (0.4-r1)
+Executing busybox-1.24.2-r13.trigger
+OK: 173 MiB in 46 packages
+ ---> 9be58770e7bc
+Removing intermediate container b25c81c67875
+Step 3/7 : RUN gem install sinatra
+ ---> Running in fcb55b10210a
+Successfully installed rack-1.6.5
+Successfully installed tilt-2.0.7
+Successfully installed rack-protection-1.5.3
+Successfully installed sinatra-1.4.8
+4 gems installed
+ ---> 43122e414a51
+Removing intermediate container fcb55b10210a
+Step 4/7 : RUN gem install thin
+ ---> Running in 8a3fa1c13718
+Building native extensions.  This could take a while...
+Successfully installed eventmachine-1.2.3
+Successfully installed daemons-1.2.4
+Building native extensions.  This could take a while...
+Successfully installed thin-1.7.0
+3 gems installed
+ ---> 483895eeabc2
+Removing intermediate container 8a3fa1c13718
+Step 5/7 : ADD hasher.rb /
+ ---> b136b624da2a
+Removing intermediate container 0a2b2da0ebc8
+Step 6/7 : CMD ruby hasher.rb
+ ---> Running in 9ebdf29452d5
+ ---> 21dc7927f3c2
+Removing intermediate container 9ebdf29452d5
+Step 7/7 : EXPOSE 80
+Step 7/7 : EXPOSE 80
+ ---> Running in d381fa314d6d
+ ---> 96fe8c4598c4
+Removing intermediate container d381fa314d6d
+Successfully built 96fe8c4598c4
+WARNING: Image for service webui was built because it did not already exist. To rebuild this image you must use `docker-compose build` or `docker-compose up --build`.
+Creating dockercoins_hasher_1 ... 
+Creating dockercoins_redis_1 ... 
+Creating dockercoins_webui_1 ... 
+Creating dockercoins_rng_1 ... 
+Creating dockercoins_worker_1 ... 
+Creating dockercoins_redis_1
+Creating dockercoins_hasher_1
+Creating dockercoins_webui_1
+Creating dockercoins_rng_1 ... done
+Creating dockercoins_worker_1 ... done
+Attaching to dockercoins_hasher_1, dockercoins_redis_1, dockercoins_rng_1, dockercoins_webui_1, dockercoins_worker_1
+hasher_1  | /usr/local/bundle/gems/thin-1.7.0/lib/thin/server.rb:107: warning: constant ::Fixnum is deprecated
+hasher_1  | == Sinatra (v1.4.8) has taken the stage on 80 for development with backup from Thin
+redis_1   | 1:C 27 Apr 13:04:37.808 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+
+
+
+#mode detaché
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose up -d
+Starting dockercoins_hasher_1 ... 
+Starting dockercoins_worker_1 ... 
+Starting dockercoins_redis_1 ... 
+Starting dockercoins_hasher_1
+Starting dockercoins_worker_1
+Starting dockercoins_rng_1 ... 
+Starting dockercoins_redis_1
+Starting dockercoins_webui_1 ... 
+Starting dockercoins_webui_1
+Starting dockercoins_webui_1 ... done
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker ps
+CONTAINER ID        IMAGE                COMMAND                  CREATED             STATUS              PORTS                    NAMES
+8b284f146c95        dockercoins_rng      "python rng.py"          2 minutes ago       Up 6 seconds        0.0.0.0:8001->80/tcp     dockercoins_rng_1
+0c824915c99a        dockercoins_worker   "python worker.py"       2 minutes ago       Up 7 seconds                                 dockercoins_worker_1
+f241d93dfcd9        redis                "docker-entrypoint..."   2 minutes ago       Up 7 seconds        6379/tcp                 dockercoins_redis_1
+37cd8025e1a5        dockercoins_webui    "node webui.js"          2 minutes ago       Up 6 seconds        0.0.0.0:8000->80/tcp     dockercoins_webui_1
+345fb54677a5        dockercoins_hasher   "ruby hasher.rb"         2 minutes ago       Up 7 seconds        0.0.0.0:8002->80/tcp     dockercoins_hasher_1
+a9193bad1623        redis                "docker-entrypoint..."   16 minutes ago      Up 16 minutes       0.0.0.0:6379->6379/tcp   redisdb
+2a5da67f7935        registry:2.5         "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+        Name                      Command               State          Ports         
+------------------------------------------------------------------------------------
+dockercoins_hasher_1   ruby hasher.rb                   Up      0.0.0.0:8002->80/tcp 
+dockercoins_redis_1    docker-entrypoint.sh redis ...   Up      6379/tcp             
+dockercoins_rng_1      python rng.py                    Up      0.0.0.0:8001->80/tcp 
+dockercoins_webui_1    node webui.js                    Up      0.0.0.0:8000->80/tcp 
+dockercoins_worker_1   python worker.py                 Up                           
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+        Name                      Command               State          Ports         
+------------------------------------------------------------------------------------
+dockercoins_hasher_1   ruby hasher.rb                   Up      0.0.0.0:8002->80/tcp 
+dockercoins_redis_1    docker-entrypoint.sh redis ...   Up      6379/tcp             
+dockercoins_rng_1      python rng.py                    Up      0.0.0.0:8001->80/tcp 
+dockercoins_webui_1    node webui.js                    Up      0.0.0.0:8000->80/tcp 
+dockercoins_worker_1   python worker.py                 Up                           
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+
+
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose up -d
+Starting dockercoins_hasher_1 ... 
+Starting dockercoins_worker_1 ... 
+Starting dockercoins_redis_1 ... 
+Starting dockercoins_hasher_1
+Starting dockercoins_worker_1
+Starting dockercoins_rng_1 ... 
+Starting dockercoins_redis_1
+Starting dockercoins_webui_1 ... 
+Starting dockercoins_webui_1
+Starting dockercoins_webui_1 ... done
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker ps
+CONTAINER ID        IMAGE                COMMAND                  CREATED             STATUS              PORTS                    NAMES
+8b284f146c95        dockercoins_rng      "python rng.py"          2 minutes ago       Up 6 seconds        0.0.0.0:8001->80/tcp     dockercoins_rng_1
+0c824915c99a        dockercoins_worker   "python worker.py"       2 minutes ago       Up 7 seconds                                 dockercoins_worker_1
+f241d93dfcd9        redis                "docker-entrypoint..."   2 minutes ago       Up 7 seconds        6379/tcp                 dockercoins_redis_1
+37cd8025e1a5        dockercoins_webui    "node webui.js"          2 minutes ago       Up 6 seconds        0.0.0.0:8000->80/tcp     dockercoins_webui_1
+345fb54677a5        dockercoins_hasher   "ruby hasher.rb"         2 minutes ago       Up 7 seconds        0.0.0.0:8002->80/tcp     dockercoins_hasher_1
+a9193bad1623        redis                "docker-entrypoint..."   16 minutes ago      Up 16 minutes       0.0.0.0:6379->6379/tcp   redisdb
+2a5da67f7935        registry:2.5         "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+        Name                      Command               State          Ports         
+------------------------------------------------------------------------------------
+dockercoins_hasher_1   ruby hasher.rb                   Up      0.0.0.0:8002->80/tcp 
+dockercoins_redis_1    docker-entrypoint.sh redis ...   Up      6379/tcp             
+dockercoins_rng_1      python rng.py                    Up      0.0.0.0:8001->80/tcp 
+dockercoins_webui_1    node webui.js                    Up      0.0.0.0:8000->80/tcp 
+dockercoins_worker_1   python worker.py                 Up                           
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+        Name                      Command               State          Ports         
+------------------------------------------------------------------------------------
+dockercoins_hasher_1   ruby hasher.rb                   Up      0.0.0.0:8002->80/tcp 
+dockercoins_redis_1    docker-entrypoint.sh redis ...   Up      6379/tcp             
+dockercoins_rng_1      python rng.py                    Up      0.0.0.0:8001->80/tcp 
+dockercoins_webui_1    node webui.js                    Up      0.0.0.0:8000->80/tcp 
+dockercoins_worker_1   python worker.py                 Up                           
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker ps
+CONTAINER ID        IMAGE                COMMAND                  CREATED             STATUS              PORTS                    NAMES
+8b284f146c95        dockercoins_rng      "python rng.py"          5 minutes ago       Up 3 minutes        0.0.0.0:8001->80/tcp     dockercoins_rng_1
+0c824915c99a        dockercoins_worker   "python worker.py"       5 minutes ago       Up 3 minutes                                 dockercoins_worker_1
+f241d93dfcd9        redis                "docker-entrypoint..."   5 minutes ago       Up 3 minutes        6379/tcp                 dockercoins_redis_1
+37cd8025e1a5        dockercoins_webui    "node webui.js"          5 minutes ago       Up 3 minutes        0.0.0.0:8000->80/tcp     dockercoins_webui_1
+345fb54677a5        dockercoins_hasher   "ruby hasher.rb"         5 minutes ago       Up 3 minutes        0.0.0.0:8002->80/tcp     dockercoins_hasher_1
+a9193bad1623        redis                "docker-entrypoint..."   20 minutes ago      Up 19 minutes       0.0.0.0:6379->6379/tcp   redisdb
+2a5da67f7935        registry:2.5         "/entrypoint.sh /e..."   3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+        Name                      Command               State          Ports         
+------------------------------------------------------------------------------------
+dockercoins_hasher_1   ruby hasher.rb                   Up      0.0.0.0:8002->80/tcp 
+dockercoins_redis_1    docker-entrypoint.sh redis ...   Up      6379/tcp             
+dockercoins_rng_1      python rng.py                    Up      0.0.0.0:8001->80/tcp 
+dockercoins_webui_1    node webui.js                    Up      0.0.0.0:8000->80/tcp 
+dockercoins_worker_1   python worker.py                 Up                           
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose logs
+Attaching to dockercoins_rng_1, dockercoins_worker_1, dockercoins_redis_1, dockercoins_webui_1, dockercoins_hasher_1
+rng_1     |  * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
+rng_1     | 172.20.0.3 - - [27/Apr/2017 13:04:49] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.3 - - [27/Apr/2017 13:04:49] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.3 - - [27/Apr/2017 13:04:50] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.3 - - [27/Apr/2017 13:04:50] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.3 - - [27/Apr/2017 13:04:50] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.3 - - [27/Apr/2017 13:04:51] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.3 - - [27/Apr/2017 13:04:51] "GET /32 HTTP/1.1" 200 -
+
+
+asher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:56 +0000] "POST / HTTP/1.1" 200 64 0.1018
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:56 +0000] "POST / HTTP/1.1" 200 64 0.1017
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:56 +0000] "POST / HTTP/1.1" 200 64 0.1021
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:57 +0000] "POST / HTTP/1.1" 200 64 0.1012
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:57 +0000] "POST / HTTP/1.1" 200 64 0.1011
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:57 +0000] "POST / HTTP/1.1" 200 64 0.1015
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:58 +0000] "POST / HTTP/1.1" 200 64 0.1013
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:58 +0000] "POST / HTTP/1.1" 200 64 0.1014
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:58 +0000] "POST / HTTP/1.1" 200 64 0.1015
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:59 +0000] "POST / HTTP/1.1" 200 64 0.1012
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:59 +0000] "POST / HTTP/1.1" 200 64 0.1020
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:09:59 +0000] "POST / HTTP/1.1" 200 64 0.1014
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:00 +0000] "POST / HTTP/1.1" 200 64 0.1011
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:00 +0000] "POST / HTTP/1.1" 200 64 0.1012
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:00 +0000] "POST / HTTP/1.1" 200 64 0.1015
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:01 +0000] "POST / HTTP/1.1" 200 64 0.1016
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:01 +0000] "POST / HTTP/1.1" 200 64 0.1013
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:01 +0000] "POST / HTTP/1.1" 200 64 0.1043
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:02 +0000] "POST / HTTP/1.1" 200 64 0.1012
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:02 +0000] "POST / HTTP/1.1" 200 64 0.1010
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:02 +0000] "POST / HTTP/1.1" 200 64 0.1017
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:03 +0000] "POST / HTTP/1.1" 200 64 0.1014
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:03 +0000] "POST / HTTP/1.1" 200 64 0.1016
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:03 +0000] "POST / HTTP/1.1" 200 64 0.1036
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:04 +0000] "POST / HTTP/1.1" 200 64 0.1041
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:04 +0000] "POST / HTTP/1.1" 200 64 0.1022
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:04 +0000] "POST / HTTP/1.1" 200 64 0.1013
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:05 +0000] "POST / HTTP/1.1" 200 64 0.1013
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:05 +0000] "POST / HTTP/1.1" 200 64 0.1010
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:05 +0000] "POST / HTTP/1.1" 200 64 0.1025
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:06 +0000] "POST / HTTP/1.1" 200 64 0.1021
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:06 +0000] "POST / HTTP/1.1" 200 64 0.1018
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:06 +0000] "POST / HTTP/1.1" 200 64 0.1039
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:07 +0000] "POST / HTTP/1.1" 200 64 0.1013
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:07 +0000] "POST / HTTP/1.1" 200 64 0.1012
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:07 +0000] "POST / HTTP/1.1" 200 64 0.1012
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:08 +0000] "POST / HTTP/1.1" 200 64 0.1018
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:08 +0000] "POST / HTTP/1.1" 200 64 0.1015
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:08 +0000] "POST / HTTP/1.1" 200 64 0.1020
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:09 +0000] "POST / HTTP/1.1" 200 64 0.1013
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:09 +0000] "POST / HTTP/1.1" 200 64 0.1021
+hasher_1  | 172.20.0.2 - - [27/Apr/2017:13:10:09 +0000] "POST / HTTP/1.1" 200 64 0.1015
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose logs redis
+Attaching to dockercoins_redis_1
+redis_1   | 1:C 27 Apr 13:04:37.808 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis_1   |                 _._                                                  
+redis_1   |            _.-``__ ''-._                                             
+redis_1   |       _.-``    `.  `_.  ''-._           Redis 3.2.8 (00000000/0) 64 bit
+redis_1   |   .-`` .-```.  ```\/    _.,_ ''-._                                   
+redis_1   |  (    '      ,       .-`  | `,    )     Running in standalone mode
+redis_1   |  |`-._`-...-` __...-.``-._|'` _.-'|     Port: 6379
+redis_1   |  |    `-._   `._    /     _.-'    |     PID: 1
+redis_1   |   `-._    `-._  `-./  _.-'    _.-'                                   
+redis_1   |  |`-._`-._    `-.__.-'    _.-'_.-'|                                  
+redis_1   |  |    `-._`-._        _.-'_.-'    |           http://redis.io        
+redis_1   |   `-._    `-._`-.__.-'_.-'    _.-'                                   
+redis_1   |  |`-._`-._    `-.__.-'    _.-'_.-'|                                  
+redis_1   |  |    `-._`-._        _.-'_.-'    |                                  
+redis_1   |   `-._    `-._`-.__.-'_.-'    _.-'                                   
+redis_1   |       `-._    `-.__.-'    _.-'                                       
+redis_1   |           `-._        _.-'                                           
+redis_1   |               `-.__.-'                                               
+redis_1   | 
+redis_1   | 1:M 27 Apr 13:04:37.818 # WARNING: The TCP backlog setting of 511 cannot be enforced because /proc/sys/net/core/somaxconn is set to the lower value of 128.
+redis_1   | 1:M 27 Apr 13:04:37.818 # Server started, Redis version 3.2.8
+redis_1   | 1:M 27 Apr 13:04:37.818 # WARNING overcommit_memory is set to 0! Background save may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis_1   | 1:M 27 Apr 13:04:37.818 # WARNING you have Transparent Huge Pages (THP) support enabled in your kernel. This will create latency and memory usage issues with Redis. To fix this issue run the command 'echo never > /sys/kernel/mm/transparent_hugepage/enabled' as root, and add it to your /etc/rc.local in order to retain the setting after a reboot. Redis must be restarted after THP is disabled.
+redis_1   | 1:M 27 Apr 13:04:37.818 * The server is now ready to accept connections on port 6379
+redis_1   | 1:signal-handler (1493298368) Received SIGTERM scheduling shutdown...
+redis_1   | 1:M 27 Apr 13:06:08.654 # User requested shutdown...
+redis_1   | 1:M 27 Apr 13:06:08.654 * Saving the final RDB snapshot before exiting.
+redis_1   | 1:M 27 Apr 13:06:08.661 * DB saved on disk
+redis_1   | 1:M 27 Apr 13:06:08.661 # Redis is now ready to exit, bye bye...
+redis_1   | 1:C 27 Apr 13:06:33.544 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis_1   |                 _._                                                  
+redis_1   |            _.-``__ ''-._                                             
+redis_1   |       _.-``    `.  `_.  ''-._           Redis 3.2.8 (00000000/0) 64 bit
+redis_1   |   .-`` .-```.  ```\/    _.,_ ''-._                                   
+redis_1   |  (    '      ,       .-`  | `,    )     Running in standalone mode
+redis_1   |  |`-._`-...-` __...-.``-._|'` _.-'|     Port: 6379
+redis_1   |  |    `-._   `._    /     _.-'    |     PID: 1
+redis_1   |   `-._    `-._  `-./  _.-'    _.-'                                   
+redis_1   |  |`-._`-._    `-.__.-'    _.-'_.-'|                                  
+redis_1   |  |    `-._`-._        _.-'_.-'    |           http://redis.io        
+redis_1   |   `-._    `-._`-.__.-'_.-'    _.-'                                   
+redis_1   |  |`-._`-._    `-.__.-'    _.-'_.-'|                                  
+redis_1   |  |    `-._`-._        _.-'_.-'    |                                  
+redis_1   |   `-._    `-._`-.__.-'_.-'    _.-'                                   
+redis_1   |       `-._    `-.__.-'    _.-'                                       
+redis_1   |           `-._        _.-'                                           
+redis_1   |               `-.__.-'                                               
+redis_1   | 
+redis_1   | 1:M 27 Apr 13:06:33.570 # WARNING: The TCP backlog setting of 511 cannot be enforced because /proc/sys/net/core/somaxconn is set to the lower value of 128.
+redis_1   | 1:M 27 Apr 13:06:33.571 # Server started, Redis version 3.2.8
+redis_1   | 1:M 27 Apr 13:06:33.571 # WARNING overcommit_memory is set to 0! Background save may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis_1   | 1:M 27 Apr 13:06:33.571 # WARNING you have Transparent Huge Pages (THP) support enabled in your kernel. This will create latency and memory usage issues with Redis. To fix this issue run the command 'echo never > /sys/kernel/mm/transparent_hugepage/enabled' as root, and add it to your /etc/rc.local in order to retain the setting after a reboot. Redis must be restarted after THP is disabled.
+redis_1   | 1:M 27 Apr 13:06:33.572 * DB loaded from disk: 0.000 seconds
+redis_1   | 1:M 27 Apr 13:06:33.572 * The server is now ready to accept connections on port 6379
+
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose logs --follow --tail 20 rng
+Attaching to dockercoins_rng_1
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:49] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:49] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:49] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:50] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:50] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:50] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:51] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:51] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:51] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:51] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:52] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:52] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:52] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:53] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:53] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:53] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:54] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:54] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:54] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:55] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:55] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:55] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:56] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:56] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:56] "GET /32 HTTP/1.1" 200 -
+rng_1     | 172.20.0.2 - - [27/Apr/2017 13:10:57] "GET /32 HTTP/1.1" 200 -
+^Z
+[2]+  Stopped                 docker-compose logs --follow --tail 20 rng
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+
+
+### a remonter
+  webui:
+    build: webui
+    ports:
+    - "8080:80"
+    volumes:
+    - "./webui/files/:/files/"
+
+http://159.203.67.250:8080/index.html
+
+
+
+#### scale 8.7
+root@ird-6-0:~/orchestration-workshop/dockercoins#  docker-compose scale worker=2
+Starting dockercoins_worker_1 ... done
+Creating dockercoins_worker_2 ... 
+Creating dockercoins_worker_2 ... done
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose ps
+        Name                      Command               State          Ports         
+------------------------------------------------------------------------------------
+dockercoins_hasher_1   ruby hasher.rb                   Up      0.0.0.0:8002->80/tcp 
+dockercoins_redis_1    docker-entrypoint.sh redis ...   Up      6379/tcp             
+dockercoins_rng_1      python rng.py                    Up      0.0.0.0:8001->80/tcp 
+dockercoins_webui_1    node webui.js                    Up      0.0.0.0:8080->80/tcp 
+dockercoins_worker_1   python worker.py                 Up                           
+dockercoins_worker_2   python worker.py                 Up                           
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+...
+
+
+```
+
 ## Url
 
 https://hub.docker.com/
