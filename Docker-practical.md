@@ -70,7 +70,7 @@ using a Docker client on ubuntu 16.03
 - [Listing volumes `docker volume ls`](#listing-volume)
 - [Mounting volumes `docker run -v`](#mounting-volume)
 - [Inspecting the mapped volume `docker inspect volume-name`](#inspecting-volume)
-- [Deleting volumes `docker volume rm <volume_name> or `docker rm -v <container_id>`](#deleting-volumes)
+- [Deleting volumes `docker volume rm <volume_name>` or `docker rm -v <container_id>`](#deleting-volumes)
 - [Mounting host folders to a volume](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
 
@@ -2321,7 +2321,7 @@ root@5b67d22a81b2:/#
 ```
 
 <a name="deleting-volumes"></a>
-#### Deleting volumes `docker volume rm <volume_name> or `docker rm -v <container_id>`
+#### Deleting volumes `docker volume rm <volume_name>` or `docker rm -v <container_id>`
 
 * Delete the volume called test1 `docker volume rm test1`
 * Delete a container and remove it’s associated volumes `docker rm -v <container ID>`
