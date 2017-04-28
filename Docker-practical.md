@@ -2814,7 +2814,9 @@ root@ird-6-0:~#
 `docker network connect [network name] [container name]`
 
 ```ruby
+# Connect ubuntu2 container to the my_bridge network
 root@ird-6-0:~# docker network connect my_bridge ubuntu2
+
 root@ird-6-0:~# docker network inspect bridge 
 [
     {
@@ -2905,10 +2907,8 @@ root@ird-6-0:~# docker network inspect my_bridge
         "Labels": {}
     }
 ]
-root@ird-6-0:~#
-```
 
-```ruby
+# Check that you can ping the ubuntu3 and ubuntu4 containers from ubuntu2
 root@ird-6-0:~# docker run -it --net=my_bridge --name ubuntu4 ubuntu:14.04 
 root@579ef85742d9:/# roexec ubutu2 ping ubuntu4
 Error response from daemon: No such container: ubutu2
@@ -2918,6 +2918,7 @@ PING ubuntu4 (172.18.0.4) 56(84) bytes of data.
 64 bytes from ubuntu4.my_bridge (172.18.0.4): icmp_seq=2 ttl=64 time=0.112 ms
 ^Z
 [3]+  Stopped                 docker exec ubuntu2 ping ubuntu4
+
 root@ird-6-0:~# docker network inspect my_bridge
 [
     {
@@ -2966,8 +2967,8 @@ root@ird-6-0:~# docker network inspect my_bridge
         "Labels": {}
     }
 ]
-root@ird-6-0:~# 
 
+# Check that you can ping the ubuntu2 and ubuntu4 container from ubuntu3
 root@ird-6-0:~# docker exec ubuntu3 ping ubuntu2
 PING ubuntu2 (172.18.0.3) 56(84) bytes of data.
 64 bytes from ubuntu2.my_bridge (172.18.0.3): icmp_seq=1 ttl=64 time=0.444 ms
@@ -2986,6 +2987,8 @@ PING ubuntu4 (172.18.0.4) 56(84) bytes of data.
 [5]+  Stopped                 docker exec ubuntu3 ping ubuntu4
 root@ird-6-0:~# 
 ```
+
+
 ## Manual port mapping
 
 ```ruby
