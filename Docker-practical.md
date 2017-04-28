@@ -79,6 +79,7 @@ using a Docker client on ubuntu 16.03
 - [Checking container network `docker netkwork inspect` ](#docker-network-inspect)
 - [Creating your own network `docker netkwork create`](#docker-network-create)
 - [Connecting containers to multiple networks `docker netkwork connect`](#docker-network-connect)
+- [Displaying port with `docker port'](#displaying-port)
 
 ### Docker machine
 
@@ -2629,7 +2630,7 @@ host                host
 ````
 
 <a name="docker-network-inspect"></a>
-##Checking container network `docker netkwork inspect` 
+## Checking container network `docker netkwork inspect` 
 
 ```ruby
 root@ird-6-0:~# docker stop $(docker  ps -aq)
@@ -2989,8 +2990,23 @@ root@ird-6-0:~#
 ```
 
 
-## Manual port mapping
+<a name="mapping-port"></a>
+## Mapping port with `docker run'
+* Uses the `-p` option
+* `docker run -p [host port]:[container port]`
+* To map multiple ports, specify the -p option multiple times
 
+```ruby
+# Map port 8080 on the tomcat container to port 80 on the host
+docker run -d -p 80:8080 tomcat
+# Map port on the host to port 80 on the nginx container and port 81 on the host to port 8080 on the nginx container
+docker run -d -p 80:80 -p 81:8080 nginx
+```
+
+<a name="displaying-port"></a>
+## Displaying port with `docker port'
+
+`docker port <container name>``
 ```ruby
 root@ird-6-0:~# docker run -d -p 80:80 nginx
 bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a
