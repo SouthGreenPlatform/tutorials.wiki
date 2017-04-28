@@ -3098,10 +3098,9 @@ root@ird-6-0:~# service docker start
 <a name="daemon-configuration-file"></a>
 ### Docker daemon upstart configuration file
 
+*  Located in /etc/default/docker
 
-```ruby
-
-root@ird-6-0:~# cat  /etc/default/docker
+` /etc/default/docker
 # Docker Upstart and SysVinit configuration file
 
 #
@@ -3122,8 +3121,8 @@ root@ird-6-0:~# cat  /etc/default/docker
 
 # This is also a handy place to tweak where Docker's temporary files go.
 #export DOCKER_TMPDIR="/mnt/bigdrive/docker-tmp"
-root@ird-6-0:~# 
 
+`
 
 
 root@ird-6-0:~# systemctl status docker
