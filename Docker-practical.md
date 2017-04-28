@@ -86,7 +86,9 @@ using a Docker client on ubuntu 16.03
 - [Running as a service `sudo service docker`](#daemon-start-stop)
 - [Docker daemon upstart configuration file](#daemon-configuration-file)
 
-### 
+### Docker Content Trust
+- [Publishing a signed image](#publishing-signed-image)
+
 
 ### Docker machine
 
@@ -3244,7 +3246,9 @@ root@ird-6-0:~# sudo service docker start
 root@ird-6-0:~# journalctl -u docker.service                    
 ```
 
-# Cdertificates
+# Docker Content Trust
+
+<a name="publishing-signed-image"></a>
 
 ```ruby
 root@ird-6-0:~# sudo service docker start
