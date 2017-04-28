@@ -76,7 +76,7 @@ using a Docker client on ubuntu 16.03
 - [`VOLUME` specified in dockerfile](#volume-tag-dockerfile)
 
 ### Network
-- [Viewing network `docker netkwork ls` ](#docker-network-viewing)
+- [Viewing network `docker netkwork inspect` ](#docker-network-inspect)
 
 
 ### Docker machine
@@ -2612,8 +2612,27 @@ touch: cannot touch '/data/mylogs/test.txt': Read-only file system
 
 # Network
 
-<a name="docker-network-viewing"></a>
+<a name="docker-network-ls"></a>
 ## Viewing network `docker netkwork ls` 
+
+* Docker comes with three networks automatically setup
+* The bridge network is the docker0 bridge
+* By default all containers are connected to the bridge network
+
+```ruby
+student@dockerhost:~$ docker network ls
+NETWORK ID
+d1dc8ce401a4
+123297c4b101
+ec95beed1ab7
+NAME                DRIVER
+bridge              bridge
+none                null
+host                host
+````
+
+<a name="docker-network-inspect"></a>
+## Getting network information `docker netkwork inspect` 
 
 ```ruby
 root@ird-6-0:~# docker stop $(docker  ps -aq)
@@ -2621,42 +2640,10 @@ root@ird-6-0:~# docker stop $(docker  ps -aq)
 76306ea709d2
 97b6f63df6a5
 5861b11da622
-4f981cfe0f9c
-de921fee5cdd
-8db1474f1eee
-08063ee2e640
-904f22264bb7
-56a8b1c037c0
-45314e5f0830
-3fa116ee00b5
-f11c038c4996
-be4a8ddb4c52
-2d124bd5c801
-ad73caf70e86
-5ef31dea5aea
-48bc1e813556
-2db8616667e0
-7751bfdb8021
-5625769b209b
-d224b44611c8
-a9b7521c58f4
-97a0b1a56ad9
-190eecb7b362
-6763b2338077
-113a1fb38d77
-0865d4570e9c
-93ff4dca5ab8
-32e1265c5b0c
-0fdcafaa8f08
-777283be408b
-7a3b279aa25e
-3b2ad9943766
-3e92908e9050
-30c389e6dff5
-2d7c5086e193
-5ce9b596993a
+
 root@ird-6-0:~# docker run --name=ubuntu1 -d -it ubuntu:14.04 
 a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220
+
 root@ird-6-0:~# docker network inspect bridge 
 [
     {
