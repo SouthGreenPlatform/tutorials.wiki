@@ -75,6 +75,10 @@ using a Docker client on ubuntu 16.03
 - [Sharing data between containers](#sharing-data-containers)
 - [`VOLUME` specified in dockerfile](#volume-tag-dockerfile)
 
+### Network
+- [Viewing network `docker netkwork ls` ](#docker-network-viewing)
+
+
 ### Docker machine
 
 - [Installation docker-machine](#installation-docker-machine)
@@ -2605,7 +2609,11 @@ touch: cannot touch '/data/mylogs/test.txt': Read-only file system
 8. Check the /data/myvol folder and verify that your file is present
 
 ```
-## Network
+
+# Network
+
+<a name="docker-network-viewing"></a>
+## Viewing network `docker netkwork ls` 
 
 ```ruby
 root@ird-6-0:~# docker stop $(docker  ps -aq)
