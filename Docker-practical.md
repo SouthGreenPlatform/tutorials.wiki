@@ -73,6 +73,7 @@ using a Docker client on ubuntu 16.03
 - [Deleting volumes `docker volume rm <volume_name>` or `docker rm -v <container_id>`](#deleting-volumes)
 - [Mounting host folders to a volume `docker run -v [host path]:[container path]`](#mounting-host-folders)
 - [Sharing data between containers](#sharing-data-containers)
+- [`VOLUME` specified in dockerfile](#volume-tag-dockerfile)
 
 ### Docker machine
 
@@ -2567,8 +2568,13 @@ root@ird-6-0:~#
 
 
 ```ruby
-# Extending our NGINX example
-root@ird-6-0:~# docker run -it -v nginx_logs:/data/mylogs:ro ubuntu:14.04 bash
+#make sure that your nginx_server container from EX8.6 is still running
+# Run an Ubuntu container and mount the nginx_logs volume to the folder /data/mylogs as read only. 
+# Run bash as your process.
+root@ird-6-0:~ docker run -it -v nginx_logs:/data/mylogs:ro ubuntu:14.04 bash
+
+#On your container terminal, change directory to /data/mylogs
+#we can see the access.log and error.log files
 root@935c32aa13d9:/# ls /data/mylogs/
 access.log  error.log
 root@935c32aa13d9:/# tail -f /data/mylogs/access.log 
@@ -2576,27 +2582,19 @@ root@935c32aa13d9:/# tail -f /data/mylogs/access.log
 80.215.220.112 - - [26/Apr/2017:12:39:09 +0000] "GET /favicon.ico HTTP/1.1" 404 571 "http://159.203.67.250:32779/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
 80.215.220.112 - - [26/Apr/2017:12:40:19 +0000] "GET / HTTP/1.1" 200 51 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
 80.215.220.112 - - [26/Apr/2017:12:42:17 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
-
-
-
-80.215.220.112 - - [26/Apr/2017:12:49:13 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
 Â^Z
 [1]+  Stopped                 tail -f /data/mylogs/access.log
-root@935c32aa13d9:/# 
-root@935c32aa13d9:/# 
-root@935c32aa13d9:/# touch test.txt
-root@935c32aa13d9:/# ls
-bin  boot  data  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  test.txt  tmp  usr  var
+
+# Try and create a new file called text.txt touch test.txt
+# Notice how it fails because we mounted the volume as read only
 root@935c32aa13d9:/# touch /data/mylogs/test.txt
 touch: cannot touch '/data/mylogs/test.txt': Read-only file system
-root@935c32aa13d9:/# 
 ```
 
-<a name="sharing-data"></a>
-## Sharing data
+<a name="volume-tag-dockerfile"></a>
+## `VOLUME` specified in dockerfile
 
 ```ruby
-￼EX8.8 – Volumes in Dockerfile
 1. Open your Dockerfile in the myimage folder
 2. Delete or comment out the CMD and ENTRYPOINT instructions
 3. Add an instruction to create a folder /data/myvol RUN mkdir /data/myvol -p
@@ -5766,6 +5764,101 @@ root@ird-6-0:~/orchestration-workshop/dockercoins#
 
 
 
+```
+
+# Create overlay network
+```ruby
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker network create --driver overlay dockercoins
+lhzkxsjzf43b3sbocb4vbv53q
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker network ls
+NETWORK ID          NAME                DRIVER              SCOPE
+bcdc626653fa        bridge              bridge              local
+957140d1bfb5        docker_gwbridge     bridge              local
+lhzkxsjzf43b        dockercoins         overlay             swarm
+11d63bd3106c        host                host                local
+wl2l32ylbezo        ingress             overlay             swarm
+ded4841859fd        my_bridge           bridge              local
+b7005d130b33        nodeapp             bridge              local
+691b702b8f08        none                null                local
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker node ls
+ID                           HOSTNAME  STATUS  AVAILABILITY  MANAGER STATUS
+3b489jzzdc9shihz37g1buz41    ird-6-1   Ready   Active        Reachable
+4xu1niz6wea3cwzpdlhc0n1x3 *  ird-6-0   Ready   Active        Leader
+veyc81zqcl039t07yoau6xdzp    ird-6-2   Ready   Active        Reachable
+root@ird-6-0:~/orchestration-workshop/dockercoins#
+
+#node1
+# si worker,on voit pas le reseau overlay (juste manager)
+
+root@ird-6-1:~# docker network ls
+NETWORK ID          NAME                DRIVER              SCOPE
+c7a0217af113        bridge              bridge              local
+8f77e0a28ad6        docker_gwbridge     bridge              local
+lhzkxsjzf43b        dockercoins         overlay             swarm
+7aaf6c7354d8        host                host                local
+wl2l32ylbezo        ingress             overlay             swarm
+39f194fc661b        none                null                local
+root@ird-6-1:~# 
+
+
+```
+```ruby
+#Ex9.10 modifié
+#version qui supporte swarm
+version: "3"
+
+services:
+  rng:
+    #build: rng
+    image: 18092004/dockercoins_rng:1.0            
+    ports:
+      - "8001:80"
+
+  hasher:
+    #build: hasher
+    image: 18092004/dockercoins_hasher:1.0
+    ports:
+      - "8002:80"
+
+  webui:
+    #build: webui
+    image: 18092004/dockercoins_webui:1.0
+    ports:
+      - "8080:80"
+    volumes:
+      - "./webui/files/:/files/"
+
+  redis:
+    image: redis
+
+  worker:
+    #build: worker
+   image: 18092004/dockercoins_worker:1.0
+```
+
+```ruby
+# uti docker compose pour lancer tous les services (nouvelle version alors que l ancienne version manuellement, service par service)
+# cree le reseau automatiquement overlay en mode swarm
+# pour lancer les services sur l ensemble des noeuds et pas un seul comme avec docker-compose up -d
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker stack deploy -c docker-compose.yml tartampion
+Creating network tartampion_default
+Creating service tartampion_hasher
+Creating service tartampion_webui
+Creating service tartampion_redis
+Creating service tartampion_worker
+Creating service tartampion_rng
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker service ls
+ID                  NAME                MODE                REPLICAS            IMAGE
+5c1ktgon09lo        tartampion_rng      replicated          1/1                 18092004/dockercoins_rng:1.0
+hpy2sg74zidn        tartampion_worker   replicated          1/1                 18092004/dockercoins_worker:1.0
+iev0bfpd6pxw        tartampion_hasher   replicated          1/1                 18092004/dockercoins_hasher:1.0
+lwyvutx4r9fo        tartampion_redis    replicated          1/1                 redis:latest
+zahqsgwpypfm        tartampion_webui    replicated          1/1                 18092004/dockercoins_webui:1.0
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
 ```
 ## Url
 
