@@ -82,9 +82,8 @@ using a Docker client on ubuntu 16.03
 - [Displaying port with `docker port'](#displaying-port)
 
 
-## Controlling the Docker Daemon 
-
-- [Start and stop docker daemon](#daemon-start-stop)
+### Controlling Docker Daemon 
+- [Running as a service `sudo service docker`](#daemon-start-stop)
 
 
 ### Docker machine
@@ -3028,10 +3027,15 @@ root@ird-6-0:~# docker port bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160
 # Controlling the Docker Daemon Advanced 
 
 <a name="daemon-start-stop"></a>
-### Start and stop docker daemon
+### Running as a service `sudo service docker`
+
+`sudo service docker [start|stop]`
 
 ```ruby
+# Stop the Docker daemon which should be running as a service
 root@ird-6-0:~# sudo service docker stop
+
+# Run docker version
 root@ird-6-0:~# docker version
 Client:
  Version:      17.04.0-ce
@@ -3042,76 +3046,21 @@ Client:
  OS/Arch:      linux/amd64
 Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
 
-#  mode debbugage pour avoir log mais utilisé service de preference si ça fonctionne
+# tart the daemon again but this time use the docker client and specify the daemon command
+# mode debug when service doesn't work
 root@ird-6-0:~# sudo dockerd &
 [1] 19416
 root@ird-6-0:~# INFO[0000] libcontainerd: new containerd process, pid: 19423 
 WARN[0000] containerd: low RLIMIT_NOFILE changing to max  current=1024 max=65536
 WARN[0000] containerd: 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01:init (pid 11978) does not exist 
 ERRO[0000] containerd: notify OOM events                 error="open /proc/11978/cgroup: no such file or directory"
-WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:45439947b7ccbb67aed4a9cc98160c0b7c2996d968cf502684a3c5800c497e70 (pid 12143) does not exist 
-WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:8d7bbc9bfd3ddf3ab04cb5e50bf9d0537cafc6f3a9e2f91a6de6319e70a40f0a (pid 12113) does not exist 
-WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:init (pid 11314) does not exist 
-ERRO[0000] containerd: notify OOM events                 error="open /proc/11314/cgroup: no such file or directory"
-WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:4262573512b94324b10c91fe1d4cbb1e58085ead5d372f533a4af6507a9bb603 (pid 12069) does not exist 
-WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:f20d3f0019c0f6621c65d3f436e72b022b8843bab289e8473acf28c3c6bafc26 (pid 11834) does not exist 
-WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:init (pid 11032) does not exist 
-ERRO[0000] containerd: notify OOM events                 error="open /proc/11032/cgroup: no such file or directory"
-WARN[0000] containerd: a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220:init (pid 10773) does not exist 
-ERRO[0000] containerd: notify OOM events                 error="open /proc/10773/cgroup: no such file or directory"
-WARN[0000] containerd: bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a:init shim died, killing associated process 
-ERRO[0000] containerd: notify OOM events                 error="open /proc/12253/cgroup: no such file or directory"
-WARN[0000] containerd: 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01:init (pid 11978) does not exist 
-WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:45439947b7ccbb67aed4a9cc98160c0b7c2996d968cf502684a3c5800c497e70 (pid 12143) does not exist 
-WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:8d7bbc9bfd3ddf3ab04cb5e50bf9d0537cafc6f3a9e2f91a6de6319e70a40f0a (pid 12113) does not exist 
-WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:init (pid 11314) does not exist 
-WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:4262573512b94324b10c91fe1d4cbb1e58085ead5d372f533a4af6507a9bb603 (pid 12069) does not exist 
-WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:f20d3f0019c0f6621c65d3f436e72b022b8843bab289e8473acf28c3c6bafc26 (pid 11834) does not exist 
-WARN[0000] containerd: a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20:init (pid 11032) does not exist 
-WARN[0000] containerd: a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220:init (pid 10773) does not exist 
-WARN[0000] containerd: bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a:init (pid 12253) does not exist 
-WARN[0001] libcontainerd: unknown container 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01 
-WARN[0001] libcontainerd: unknown container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 
-WARN[0001] libcontainerd: unknown container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 
-WARN[0001] libcontainerd: unknown container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 
-WARN[0001] libcontainerd: unknown container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 
-WARN[0001] libcontainerd: unknown container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 
-WARN[0001] libcontainerd: unknown container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 
-WARN[0001] libcontainerd: unknown container a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220 
-WARN[0001] libcontainerd: unknown container bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a 
-INFO[0001] [graphdriver] using prior storage driver: aufs 
-INFO[0001] Graph migration to content-addressability took 0.00 seconds 
-WARN[0001] Your kernel does not support swap memory limit 
-WARN[0001] Your kernel does not support cgroup rt period 
-WARN[0001] Your kernel does not support cgroup rt runtime 
-INFO[0001] Loading containers: start.                   
-WARN[0001] libcontainerd: failed to retrieve container bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a state: rpc error: code = 2 desc = containerd: container not found 
-WARN[0001] failed to cleanup ipc mounts:
-failed to umount /var/lib/docker/containers/bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a/shm: invalid argument 
-WARN[0001] libcontainerd: failed to retrieve container 579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01 state: rpc error: code = 2 desc = containerd: container not found 
-WARN[0001] failed to cleanup ipc mounts:
-failed to umount /var/lib/docker/containers/579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01/shm: invalid argument 
-WARN[0001] libcontainerd: failed to retrieve container a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20 state: rpc error: code = 2 desc = containerd: container not found 
-WARN[0001] failed to cleanup ipc mounts:
-failed to umount /var/lib/docker/containers/a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20/shm: invalid argument 
-WARN[0001] libcontainerd: failed to retrieve container a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220 state: rpc error: code = 2 desc = containerd: container not found 
-WARN[0001] failed to cleanup ipc mounts:
-failed to umount /var/lib/docker/containers/a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220/shm: invalid argument 
-WARN[0001] libcontainerd: failed to retrieve container 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276 state: rpc error: code = 2 desc = containerd: container not found 
-WARN[0001] failed to cleanup ipc mounts:
-failed to umount /var/lib/docker/containers/90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276/shm: invalid argument 
-INFO[0001] Firewalld running: false                     
-INFO[0001] Removing stale sandbox 6a39ddf157315f595ae41b2fe8a9c9546e29b0684ef8ee318f1716105381b30e (bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a) 
-INFO[0002] Removing stale sandbox 7a9599b2b6bd8e891462e232c0dbfc97b3c4e3f841cff15fb873dc6d3d3c2df0 (579ef85742d9f7369e0013cb7f19af7a36be97f6ba70b32beb40f5d44d17fd01) 
-INFO[0002] Removing stale sandbox 8c9df368c658feaf72bb96179447b1dbb62c1d2d6b52ec0e216f12268590d92c (a83bc1d603a15931d042594ba77deb68829beddb17d32473ca5c4f1838035220) 
-INFO[0002] Removing stale sandbox 28173be4f11b5e856ce787ad7aba670407eddac45bcda617f54743c85d004a13 (90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276) 
-INFO[0002] Removing stale sandbox 638abd1958210b922f9311935e74e5d53ff1c4d6ba4c2680f0c05c99be5ec78f (a7db47e51868e16e8bff42a061d1bb29b1d34fa1226a0d01ee9af200e4fafc20) 
-INFO[0002] Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon option --bip can be used to set a preferred IP address 
+WARN[0000] containerd: 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276:45439947b7ccbb67aed4a9cc98160c0b7c2996d968cf502684a3c5800c4...
 INFO[0002] Loading containers: done.                    
 INFO[0002] Daemon has completed initialization          
 INFO[0002] Docker daemon                                 commit=4845c56 graphdriver=aufs version=17.04.0-ce
 INFO[0003] API listen on /var/run/docker.sock           
 
+# Run docker version again and verify that you can see the server version
 root@ird-6-0:~# docker version
 Client:
  Version:      17.04.0-ce
@@ -3129,6 +3078,8 @@ Server:
  Built:        Mon Apr  3 18:07:42 2017
  OS/Arch:      linux/amd64
  Experimental: false
+
+# Find the process ID of Docker and us it to stop the Docker daemon
 root@ird-6-0:~# pidof dockerd
 19417
 root@ird-6-0:~# sudo kill $(pidof dockerd)
@@ -3136,10 +3087,14 @@ INFO[0114] Processing signal 'terminated'
 root@ird-6-0:~# INFO[0114] stopping containerd after receiving terminated 
 
 [1]+  Done                    sudo dockerd
+
+# Start the daemon again using the service command
 root@ird-6-0:~# service docker start
-root@ird-6-0:~# docker version
 
 ```
+
+Docker daemon upstart configuration file
+
 ```ruby
 
 root@ird-6-0:~# cat  /etc/default/docker
