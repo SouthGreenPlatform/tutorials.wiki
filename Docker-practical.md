@@ -2305,7 +2305,6 @@ centos                    7                   a8493f5f50ff        2 weeks ago   
 nginx                     latest              5766334bdaa0        2 weeks ago          183MB
 busybox                   latest              00f017a8c2a6        6 weeks ago          1.11MB
 java                      7                   5dc48a6b75af        3 months ago         584MB
-root@ird-6-0:~/javahelloworld# 
 ```
 
 
@@ -2361,84 +2360,7 @@ root@ird-6-0:~/javahelloworld# docker inspect 5b67d22a81b2
         "ProcessLabel": "",
         "AppArmorProfile": "docker-default",
         "ExecIDs": null,
-        "HostConfig": {
-            "Binds": [
-                "test1:/www/website"
-            ],
-            "ContainerIDFile": "",
-            "LogConfig": {
-                "Type": "json-file",
-                "Config": {}
-            },
-            "NetworkMode": "default",
-            "PortBindings": {},
-            "RestartPolicy": {
-                "Name": "no",
-                "MaximumRetryCount": 0
-            },
-            "AutoRemove": false,
-            "VolumeDriver": "",
-            "VolumesFrom": null,
-            "CapAdd": null,
-            "CapDrop": null,
-            "Dns": [],
-            "DnsOptions": [],
-            "DnsSearch": [],
-            "ExtraHosts": null,
-            "GroupAdd": null,
-            "IpcMode": "",
-            "Cgroup": "",
-            "Links": null,
-            "OomScoreAdj": 0,
-            "PidMode": "",
-            "Privileged": false,
-            "PublishAllPorts": false,
-            "ReadonlyRootfs": false,
-            "SecurityOpt": null,
-            "UTSMode": "",
-            "UsernsMode": "",
-            "ShmSize": 67108864,
-            "Runtime": "runc",
-            "ConsoleSize": [
-                0,
-                0
-            ],
-            "Isolation": "",
-            "CpuShares": 0,
-            "Memory": 0,
-            "NanoCpus": 0,
-            "CgroupParent": "",
-            "BlkioWeight": 0,
-            "BlkioWeightDevice": null,
-            "BlkioDeviceReadBps": null,
-            "BlkioDeviceWriteBps": null,
-            "BlkioDeviceReadIOps": null,
-            "BlkioDeviceWriteIOps": null,
-            "CpuPeriod": 0,
-            "CpuQuota": 0,
-            "CpuRealtimePeriod": 0,
-            "CpuRealtimeRuntime": 0,
-            "CpusetCpus": "",
-            "CpusetMems": "",
-            "Devices": [],
-            "DeviceCgroupRules": null,
-            "DiskQuota": 0,
-            "KernelMemory": 0,
-            "MemoryReservation": 0,
-            "MemorySwap": 0,
-            "MemorySwappiness": -1,
-            "OomKillDisable": false,
-            "PidsLimit": 0,
-            "Ulimits": null,
-            "CpuCount": 0,
-            "CpuPercent": 0,
-            "IOMaximumIOps": 0,
-            "IOMaximumBandwidth": 0
-        },
-        "GraphDriver": {
-            "Data": null,
-            "Name": "aufs"
-        },
+        ...
         "Mounts": [
             {
                 "Type": "volume",
@@ -2450,89 +2372,26 @@ root@ird-6-0:~/javahelloworld# docker inspect 5b67d22a81b2
                 "RW": true,
                 "Propagation": ""
             }
-        ],
-        "Config": {
-            "Hostname": "5b67d22a81b2",
-            "Domainname": "",
-            "User": "",
-            "AttachStdin": true,
-            "AttachStdout": true,
-            "AttachStderr": true,
-            "Tty": true,
-            "OpenStdin": true,
-            "StdinOnce": true,
-            "Env": [
-                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-            ],
-            "Cmd": [
-                "bash"
-            ],
-            "Image": "ubuntu:14.04",
-            "Volumes": null,
-            "WorkingDir": "",
-            "Entrypoint": null,
-            "OnBuild": null,
-            "Labels": {}
-        },
-        "NetworkSettings": {
-            "Bridge": "",
-            "SandboxID": "d8a3255d9258853ea38abd7c96d024b02f1273aadce71cbf0e5c335c86d4de48",
-            "HairpinMode": false,
-            "LinkLocalIPv6Address": "",
-            "LinkLocalIPv6PrefixLen": 0,
-            "Ports": {},
-            "SandboxKey": "/var/run/docker/netns/d8a3255d9258",
-            "SecondaryIPAddresses": null,
-            "SecondaryIPv6Addresses": null,
-            "EndpointID": "9516bc70582f25f179f6269bed4f4f0baf367cffa0a45da80db87846aa61705c",
-            "Gateway": "172.17.0.1",
-            "GlobalIPv6Address": "",
-            "GlobalIPv6PrefixLen": 0,
-            "IPAddress": "172.17.0.3",
-            "IPPrefixLen": 16,
-            "IPv6Gateway": "",
-            "MacAddress": "02:42:ac:11:00:03",
-            "Networks": {
-                "bridge": {
-                    "IPAMConfig": null,
-                    "Links": null,
-                    "Aliases": null,
-                    "NetworkID": "bb54616150c984116cc181e8c7a34dee298c66dd1621e08901a603e0b5c6a042",
-                    "EndpointID": "9516bc70582f25f179f6269bed4f4f0baf367cffa0a45da80db87846aa61705c",
-                    "Gateway": "172.17.0.1",
-                    "IPAddress": "172.17.0.3",
-                    "IPPrefixLen": 16,
-                    "IPv6Gateway": "",
-                    "GlobalIPv6Address": "",
-                    "GlobalIPv6PrefixLen": 0,
-                    "MacAddress": "02:42:ac:11:00:03"
+        ],...
                 }
             }
         }
     }
 ]
 
-
-root@ird-6-0:~/javahelloworld# ls /var/lib/docker/volumes/test1/_data
-test.txt
-
 root@ird-6-0:~/javahelloworld# cd /var/lib/docker/volumes/test1/_data
-
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# ls
 test.txt
-
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# touch test2.txt
 
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# docker ps 
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
 5b67d22a81b2        ubuntu:14.04        "bash"                   15 minutes ago      Up 15 minutes                           stupefied_heyrovsky
 97a0b1a56ad9        nginx               "nginx -g 'daemon ..."   15 hours ago        Up 15 hours         80/tcp, 443/tcp     elated_bose
-190eecb7b362        ubuntu:latest       "bash"                   17 hours ago        Up 17 hours                             nifty_neumann
+
 root@ird-6-0:/var/lib/docker/volumes/test1/_data# docker exec -it 5b67d22a81b2 bash
 root@5b67d22a81b2:/# ls /www/website/
 test.txt  test2.txt
-root@5b67d22a81b2:/# 
-
 
 ```
 
@@ -2545,15 +2404,13 @@ root@5b67d22a81b2:/#
 ```ruby
 root@ird-6-0:~# docker rm -f 5b67d22a81b2
 5b67d22a81b2
-root@ird-6-0:~# docker volume ls
-DRIVER              VOLUME NAME
-local               test1
-root@ird-6-0:~# ls /var/lib/docker/volumes/test1/_data/
-test2.txt  test.txt
 
 root@ird-6-0:~# docker volume ls
 DRIVER              VOLUME NAME
 local               test1
+
+root@ird-6-0:~# ls /var/lib/docker/volumes/test1/_data/
+test2.txt  test.txt
 
 root@ird-6-0:~# docker volume rm test1 
 Error response from daemon: unable to remove volume: remove test1: volume is in use - [4140806a3be8a5612267184428235f60d08d7ecd5c3c6d1087e9d56f8836a543, da2e99b5dffa236e75190db030e8706fb9733cbcbf6969347719f02bac65670f]
@@ -2566,9 +2423,9 @@ da2e99b5dffa236e75190db030e8706fb9733cbcbf6969347719f02bac65670f
 
 root@ird-6-0:~# docker volume rm test1 
 test1
+
 root@ird-6-0:~# docker volume ls
 DRIVER              VOLUME NAME
-root@ird-6-0:~# 
 
 ```
 
