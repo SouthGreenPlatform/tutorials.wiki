@@ -3096,11 +3096,11 @@ root@ird-6-0:~# service docker start
 ```
 
 <a name="daemon-configuration-file"></a>
-### Docker daemon upstart configuration file
+### Configuring the Daemon on CentOS 
 
-*  Located in /etc/default/docker
+*  Docker daemon upstart configuration file : Located in /etc/default/docker
 
-` /etc/default/docker
+``` /etc/default/docker
 # Docker Upstart and SysVinit configuration file
 
 #
@@ -3122,9 +3122,12 @@ root@ird-6-0:~# service docker start
 # This is also a handy place to tweak where Docker's temporary files go.
 #export DOCKER_TMPDIR="/mnt/bigdrive/docker-tmp"
 
-`
+```
 
 
+```ruby
+
+# How Docker is started? All is specified into the file docker.service
 root@ird-6-0:~# systemctl status docker
 ● docker.service
    Loaded: loaded (/etc/systemd/system/docker.service; enabled; vendor preset: enabled)
@@ -3138,20 +3141,11 @@ root@ird-6-0:~# systemctl status docker
            └─19726 docker-containerd -l unix:///var/run/docker/libcontainerd/docker-containerd.sock --metrics-interval=0 --start-timeout 2m --state-dir /var/run/docker/libc
 
 Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.902256104Z" level=warning msg="Your kernel does not support cgroup rt period"
-Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.902588876Z" level=warning msg="Your kernel does not support cgroup rt runtime"
-Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.903806882Z" level=info msg="Loading containers: start."
-Apr 27 07:53:40 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:40.956442270Z" level=info msg="Firewalld running: false"
-Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.203237753Z" level=info msg="Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon 
-Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.286418193Z" level=info msg="Loading containers: done."
-Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.353034074Z" level=info msg="Daemon has completed initialization"
-Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.353699286Z" level=info msg="Docker daemon" commit=4845c56 graphdriver=aufs version=17.04.0-ce
-Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.390197980Z" level=info msg="API listen on [::]:2376"
-Apr 27 07:53:41 ird-6-0 dockerd[19718]: time="2017-04-27T07:53:41.390186452Z" level=info msg="API listen on /var/run/docker.sock"
-lines 1-21/21 (END)
 [2]+  Stopped                 systemctl status docker
+```
 
-# visaulaition fichier service indiquant comment a été lancé docker avec quelles daemons options
-root@ird-6-0:~# vi /etc/systemd/system/docker.service
+```
+# file /etc/systemd/system/docker.service
 
 [Service]
 ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --storage-driver aufs --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=digitalocean
@@ -3165,9 +3159,9 @@ Environment=
 WantedBy=multi-user.target
 ~        
 
+```
 
-
-
+```ruby
 Ex 1.2
 root@ird-6-0:~# sudo service docker stop
 root@ird-6-0:~# sudo dockerd -D &
