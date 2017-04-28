@@ -5836,6 +5836,79 @@ registry                             2.5                 182810e6ba8c        4 m
 trainingteam/nginx                   latest              7a1b7351fc6b        7 months ago        183MB
 robtec/webdis                        <none>              9ed2bcc42ba8        10 months ago       300MB
 root@ird-6-0:~/orchestration-workshop/dockercoins#
+
+
+
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_hasher:1.0
+The push refers to a repository [docker.io/18092004/dockercoins_hasher]
+66d961164d0a: Pushed 
+617f4380e2c2: Pushed 
+5d1a07148c05: Pushed 
+deecbb7dbe6c: Pushed 
+05f882941028: Mounted from library/ruby 
+e07bfdb2a934: Mounted from library/ruby 
+0598949a9cab: Mounted from library/ruby 
+7b1b6293e1d4: Mounted from library/ruby 
+9f8566ee5135: Mounted from library/ruby 
+1.0: digest: sha256:f3021fff97204a8f4c0b007e44927decddc77030c13256e2ba5d18f1b04ced57 size: 2205
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_rng
+18092004/dockercoins_rng      18092004/dockercoins_rng:1.0  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_rng:1.0 
+The push refers to a repository [docker.io/18092004/dockercoins_rng]
+e8b0ef269d0a: Pushed 
+ccd13231b1ac: Pushed 
+cf1782ee6739: Mounted from library/python 
+3cacaf09fa56: Mounted from library/python 
+af4997faab5b: Mounted from library/python 
+9f8566ee5135: Mounted from 18092004/dockercoins_hasher 
+1.0: digest: sha256:6a96037db81a1139676b7b02dc50bba0c84961edcfa22b82257f547eaf619db0 size: 1575
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_webui:1.0 
+The push refers to a repository [docker.io/18092004/dockercoins_webui]
+668858c595fa: Pushed 
+251fa0018033: Pushed 
+38817412f3ca: Pushed 
+106c9cd72c81: Pushed 
+a3214043a02d: Mounted from library/node 
+83767870500e: Mounted from library/node 
+c694e253d6c7: Mounted from library/node 
+9dfe0682ca78: Mounted from library/node 
+682e7cee9d37: Mounted from library/elasticsearch 
+295d6a056bfd: Mounted from library/elasticsearch 
+1.0: digest: sha256:14f1c8bf0af947ef036ff38dc159755c37f76b82837afa98480d4e3a7e4ee845 size: 2419
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_webui:1.0 
+The push refers to a repository [docker.io/18092004/dockercoins_webui]
+668858c595fa: Pushed 
+251fa0018033: Pushed 
+38817412f3ca: Pushed 
+106c9cd72c81: Pushed 
+a3214043a02d: Mounted from library/node 
+83767870500e: Mounted from library/node 
+c694e253d6c7: Mounted from library/node 
+9dfe0682ca78: Mounted from library/node 
+682e7cee9d37: Mounted from library/elasticsearch 
+295d6a056bfd: Mounted from library/elasticsearch 
+1.0: digest: sha256:14f1c8bf0af947ef036ff38dc159755c37f76b82837afa98480d4e3a7e4ee845 size: 2419
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_worker
+18092004/dockercoins_worker      18092004/dockercoins_worker:1.0  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_worker
+18092004/dockercoins_worker      18092004/dockercoins_worker:1.0  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_worker
+18092004/dockercoins_worker      18092004/dockercoins_worker:1.0  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker push 18092004/dockercoins_worker:1.0 
+The push refers to a repository [docker.io/18092004/dockercoins_worker]
+234b2e2eb671: Pushed 
+9cd2c92aeb9c: Pushed 
+309a7085dac4: Pushed 
+cf1782ee6739: Mounted from 18092004/dockercoins_rng 
+3cacaf09fa56: Mounted from 18092004/dockercoins_rng 
+af4997faab5b: Mounted from 18092004/dockercoins_rng 
+9f8566ee5135: Mounted from 18092004/dockercoins_rng 
+1.0: digest: sha256:51211b03b669d7ccce2b0c8f5cdf4650a26d64e936e6d2f5a7559bb587ba1018 size: 1786
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+
+
+
 ```
 ## Url
 
