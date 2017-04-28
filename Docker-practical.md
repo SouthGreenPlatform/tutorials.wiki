@@ -81,7 +81,6 @@ using a Docker client on ubuntu 16.03
 - [Connecting containers to multiple networks `docker netkwork connect`](#docker-network-connect)
 - [Displaying port with `docker port'](#displaying-port)
 
-
 ### Controlling Docker Daemon 
 - [Running as a service `sudo service docker`](#daemon-start-stop)
 - [Docker daemon upstart configuration file](#daemon-configuration-file)
@@ -89,9 +88,7 @@ using a Docker client on ubuntu 16.03
 ### Docker Content Trust
 - [Publishing a signed image](#publishing-signed-image)
 
-
 ### Docker machine
-
 - [Installation docker-machine](#installation-docker-machine)
 - [Creating a host `docker-machine create`](#creating-host)
 - [Listing host `docker-machine ls`](#listing-host)
@@ -3251,16 +3248,23 @@ root@ird-6-0:~# journalctl -u docker.service
 <a name="publishing-signed-image"></a>
 
 ```ruby
+
 root@ird-6-0:~# sudo service docker start
+
+# Login to your Docker Hub account on your terminal
 root@ird-6-0:~# docker login 
 Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
 Username (18092004): 
 Password: 
 Login Succeeded
+
+# Pull the latest Ubuntu image
 root@ird-6-0:~# docker pull ubuntu:latest
 latest: Pulling from library/ubuntu
 Digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028
 Status: Image is up to date for ubuntu:latest
+
+# check images
 root@ird-6-0:~# docker images 
 REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
 myimage                   latest              6ad0afd0e636        19 hours ago        259MB
@@ -3269,26 +3273,14 @@ test                      1.0                 dc66e7a6ac88        22 hours ago  
 18092004/javahelloworld   1.1                 a6121ec6a6c4        23 hours ago        584MB
 18092004/javahelloworld   1.0                 91473d3b8a90        24 hours ago        584MB
 tranchant/mynewjava       1.0                 91473d3b8a90        24 hours ago        584MB
-<none>                    <none>              0b4cf47b7c50        24 hours ago        584MB
-<none>                    <none>              3d7b25481bda        24 hours ago        584MB
-<none>                    <none>              bf1fe4d91e25        24 hours ago        584MB
-<none>                    <none>              73facd5d728a        24 hours ago        584MB
 tranchant/mynewimage      1.0                 1cb383192409        25 hours ago        259MB
-<none>                    <none>              29d150b1bfed        25 hours ago        259MB
-<none>                    <none>              227336e84e7a        25 hours ago        259MB
-<none>                    <none>              5e3ec5deaf88        42 hours ago        260MB
-<none>                    <none>              d02c8732fe4c        42 hours ago        260MB
 tranchant/myimage         1.1                 2bb7abf1ab43        43 hours ago        259MB
 18092004/myimage          1.0                 06bf6c7e7ce0        43 hours ago        259MB
 tranchant/myimage         1.0                 06bf6c7e7ce0        43 hours ago        259MB
 tomcat                    latest              1f6eab5f63d3        2 days ago          367MB
 ubuntu                    latest              f7b3f317ec73        2 days ago          117MB
 ubuntu                    14.04               302fa07d8117        2 weeks ago         188MB
-centos                    7                   a8493f5f50ff        2 weeks ago         192MB
-nginx                     latest              5766334bdaa0        2 weeks ago         183MB
-busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
-java                      7                   5dc48a6b75af        3 months ago        584MB
-trainingteam/nginx        latest              7a1b7351fc6b        7 months ago        183MB
+
 root@ird-6-0:~# docker tag ubuntu:latest 18092004/trustedubuntu:latest
 root@ird-6-0:~# docker images
 REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
@@ -3298,19 +3290,10 @@ test                      1.0                 dc66e7a6ac88        22 hours ago  
 18092004/javahelloworld   1.1                 a6121ec6a6c4        23 hours ago        584MB
 18092004/javahelloworld   1.0                 91473d3b8a90        24 hours ago        584MB
 tranchant/mynewjava       1.0                 91473d3b8a90        24 hours ago        584MB
-<none>                    <none>              0b4cf47b7c50        24 hours ago        584MB
-<none>                    <none>              3d7b25481bda        24 hours ago        584MB
-<none>                    <none>              bf1fe4d91e25        24 hours ago        584MB
-<none>                    <none>              73facd5d728a        24 hours ago        584MB
 tranchant/mynewimage      1.0                 1cb383192409        25 hours ago        259MB
-<none>                    <none>              29d150b1bfed        25 hours ago        259MB
-<none>                    <none>              227336e84e7a        25 hours ago        259MB
-<none>                    <none>              5e3ec5deaf88        42 hours ago        260MB
-<none>                    <none>              d02c8732fe4c        42 hours ago        260MB
 tranchant/myimage         1.1                 2bb7abf1ab43        43 hours ago        259MB
 18092004/myimage          1.0                 06bf6c7e7ce0        43 hours ago        259MB
 tranchant/myimage         1.0                 06bf6c7e7ce0        43 hours ago        259MB
-tomcat                    latest              1f6eab5f63d3        2 days ago          367MB
 18092004/trustedubuntu    latest              f7b3f317ec73        2 days ago          117MB
 ubuntu                    latest              f7b3f317ec73        2 days ago          117MB
 ubuntu                    14.04               302fa07d8117        2 weeks ago         188MB
@@ -3319,6 +3302,8 @@ nginx                     latest              5766334bdaa0        2 weeks ago   
 busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
 java                      7                   5dc48a6b75af        3 months ago        584MB
 trainingteam/nginx        latest              7a1b7351fc6b        7 months ago        183MB
+
+# Push the image to Docker Hub
 root@ird-6-0:~# docker push 18092004/trustedubuntu:latest 
 The push refers to a repository [docker.io/18092004/trustedubuntu]
 73e5d2de6e3e: Mounted from library/ubuntu 
@@ -3328,13 +3313,19 @@ a1a54d352248: Mounted from library/ubuntu
 9d3227c1793b: Mounted from library/ubuntu 
 latest: digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028 size: 1357
 
+# Login to your Docker Hub account on a browser and check to make sure you can find your new Repository and Tag
+
+# Enable content trust by setting the environment variable
 root@ird-6-0:~# export DOCKER_CONTENT_TRUST=1
+
+# Try and run a container using your trustedubuntu image
+# This is because the image we are trying to run the container from is not signed.
 root@ird-6-0:~# docker run -it 18092004/trustedubuntu:latest 
 docker: Error: remote trust data does not exist for docker.io/18092004/trustedubuntu: notary.docker.io does not have trust data for docker.io/18092004/trustedubuntu.
 See 'docker run --help'.
-root@ird-6-0:~# 
 
-retag avec certifcat + push
+# retag avec certifcat + push
+# Tag your trustedubuntu image again as 1.0
 root@ird-6-0:~# docker tag 18092004/trustedubuntu:latest 18092004/trustedubuntu:1.0
 root@ird-6-0:~# docker images 
 REPOSITORY                TAG                 IMAGE ID            CREATED             SIZE
@@ -3344,15 +3335,7 @@ test                      1.0                 dc66e7a6ac88        22 hours ago  
 18092004/javahelloworld   1.1                 a6121ec6a6c4        23 hours ago        584MB
 tranchant/mynewjava       1.0                 91473d3b8a90        24 hours ago        584MB
 18092004/javahelloworld   1.0                 91473d3b8a90        24 hours ago        584MB
-<none>                    <none>              0b4cf47b7c50        24 hours ago        584MB
-<none>                    <none>              3d7b25481bda        24 hours ago        584MB
-<none>                    <none>              bf1fe4d91e25        24 hours ago        584MB
-<none>                    <none>              73facd5d728a        24 hours ago        584MB
 tranchant/mynewimage      1.0                 1cb383192409        25 hours ago        259MB
-<none>                    <none>              29d150b1bfed        25 hours ago        259MB
-<none>                    <none>              227336e84e7a        25 hours ago        259MB
-<none>                    <none>              5e3ec5deaf88        42 hours ago        260MB
-<none>                    <none>              d02c8732fe4c        42 hours ago        260MB
 tranchant/myimage         1.1                 2bb7abf1ab43        43 hours ago        259MB
 18092004/myimage          1.0                 06bf6c7e7ce0        43 hours ago        259MB
 tranchant/myimage         1.0                 06bf6c7e7ce0        43 hours ago        259MB
@@ -3366,6 +3349,8 @@ nginx                     latest              5766334bdaa0        2 weeks ago   
 busybox                   latest              00f017a8c2a6        6 weeks ago         1.11MB
 java                      7                   5dc48a6b75af        3 months ago        584MB
 trainingteam/nginx        latest              7a1b7351fc6b        7 months ago        183MB
+
+# Push your new image tag to Docker Hub. You will be prompted for a root key passphrase and repository key passphrase. 
 root@ird-6-0:~# docker push 18092004/trustedubuntu:1.0 
 The push refers to a repository [docker.io/18092004/trustedubuntu]
 73e5d2de6e3e: Layer already exists 
@@ -3387,8 +3372,9 @@ Enter passphrase for new repository key with ID de2d8d8 (docker.io/18092004/trus
 Repeat passphrase for new repository key with ID de2d8d8 (docker.io/18092004/trustedubuntu): 
 Finished initializing "docker.io/18092004/trustedubuntu"
 Successfully signed "docker.io/18092004/trustedubuntu":1.0
-root@ird-6-0:~# cd .
-./       ../      .cache/  .docker/ .ssh/    
+
+
+# check key  
 root@ird-6-0:~# cd .docker/trust/private/root_keys/
 root@ird-6-0:~/.docker/trust/private/root_keys# ls
 6e95bc83a249dd32e0b453e7816cfa7d515ca4d8af3b8da56023a53c8d3040b1.key
@@ -3404,15 +3390,15 @@ AoTTqmBrzR3AB3zunlTJJTWxbmYnJ0aohQAw4PL4Eyc=
 -----END EC PRIVATE KEY-----
 root@ird-6-0:~/.docker/trust/private/root_keys# cd 
 
-#certicat image
+#check image key 
 root@ird-6-0:~/.docker/trust/private/tuf_keys/docker.io/18092004/trustedubuntu# readlink -f de2d8d8fab22f079c326d6db512ac7faaadbecdae984573b5436cdb8c3270534.key 
 /root/.docker/trust/private/tuf_keys/docker.io/18092004/trustedubuntu/de2d8d8fab22f079c326d6db512ac7faaadbecdae984573b5436cdb8c3270534.key
-root@ird-6-0:~/.docker/trust/private/tuf_keys/docker.io/18092004/trustedubuntu# 
 
 #certificat
 root@ird-6-0:~# docker run -it 18092004/trustedubuntu:latest 
 docker: No trust data for latest.
 See 'docker run --help'.
+
 root@ird-6-0:~# docker run -it 18092004/trustedubuntu:1.0 
 root@70516e4a17b6:/# exit
 exit
@@ -3420,13 +3406,20 @@ root@ird-6-0:~# docker run -it ubuntu:latest
 root@770d03c14c8d:/# exit
 exit
 
-#unset
-
+# The same image tag can be signed and unsigned
+# Turn off content trust
 root@ird-6-0:~# unset DOCKER_CONTENT_TRUST
+
+# Run a container using the trustedubuntu:1.0 image from Exercise 3.2. 
+# Get terminal access into the container
 root@ird-6-0:~# docker run -it 18092004/trustedubuntu:1.0 
+
+# Add a file called unsigned.txt and exit
 root@62f969ec88d7:/# touch unsigned.txt
 root@62f969ec88d7:/# exit
 exit
+
+
 root@ird-6-0:~# docker ps -a
 CONTAINER ID        IMAGE                        COMMAND                  CREATED             STATUS                           PORTS                         NAMES
 62f969ec88d7        18092004/trustedubuntu:1.0   "/bin/bash"              30 seconds ago      Exited (0) 19 seconds ago                                      peaceful_lumiere
@@ -3438,8 +3431,12 @@ bbdb23f8b127        nginx                        "nginx -g 'daemon ..."   19 hou
 90060b15d155        ubuntu:14.04                 "/bin/bash"              20 hours ago        Exited (255) About an hour ago                                 ubuntu3
 a7db47e51868        ubuntu:14.04                 "bash"                   20 hours ago        Exited (255) About an hour ago                                 ubuntu2
 a83bc1d603a1        ubuntu:14.04                 "/bin/bash"              20 hours ago        Exited (255) About an hour ago                                 ubuntu1
+
+# Commit the container as a new unsigned image with the 1.0 tag.
 root@ird-6-0:~# docker commit 62f969ec88d7 18092004/trustedubuntu:1.0 
 sha256:b24aed948f426798938d8d0b7a1382c93f6f86ed0c70e6205099a2958ee49071
+
+# Push the unsigned image to Docker Hub
 root@ird-6-0:~# docker push 18092004/trustedubuntu:1.0 
 The push refers to a repository [docker.io/18092004/trustedubuntu]
 4dee7b676842: Pushed 
@@ -3450,28 +3447,8 @@ a1a54d352248: Layer already exists
 9d3227c1793b: Layer already exists 
 1.0: digest: sha256:6a4bfe4e9b635fe9fdbe41b594cb18d7c0a5ea37fe9a9388f857cf383245908d size: 1564
 
-
-# connect node1
-MacBook-Pro-de-Christine:~ tranchan$ ssh 159.203.75.217 -l root
-The authenticity of host '159.203.75.217 (159.203.75.217)' can't be established.
-RSA key fingerprint is 4f:6e:0f:77:51:4a:90:f8:6e:15:fa:a7:e0:cf:d9:29.
-Are you sure you want to continue connecting (yes/no)? yes
-Warning: Permanently added '159.203.75.217' (RSA) to the list of known hosts.
-root@159.203.75.217's password: 
-Welcome to Ubuntu 16.04.2 LTS (GNU/Linux 4.4.0-72-generic x86_64)
-
- * Documentation:  https://help.ubuntu.com
- * Management:     https://landscape.canonical.com
- * Support:        https://ubuntu.com/advantage
-
-  Get cloud support with Ubuntu Advantage Cloud Guest:
-    http://www.ubuntu.com/business/services/cloud
-
-5 packages can be updated.
-0 updates are security updates.
-
-
-*** System restart required ***
+# Switch over to the Node 1 instance
+# Run a container with a bash terminal using the trustedubuntu:1.0 image
 root@ird-6-1:~# docker run -it 18092004/trustedubuntu:1.0 bash
 Unable to find image '18092004/trustedubuntu:1.0' locally
 1.0: Pulling from 18092004/trustedubuntu
@@ -3483,10 +3460,14 @@ f56970a44fd4: Pull complete
 b2979c74c7f5: Pull complete 
 Digest: sha256:6a4bfe4e9b635fe9fdbe41b594cb18d7c0a5ea37fe9a9388f857cf383245908d
 Status: Downloaded newer image for 18092004/trustedubuntu:1.0
+
 root@a37f289af87c:/# ls 
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  unsigned.txt  usr  var
+
 root@a37f289af87c:/# exit
 exit
+
+# Run another container using the same image but this time run it with content trust enabled
 root@ird-6-1:~# docker run -it --disable-content-trust=false 18092004/trustedubuntu:1.0 bash
 Unable to find image '18092004/trustedubuntu:1.0' locally
 sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028: Pulling from 18092004/trustedubuntu
@@ -3498,13 +3479,16 @@ f56970a44fd4: Already exists
 Digest: sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028
 Status: Downloaded newer image for 18092004/trustedubuntu@sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028
 Tagging 18092004/trustedubuntu@sha256:f3a61450ae43896c4332bda5e78b453f4a93179045f20c8181043b26b5e79028 as 18092004/trustedubuntu:1.0
+
+# Notice it is not present because our signed image is currently slightly older than the unsigned image and we did not create that file in it
 root@89bd9ce857fe:/# ls
 bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
-root@89bd9ce857fe:/# 
 
+# Cleanup
+unset DOCKER_CONTENT_TRUST
 ```
 
-# Registry
+# Run your Own Registry Server
 
 ```ruby
 # EX4.1 – Setup a registry server
