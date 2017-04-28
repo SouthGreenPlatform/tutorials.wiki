@@ -3243,9 +3243,8 @@ root@ird-6-0:~# sudo service docker start
 root@ird-6-0:~# journalctl -u docker.service                    
 ```
 
-# Docker Content Trust
-
 <a name="publishing-signed-image"></a>
+# Publishing a signed image
 
 ```ruby
 
