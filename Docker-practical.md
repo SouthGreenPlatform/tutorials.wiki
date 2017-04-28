@@ -81,6 +81,12 @@ using a Docker client on ubuntu 16.03
 - [Connecting containers to multiple networks `docker netkwork connect`](#docker-network-connect)
 - [Displaying port with `docker port'](#displaying-port)
 
+
+## Controlling the Docker Daemon 
+
+- [Start and stop docker daemon](#daemon-start-stop)
+
+
 ### Docker machine
 
 - [Installation docker-machine](#installation-docker-machine)
@@ -3006,7 +3012,8 @@ docker run -d -p 80:80 -p 81:8080 nginx
 <a name="displaying-port"></a>
 ## Displaying port with `docker port'
 
-`docker port <container name>``
+`docker port <container name>`
+
 ```ruby
 root@ird-6-0:~# docker run -d -p 80:80 nginx
 bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a
@@ -3014,12 +3021,13 @@ bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a
 root@ird-6-0:~# docker port bbdb23f8b1279f333881394291578d4406a837b96f448c4ae160f8615c06ab0a
 80/tcp -> 0.0.0.0:80
 
-http://159.203.67.250/:80
+# go to your browser : http://159.203.67.250/:80
 ```
 
 
-### Advanced docker topics
+# Controlling the Docker Daemon Advanced 
 
+<a name="daemon-start-stop"></a>
 ### Start and stop docker daemon
 
 ```ruby
