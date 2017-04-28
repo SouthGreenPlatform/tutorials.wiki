@@ -88,6 +88,9 @@ using a Docker client on ubuntu 16.03
 ### Docker Content Trust
 - [Publishing a signed image](#publishing-signed-image)
 
+### Run your Own Registry Server
+- [Setup a registry server](#setup-registry-server)
+
 ### Docker machine
 - [Installation docker-machine](#installation-docker-machine)
 - [Creating a host `docker-machine create`](#creating-host)
@@ -98,82 +101,7 @@ using a Docker client on ubuntu 16.03
 ```ruby
 root@ird-6-0:~# docker swarm init
 Error response from daemon: could not choose an IP address to advertise since this system has multiple addresses on interface eth0 (159.203.67.250 and 10.17.0.46) - specify one with --advertise-addr
-root@ird-6-0:~# docker swar init -h
-Flag shorthand -h has been deprecated, please use --help
 
-Usage: docker COMMAND
-
-A self-sufficient runtime for containers
-
-Options:
-      --config string      Location of client config files (default "/root/.docker")
-  -D, --debug              Enable debug mode
-      --help               Print usage
-  -H, --host list          Daemon socket(s) to connect to (default [])
-  -l, --log-level string   Set the logging level ("debug"|"info"|"warn"|"error"|"fatal") (default "info")
-      --tls                Use TLS; implied by --tlsverify
-      --tlscacert string   Trust certs signed only by this CA (default "/root/.docker/ca.pem")
-      --tlscert string     Path to TLS certificate file (default "/root/.docker/cert.pem")
-      --tlskey string      Path to TLS key file (default "/root/.docker/key.pem")
-      --tlsverify          Use TLS and verify the remote
-  -v, --version            Print version information and quit
-
-Management Commands:
-  container   Manage containers
-  image       Manage images
-  network     Manage networks
-  node        Manage Swarm nodes
-  plugin      Manage plugins
-  secret      Manage Docker secrets
-  service     Manage services
-  stack       Manage Docker stacks
-  swarm       Manage Swarm
-  system      Manage Docker
-  volume      Manage volumes
-
-Commands:
-  attach      Attach to a running container
-  build       Build an image from a Dockerfile
-  commit      Create a new image from a container's changes
-  cp          Copy files/folders between a container and the local filesystem
-  create      Create a new container
-  diff        Inspect changes to files or directories on a container's filesystem
-  events      Get real time events from the server
-  exec        Run a command in a running container
-  export      Export a container's filesystem as a tar archive
-  history     Show the history of an image
-  images      List images
-  import      Import the contents from a tarball to create a filesystem image
-  info        Display system-wide information
-  inspect     Return low-level information on Docker objects
-  kill        Kill one or more running containers
-  load        Load an image from a tar archive or STDIN
-  login       Log in to a Docker registry
-  logout      Log out from a Docker registry
-  logs        Fetch the logs of a container
-  pause       Pause all processes within one or more containers
-  port        List port mappings or a specific mapping for the container
-  ps          List containers
-  pull        Pull an image or a repository from a registry
-  push        Push an image or a repository to a registry
-  rename      Rename a container
-  restart     Restart one or more containers
-  rm          Remove one or more containers
-  rmi         Remove one or more images
-  run         Run a command in a new container
-  save        Save one or more images to a tar archive (streamed to STDOUT by default)
-  search      Search the Docker Hub for images
-  start       Start one or more stopped containers
-  stats       Display a live stream of container(s) resource usage statistics
-  stop        Stop one or more running containers
-  tag         Create a tag TARGET_IMAGE that refers to SOURCE_IMAGE
-  top         Display the running processes of a container
-  unpause     Unpause all processes within one or more containers
-  update      Update configuration of one or more containers
-  version     Show the Docker version information
-  wait        Block until one or more containers stop, then print their exit codes
-
-Run 'docker COMMAND --help' for more information on a command.
 root@ird-6-0:~# docker swarm init -h
 Flag shorthand -h has been deprecated, please use --help
 
@@ -194,6 +122,7 @@ Options:
       --max-snapshots uint              Number of additional Raft snapshots to retain
       --snapshot-interval uint          Number of log entries between Raft snapshots (default 10000)
       --task-history-limit int          Task history retention limit (default 5)
+
 root@ird-6-0:~# docker swarm init --advertise-addr 159.203.67.250
 Swarm initialized: current node (4xu1niz6wea3cwzpdlhc0n1x3) is now a manager.
 
@@ -3487,10 +3416,14 @@ bin  boot  dev  etc  home  lib  lib64  media  mnt  opt  proc  root  run  sbin  s
 unset DOCKER_CONTENT_TRUST
 ```
 
+
 # Run your Own Registry Server
 
+<a name="setup-registry-server"></a>
+## Setup a registry server
+
 ```ruby
-# EX4.1 – Setup a registry server
+# 
 root@ird-6-0:~# docker run -d -p 5000:5000 registry:2.5
 Unable to find image 'registry:2.5' locally
 2.5: Pulling from library/registry
