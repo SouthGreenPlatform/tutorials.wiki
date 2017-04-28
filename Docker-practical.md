@@ -84,7 +84,9 @@ using a Docker client on ubuntu 16.03
 
 ### Controlling Docker Daemon 
 - [Running as a service `sudo service docker`](#daemon-start-stop)
+- [Docker daemon upstart configuration file](#daemon-configuration-file)
 
+### 
 
 ### Docker machine
 
@@ -3093,7 +3095,9 @@ root@ird-6-0:~# service docker start
 
 ```
 
-Docker daemon upstart configuration file
+<a name="daemon-configuration-file"></a>
+### Docker daemon upstart configuration file
+
 
 ```ruby
 
