@@ -76,8 +76,9 @@ using a Docker client on ubuntu 16.03
 - [`VOLUME` specified in dockerfile](#volume-tag-dockerfile)
 
 ### Network
-- [Viewing network `docker netkwork inspect` ](#docker-network-inspect)
-
+- [Checking container network `docker netkwork inspect` ](#docker-network-inspect)
+- [Creating your own network `docker netkwork create`](#docker-network-create)
+- [Connecting containers to multiple networks `docker netkwork connect`](#docker-network-connect)
 
 ### Docker machine
 
@@ -2558,10 +2559,6 @@ root@ird-6-0:~# tail -f /var/lib/docker/volumes/nginx_logs/_data/access.log
 80.215.220.112 - - [26/Apr/2017:12:39:08 +0000] "GET / HTTP/1.1" 200 29 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
 80.215.220.112 - - [26/Apr/2017:12:39:09 +0000] "GET /favicon.ico HTTP/1.1" 404 571 "http://159.203.67.250:32779/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
 80.215.220.112 - - [26/Apr/2017:12:40:19 +0000] "GET / HTTP/1.1" 200 51 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
-
-
-
-
 80.215.220.112 - - [26/Apr/2017:12:42:17 +0000] "GET / HTTP/1.1" 304 0 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36" "-"
 ^Z
 [1]+  Stopped                 tail -f /var/lib/docker/volumes/nginx_logs/_data/access.log
@@ -2632,7 +2629,7 @@ host                host
 ````
 
 <a name="docker-network-inspect"></a>
-## Getting network information `docker netkwork inspect` 
+##Checking container network `docker netkwork inspect` 
 
 ```ruby
 root@ird-6-0:~# docker stop $(docker  ps -aq)
@@ -2698,9 +2695,7 @@ ping: unknown host ubuntu1
 root@a7db47e51868:/# root@ird-6-0:~# 
 
 
-
-
-root@a7db47e51868:/# ronetwork inspect bridge -it ubuntu:14.04 bash
+root@a7db47e51868:/# network inspect bridge -it ubuntu:14.04 bash
 [
     {
         "Name": "bridge",
@@ -2750,23 +2745,45 @@ root@a7db47e51868:/# ronetwork inspect bridge -it ubuntu:14.04 bash
 ]
 root@ird-6-0:~# 
 
-
-
-
 ````
 
+<a name="docker-network-create"></a>
+## Creating your own network `docker netkwork create` 
+Two types of networks can be created : 
+* A bridge network is very similar to the docker0 network (the default bridge network we’ve seen)
+* An Overlay network can span across multiple hosts
+
+#### Creating a bridge network
+* Use the `--driver` option in `docker network create` 
+
+`docker network create --driver bridge my_bridge`
+
+* launch a container with this a specified bridge
+
+`docker run -d -it --net=bridge_name --name container_name ubuntu:14.04 `
+
 ```ruby
+# Create a new bridge network called my_bridge
 root@ird-6-0:~# docker network create --driver bridge my_bridge
 ded4841859fd644ec6b926d45d43f7ec02a1f2557908c5855126e769e43b3c52
+
+# Verify the network was successfully created by running
 root@ird-6-0:~# docker network ls
 NETWORK ID          NAME                DRIVER              SCOPE
 bb54616150c9        bridge              bridge              local
 11d63bd3106c        host                host                local
 ded4841859fd        my_bridge           bridge              local
 691b702b8f08        none                null                local
+
+# Launch an Ubuntu container (called ubuntu3) in the background on the my_bridge network 
 root@ird-6-0:~# docker run -d -it --net=my_bridge --name ubuntu3 ubuntu:14.04 
 90060b15d155bb433bb4ceb3e1df5e0ce366490c892d0237747e43f742b32276
+
+# Launch an Ubuntu container (called ubuntu4) in the background on the my_bridge network 
 root@ird-6-0:~# docker run -it --net=my_bridge --name ubuntu4 ubuntu:14.04 
+
+# Try to ping the ubuntu1 or ubuntu2 containers from Exercise 9.1
+# those containers are on a different network and we will get no response
 root@a21005c93880:/# ping ubuntu1     
 ping: unknown host ubuntu1
 root@a21005c93880:/# ping ubuntu2
@@ -2781,8 +2798,6 @@ root@a21005c93880:/# ping ubuntu4
 PING ubuntu4 (172.18.0.3) 56(84) bytes of data.
 64 bytes from a21005c93880 (172.18.0.3): icmp_seq=1 ttl=64 time=0.074 ms
 64 bytes from a21005c93880 (172.18.0.3): icmp_seq=2 ttl=64 time=0.716 ms
-
-
 ^Z
 [2]+  Stopped                 ping ubuntu4
 root@a21005c93880:/# exit        
@@ -2791,8 +2806,14 @@ There are stopped jobs.
 root@a21005c93880:/# exit
 exit
 root@ird-6-0:~# 
+```
 
+<a name="docker-network-connect"></a>
+## Connecting containers to multiple networks `docker netkwork connect` 
 
+`docker network connect [network name] [container name]`
+
+```ruby
 root@ird-6-0:~# docker network connect my_bridge ubuntu2
 root@ird-6-0:~# docker network inspect bridge 
 [
@@ -2842,6 +2863,7 @@ root@ird-6-0:~# docker network inspect bridge
         "Labels": {}
     }
 ]
+
 root@ird-6-0:~# docker network inspect my_bridge
 [
     {
@@ -5854,6 +5876,222 @@ iev0bfpd6pxw        tartampion_hasher   replicated          1/1                 
 lwyvutx4r9fo        tartampion_redis    replicated          1/1                 redis:latest
 zahqsgwpypfm        tartampion_webui    replicated          1/1                 18092004/dockercoins_webui:1.0
 root@ird-6-0:~/orchestration-workshop/dockercoins# 
+```
+
+```ruby
+# n augmente pas tant que ça en mode swarm avec 
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker service update tartampion_worker --replicas 10
+tartampion_worker
+root@ird-6-0:~/orchestration-workshop/dockercoins# 
+
+
+# Global scheduling
+# Distribue un service sur chacn des noeud <=> mode replicat
+
+# suppression service
+# deployer avec stack
+# suppression stack cree qui utlise le port 8080
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker stack rm tartampion
+Removing service tartampion_rng
+Removing service tartampion_worker
+Removing service tartampion_hasher
+Removing service tartampion_redis
+Removing service tartampion_webui
+Removing network tartampion_default
+root@ird-6-0:~/orchestration-worksho
+
+# ficher dockercompose.yaml
+#version qui supporte swarm
+version: "3"
+
+services:
+  rng:
+    #build: rng
+    image: 18092004/dockercoins_rng:1.0
+    ports:
+      - "8001:80"
+    deploy:
+      mode: global ## add
+
+  hasher:
+    #build: hasher
+    image: 18092004/dockercoins_hasher:1.0
+    ports:
+      - "8002:80"
+
+  webui:
+    #build: webui
+    image: 18092004/dockercoins_webui:1.0
+    ports:
+      - "8080:80"
+    volumes:
+      - "./webui/files/:/files/"
+
+  redis:
+    image: redis
+
+  worker:
+    #build: worker
+   image: 18092004/dockercoins_worker:1.0
+   deploy:
+     replicas: 10 ### add
+```
+
+```ruby
+# rolling update
+```
+
+```ruby
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker stack deploy -c docker-compose.yml tartampion
+Creating network tartampion_default
+Creating service tartampion_hasher
+Creating service tartampion_webui
+Creating service tartampion_redis
+Creating service tartampion_worker
+Creating service tartampion_rng
+root@ird-6-0:~/orchestration-workshop/dockercoins#
+
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker service ls
+ID                  NAME                MODE                REPLICAS            IMAGE
+3f8qhj004ky0        tartampion_worker   replicated          10/10               18092004/dockercoins_worker:1.0
+hlnbcowxsro2        tartampion_hasher   replicated          1/1                 18092004/dockercoins_hasher:1.0
+so7vqd499rw8        tartampion_rng      global              3/3                 18092004/dockercoins_rng:1.0
+uccsjcmekti5        tartampion_redis    replicated          1/1                 redis:latest
+zcj0xiqwpvgt        tartampion_webui    replicated          0/1                 18092004/dockercoins_webui:1.0
+
+
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker build -t 18092004/dockercoins_worker:1.1 .
+Sending build context to Docker daemon  4.608kB
+Step 1/5 : FROM python:alpine
+ ---> 02dcd3de5240
+Step 2/5 : RUN pip install redis
+ ---> Using cache
+ ---> da689afe436c
+Step 3/5 : RUN pip install requests
+ ---> Using cache
+ ---> 94c00bd8c635
+Step 4/5 : COPY worker.py /
+ ---> 40a3147bb558
+Removing intermediate container 557b2c62309e
+Step 5/5 : CMD python worker.py
+ ---> Running in b5cd5182f1c5
+ ---> 44c003645cc6
+Removing intermediate container b5cd5182f1c5
+Successfully built 44c003645cc6
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker push 18092004/dockercoins_worker:1.1
+The push refers to a repository [docker.io/18092004/dockercoins_worker]
+f21acff3af6a: Pushed 
+9cd2c92aeb9c: Layer already exists 
+309a7085dac4: Layer already exists 
+cf1782ee6739: Layer already exists 
+3cacaf09fa56: Layer already exists 
+af4997faab5b: Layer already exists 
+9f8566ee5135: Layer already exists 
+1.1: digest: sha256:2f54775be6b3cb45e226493b3b010a6f9af70d1f4246a50a849ed361c78260ff size: 1786
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# 
+
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service update tartampion_worker --image 18092004/dockercoins_worker:1.1
+tartampion_worker
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# 
+
+root@ird-6-0:~# watch -n1 "docker service ps tartampion_worker | grep -v Shutdown.*Shutdown"
+
+Every 1.0s: docker service ps tartampion_worker | grep -v Shutdown.*Shutdown                                                                 Fri Apr 28 09:48:51 2017
+
+ID                  NAME                      IMAGE                             NODE                DESIRED STATE       CURRENT STATE            ERROR
+PORTS
+y4t47ja8d3ga        tartampion_worker.1       18092004/dockercoins_worker:1.0   ird-6-1             Running             Running 13 minutes ago
+jw2tftjhanzx        tartampion_worker.2       18092004/dockercoins_worker:1.1   ird-6-0             Running             Running 5 seconds ago
+oiubrrhf8j1l        tartampion_worker.3       18092004/dockercoins_worker:1.0   ird-6-2             Running             Running 13 minutes ago
+qbo72wdcj34u        tartampion_worker.4       18092004/dockercoins_worker:1.0   ird-6-0             Running             Running 13 minutes ago
+x6k60075614c        tartampion_worker.5       18092004/dockercoins_worker:1.0   ird-6-1             Running             Running 13 minutes ago
+i3yewov2upnp        tartampion_worker.6       18092004/dockercoins_worker:1.0   ird-6-1             Running             Running 13 minutes ago
+udgzzgtuwwxy        tartampion_worker.7       18092004/dockercoins_worker:1.0   ird-6-1             Running             Running 13 minutes ago
+7fcuukgu2o18        tartampion_worker.8       18092004/dockercoins_worker:1.1   ird-6-2             Ready               Ready 4 seconds ago
+fv3sjrjq5prn         \_ tartampion_worker.8   18092004/dockercoins_worker:1.0   ird-6-2             Shutdown            Running 5 seconds ago
+rmj3anoi5gs8        tartampion_worker.9       18092004/dockercoins_worker:1.0   ird-6-0             Running             Running 13 minutes ago
+oifsm9dlqkrl        tartampion_worker.10      18092004/dockercoins_worker:1.0   ird-6-2             Running             Running 13 minutes ago
+
+
+#We can set upgrade parallelism (how many instances to update at the same time)
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service update tartampion_worker --update-parallelism 2 --update-delay 5s
+tartampion_worker
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service update tartampion_worker --image 18092004/dockercoins_worker:1.1
+tartampion_worker
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service update tartampion_worker --image 18092004/dockercoins_worker:1.0
+tartampion_worker
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# 
+
+#
+0s: docker service ps tartampion_worker | grep -v Shutdown.*Shutdown                                                                 Fri Apr 28 09:54:24 2017
+
+ID                  NAME                       IMAGE                             NODE                DESIRED STATE       CURRENT STATE             ERROR
+  PORTS
+v0hkhx435q46        tartampion_worker.1        18092004/dockercoins_worker:1.0   ird-6-1             Ready               Ready 4 seconds ago
+
+rokco55ro3ai         \_ tartampion_worker.1    18092004/dockercoins_worker:1.1   ird-6-1             Shutdown            Running 4 seconds ago
+
+jw2tftjhanzx        tartampion_worker.2        18092004/dockercoins_worker:1.1   ird-6-0             Running             Running 5 minutes ago
+
+j67a2oog4apu        tartampion_worker.3        18092004/dockercoins_worker:1.0   ird-6-2             Ready               Ready 4 seconds ago
+
+xcrmv35vyszg         \_ tartampion_worker.3    18092004/dockercoins_worker:1.1   ird-6-2             Shutdown            Running 4 seconds ago
+
+47cy710thtnf        tartampion_worker.4        18092004/dockercoins_worker:1.1   ird-6-0             Running             Running 4 minutes ago
+
+cq5b7ciz14sb        tartampion_worker.5        18092004/dockercoins_worker:1.1   ird-6-2             Running             Running 3 minutes ago
+
+qxf3yfjq2jj7        tartampion_worker.6        18092004/dockercoins_worker:1.0   ird-6-1             Running             Running 9 seconds ago
+
+m0nn1x9qjcol        tartampion_worker.7        18092004/dockercoins_worker:1.0   ird-6-1             Running             Running 30 seconds ago
+
+7fcuukgu2o18        tartampion_worker.8        18092004/dockercoins_worker:1.1   ird-6-2             Running             Running 5 minutes ago
+
+vpijr8jxshhw        tartampion_worker.9        18092004/dockercoins_worker:1.0   ird-6-0             Running             Running 29 seconds ago
+
+g1dnrq3ui972        tartampion_worker.10       18092004/dockercoins_worker:1.0   ird-6-1             Running             Running 9 seconds ago
+
+
+
+
+
+
+
+
+```
+
+```ruby
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker stack rm tartampion
+Removing service tartampion_worker
+Removing service tartampion_hasher
+Removing service tartampion_rng
+Removing service tartampion_redis
+Removing service tartampion_webui
+Removing network tartampion_default
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service ls
+ID                  NAME                MODE                REPLICAS            IMAGE
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service create --replicas 4 --name nginx nginx
+t2toz04bnxydfzjjhnx4b5o4g
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service ls
+ID                  NAME                MODE                REPLICAS            IMAGE
+t2toz04bnxyd        nginx               replicated          2/4                 nginx:latest
+root@ird-6-0:~/orchestration-workshop/dockercoins/worker# docker service ls
+ID                  NAME                MODE                REPLICAS            IMAGE
+t2toz04bnxyd        nginx               replicated          4/4                 nginx:latest
+
+#container redemare sur un autre noeud qaund on eteint un noeud
+Every 2.0s: docker service ps nginx                                                                                                         Fri Apr 28 10:08:37 2017
+
+ID                  NAME                IMAGE               NODE                DESIRED STATE       CURRENT STATE             ERROR               PORTS
+iz9ls07xstys        nginx.1             nginx:latest        ird-6-1             Running             Running 2 minutes ago
+a01mb8axoxzt        nginx.2             nginx:latest        ird-6-0             Running             Running 2 minutes ago
+wz8lb506hfmi        nginx.3             nginx:latest        ird-6-0             Running             Running 8 seconds ago
+d1p7wvlin5ng         \_ nginx.3         nginx:latest        ird-6-2             Shutdown            Shutdown 10 seconds ago
+4us48bjek8fy        nginx.4             nginx:latest        ird-6-1             Running             Running 2 minutes ago
+
+```
+```ruby
+docker rm node apres avoir demote le node si master
 ```
 ## Url
 
