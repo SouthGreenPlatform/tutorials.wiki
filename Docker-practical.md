@@ -5544,6 +5544,298 @@ root@ird-6-1:~#
 
 
 # services and ports
+
+
+```
+
+```ruby
+Deploying aookication on Swarm
+
+root@ird-6-0:~# docker login
+Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to https://hub.docker.com to create one.
+Username (18092004): 
+Password: 
+Login Succeeded
+root@ird-6-0:~# cd orchestration-workshop/dockercoins/
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-co
+docker-compose          docker-containerd       docker-containerd-ctr   docker-containerd-shim  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-co
+docker-compose          docker-containerd       docker-containerd-ctr   docker-containerd-shim  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose build hasher
+Building hasher
+Step 1/7 : FROM ruby:alpine
+ ---> 5eadd5d1419a
+Step 2/7 : RUN apk add --update build-base
+ ---> Using cache
+ ---> 9be58770e7bc
+Step 3/7 : RUN gem install sinatra
+ ---> Using cache
+ ---> 43122e414a51
+Step 4/7 : RUN gem install thin
+ ---> Using cache
+ ---> 483895eeabc2
+Step 5/7 : ADD hasher.rb /
+ ---> Using cache
+ ---> b136b624da2a
+Step 6/7 : CMD ruby hasher.rb
+ ---> Using cache
+ ---> 21dc7927f3c2
+Step 7/7 : EXPOSE 80
+ ---> Using cache
+ ---> 363a9620dc8f
+Successfully built 363a9620dc8f
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+a9193bad1623        redis               "docker-entrypoint..."   19 hours ago        Up 19 hours         0.0.0.0:6379->6379/tcp   redisdb
+2a5da67f7935        registry:2.5        "/entrypoint.sh /e..."   22 hours ago        Up 22 hours         0.0.0.0:5000->5000/tcp   ecstatic_neumann
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker images
+REPOSITORY                           TAG                 IMAGE ID            CREATED             SIZE
+dockercoins_webui                    latest              96fe8c4598c4        19 hours ago        215MB
+dockercoins_rng                      latest              c01b58a6bac5        19 hours ago        99.5MB
+dockercoins_hasher                   latest              363a9620dc8f        19 hours ago        226MB
+dockercoins_worker                   latest              8f659dafe3dd        19 hours ago        97MB
+inventory-service                    latest              815296d633c1        19 hours ago        221MB
+<none>                               <none>              2a7697959ab6        19 hours ago        221MB
+18092004/trustedubuntu               1.0                 b24aed948f42        23 hours ago        117MB
+elasticsearch                        <none>              0b44dca495a2        32 hours ago        352MB
+python                               alpine              02dcd3de5240        36 hours ago        88.9MB
+myimage                              latest              6ad0afd0e636        42 hours ago        259MB
+tranchant/myimage                    10.1                6ad0afd0e636        42 hours ago        259MB
+test                                 1.0                 dc66e7a6ac88        46 hours ago        188MB
+18092004/javahelloworld              1.1                 a6121ec6a6c4        46 hours ago        584MB
+18092004/javahelloworld              1.0                 91473d3b8a90        47 hours ago        584MB
+tranchant/mynewjava                  1.0                 91473d3b8a90        47 hours ago        584MB
+<none>                               <none>              0b4cf47b7c50        47 hours ago        584MB
+<none>                               <none>              3d7b25481bda        47 hours ago        584MB
+<none>                               <none>              bf1fe4d91e25        47 hours ago        584MB
+<none>                               <none>              73facd5d728a        2 days ago          584MB
+tranchant/mynewimage                 1.0                 1cb383192409        2 days ago          259MB
+<none>                               <none>              29d150b1bfed        2 days ago          259MB
+<none>                               <none>              227336e84e7a        2 days ago          259MB
+<none>                               <none>              5e3ec5deaf88        2 days ago          260MB
+<none>                               <none>              d02c8732fe4c        2 days ago          260MB
+tranchant/myimage                    1.1                 2bb7abf1ab43        2 days ago          259MB
+18092004/myimage                     1.0                 06bf6c7e7ce0        2 days ago          259MB
+tranchant/myimage                    1.0                 06bf6c7e7ce0        2 days ago          259MB
+redis                                latest              e32ef7250bc1        3 days ago          184MB
+node                                 slim                754e0c30495a        3 days ago          220MB
+node                                 4-slim              112daf73658e        3 days ago          210MB
+tomcat                               latest              1f6eab5f63d3        3 days ago          367MB
+18092004/trustedubuntu               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               14.04               302fa07d8117        2 weeks ago         188MB
+centos                               7                   a8493f5f50ff        3 weeks ago         192MB
+nginx                                latest              5766334bdaa0        3 weeks ago         183MB
+ruby                                 alpine              5eadd5d1419a        5 weeks ago         56.3MB
+busybox                              latest              00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.0                 00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.1                 00f017a8c2a6        7 weeks ago         1.11MB
+alpine                               <none>              4a415e366388        7 weeks ago         3.99MB
+java                                 7                   5dc48a6b75af        3 months ago        584MB
+registry                             2.5                 182810e6ba8c        4 months ago        37.6MB
+trainingteam/nginx                   latest              7a1b7351fc6b        7 months ago        183MB
+robtec/webdis                        <none>              9ed2bcc42ba8        10 months ago       300MB
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker tag dockercoins_hasher
+dockercoins_hasher         dockercoins_hasher:latest  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker tag dockercoins_hasher 18092004/dockercoins_hasher:1.0
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker images
+REPOSITORY                           TAG                 IMAGE ID            CREATED             SIZE
+dockercoins_webui                    latest              96fe8c4598c4        19 hours ago        215MB
+dockercoins_rng                      latest              c01b58a6bac5        19 hours ago        99.5MB
+18092004/dockercoins_hasher          1.0                 363a9620dc8f        19 hours ago        226MB
+dockercoins_hasher                   latest              363a9620dc8f        19 hours ago        226MB
+dockercoins_worker                   latest              8f659dafe3dd        19 hours ago        97MB
+inventory-service                    latest              815296d633c1        19 hours ago        221MB
+<none>                               <none>              2a7697959ab6        19 hours ago        221MB
+18092004/trustedubuntu               1.0                 b24aed948f42        23 hours ago        117MB
+elasticsearch                        <none>              0b44dca495a2        32 hours ago        352MB
+python                               alpine              02dcd3de5240        36 hours ago        88.9MB
+tranchant/myimage                    10.1                6ad0afd0e636        42 hours ago        259MB
+myimage                              latest              6ad0afd0e636        42 hours ago        259MB
+test                                 1.0                 dc66e7a6ac88        46 hours ago        188MB
+18092004/javahelloworld              1.1                 a6121ec6a6c4        46 hours ago        584MB
+18092004/javahelloworld              1.0                 91473d3b8a90        47 hours ago        584MB
+tranchant/mynewjava                  1.0                 91473d3b8a90        47 hours ago        584MB
+<none>                               <none>              0b4cf47b7c50        47 hours ago        584MB
+<none>                               <none>              3d7b25481bda        47 hours ago        584MB
+<none>                               <none>              bf1fe4d91e25        47 hours ago        584MB
+<none>                               <none>              73facd5d728a        2 days ago          584MB
+tranchant/mynewimage                 1.0                 1cb383192409        2 days ago          259MB
+<none>                               <none>              29d150b1bfed        2 days ago          259MB
+<none>                               <none>              227336e84e7a        2 days ago          259MB
+<none>                               <none>              5e3ec5deaf88        2 days ago          260MB
+<none>                               <none>              d02c8732fe4c        2 days ago          260MB
+tranchant/myimage                    1.1                 2bb7abf1ab43        2 days ago          259MB
+18092004/myimage                     1.0                 06bf6c7e7ce0        2 days ago          259MB
+tranchant/myimage                    1.0                 06bf6c7e7ce0        2 days ago          259MB
+redis                                latest              e32ef7250bc1        3 days ago          184MB
+node                                 slim                754e0c30495a        3 days ago          220MB
+node                                 4-slim              112daf73658e        3 days ago          210MB
+tomcat                               latest              1f6eab5f63d3        3 days ago          367MB
+18092004/trustedubuntu               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               14.04               302fa07d8117        2 weeks ago         188MB
+centos                               7                   a8493f5f50ff        3 weeks ago         192MB
+nginx                                latest              5766334bdaa0        3 weeks ago         183MB
+ruby                                 alpine              5eadd5d1419a        5 weeks ago         56.3MB
+busybox                              latest              00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.0                 00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.1                 00f017a8c2a6        7 weeks ago         1.11MB
+alpine                               <none>              4a415e366388        7 weeks ago         3.99MB
+java                                 7                   5dc48a6b75af        3 months ago        584MB
+registry                             2.5                 182810e6ba8c        4 months ago        37.6MB
+trainingteam/nginx                   latest              7a1b7351fc6b        7 months ago        183MB
+robtec/webdis                        <none>              9ed2bcc42ba8        10 months ago       300MB
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-co
+docker-compose          docker-containerd       docker-containerd-ctr   docker-containerd-shim  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-co
+docker-compose          docker-containerd       docker-containerd-ctr   docker-containerd-shim  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-co
+docker-compose          docker-containerd       docker-containerd-ctr   docker-containerd-shim  
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose build rng
+Building rng
+Step 1/5 : FROM python:alpine
+ ---> 02dcd3de5240
+Step 2/5 : RUN pip install Flask
+ ---> Using cache
+ ---> 563900d4486f
+Step 3/5 : COPY rng.py /
+ ---> Using cache
+ ---> 295aad1ae9ee
+Step 4/5 : CMD python rng.py
+ ---> Using cache
+ ---> 90eb894c59bd
+Step 5/5 : EXPOSE 80
+ ---> Using cache
+ ---> c01b58a6bac5
+Successfully built c01b58a6bac5
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker tag dockercoins_rng 18092004/dockercoins_rng:1.0
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker images
+REPOSITORY                           TAG                 IMAGE ID            CREATED             SIZE
+dockercoins_webui                    latest              96fe8c4598c4        19 hours ago        215MB
+18092004/dockercoins_rng             1.0                 c01b58a6bac5        19 hours ago        99.5MB
+dockercoins_rng                      latest              c01b58a6bac5        19 hours ago        99.5MB
+dockercoins_hasher                   latest              363a9620dc8f        19 hours ago        226MB
+18092004/dockercoins_hasher          1.0                 363a9620dc8f        19 hours ago        226MB
+dockercoins_worker                   latest              8f659dafe3dd        19 hours ago        97MB
+inventory-service                    latest              815296d633c1        19 hours ago        221MB
+<none>                               <none>              2a7697959ab6        19 hours ago        221MB
+18092004/trustedubuntu               1.0                 b24aed948f42        23 hours ago        117MB
+elasticsearch                        <none>              0b44dca495a2        32 hours ago        352MB
+python                               alpine              02dcd3de5240        36 hours ago        88.9MB
+tranchant/myimage                    10.1                6ad0afd0e636        42 hours ago        259MB
+myimage                              latest              6ad0afd0e636        42 hours ago        259MB
+test                                 1.0                 dc66e7a6ac88        46 hours ago        188MB
+18092004/javahelloworld              1.1                 a6121ec6a6c4        46 hours ago        584MB
+18092004/javahelloworld              1.0                 91473d3b8a90        47 hours ago        584MB
+tranchant/mynewjava                  1.0                 91473d3b8a90        47 hours ago        584MB
+<none>                               <none>              0b4cf47b7c50        47 hours ago        584MB
+<none>                               <none>              3d7b25481bda        47 hours ago        584MB
+<none>                               <none>              bf1fe4d91e25        47 hours ago        584MB
+<none>                               <none>              73facd5d728a        2 days ago          584MB
+tranchant/mynewimage                 1.0                 1cb383192409        2 days ago          259MB
+<none>                               <none>              29d150b1bfed        2 days ago          259MB
+<none>                               <none>              227336e84e7a        2 days ago          259MB
+<none>                               <none>              5e3ec5deaf88        2 days ago          260MB
+<none>                               <none>              d02c8732fe4c        2 days ago          260MB
+tranchant/myimage                    1.1                 2bb7abf1ab43        2 days ago          259MB
+tranchant/myimage                    1.0                 06bf6c7e7ce0        2 days ago          259MB
+18092004/myimage                     1.0                 06bf6c7e7ce0        2 days ago          259MB
+redis                                latest              e32ef7250bc1        3 days ago          184MB
+node                                 slim                754e0c30495a        3 days ago          220MB
+node                                 4-slim              112daf73658e        3 days ago          210MB
+tomcat                               latest              1f6eab5f63d3        3 days ago          367MB
+18092004/trustedubuntu               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               14.04               302fa07d8117        2 weeks ago         188MB
+centos                               7                   a8493f5f50ff        3 weeks ago         192MB
+nginx                                latest              5766334bdaa0        3 weeks ago         183MB
+ruby                                 alpine              5eadd5d1419a        5 weeks ago         56.3MB
+busybox                              latest              00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.0                 00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.1                 00f017a8c2a6        7 weeks ago         1.11MB
+alpine                               <none>              4a415e366388        7 weeks ago         3.99MB
+java                                 7                   5dc48a6b75af        3 months ago        584MB
+registry                             2.5                 182810e6ba8c        4 months ago        37.6MB
+trainingteam/nginx                   latest              7a1b7351fc6b        7 months ago        183MB
+robtec/webdis                        <none>              9ed2bcc42ba8        10 months ago       300MB
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker-compose build webui
+Building webui
+Step 1/7 : FROM node:4-slim
+ ---> 112daf73658e
+Step 2/7 : RUN npm install express
+ ---> Using cache
+ ---> b20b3598c735
+Step 3/7 : RUN npm install redis
+ ---> Using cache
+ ---> 60f941c369d2
+Step 4/7 : COPY files/ /files/
+ ---> Using cache
+ ---> 29077b4f9cf9
+Step 5/7 : COPY webui.js /
+ ---> Using cache
+ ---> a2c6e813fdd5
+Step 6/7 : CMD node webui.js
+ ---> Using cache
+ ---> 14e5851c3972
+Step 7/7 : EXPOSE 80
+ ---> Using cache
+ ---> 96fe8c4598c4
+Successfully built 96fe8c4598c4
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker tag dockercoins_webui 18092004/dockercoins_webui:1.0
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker tag dockercoins_worker 18092004/dockercoins_worker:1.0
+root@ird-6-0:~/orchestration-workshop/dockercoins# docker images
+REPOSITORY                           TAG                 IMAGE ID            CREATED             SIZE
+18092004/dockercoins_webui           1.0                 96fe8c4598c4        19 hours ago        215MB
+dockercoins_webui                    latest              96fe8c4598c4        19 hours ago        215MB
+18092004/dockercoins_rng             1.0                 c01b58a6bac5        19 hours ago        99.5MB
+dockercoins_rng                      latest              c01b58a6bac5        19 hours ago        99.5MB
+18092004/dockercoins_hasher          1.0                 363a9620dc8f        19 hours ago        226MB
+dockercoins_hasher                   latest              363a9620dc8f        19 hours ago        226MB
+18092004/dockercoins_worker          1.0                 8f659dafe3dd        19 hours ago        97MB
+dockercoins_worker                   latest              8f659dafe3dd        19 hours ago        97MB
+inventory-service                    latest              815296d633c1        19 hours ago        221MB
+<none>                               <none>              2a7697959ab6        20 hours ago        221MB
+18092004/trustedubuntu               1.0                 b24aed948f42        23 hours ago        117MB
+elasticsearch                        <none>              0b44dca495a2        32 hours ago        352MB
+python                               alpine              02dcd3de5240        36 hours ago        88.9MB
+myimage                              latest              6ad0afd0e636        42 hours ago        259MB
+tranchant/myimage                    10.1                6ad0afd0e636        42 hours ago        259MB
+test                                 1.0                 dc66e7a6ac88        46 hours ago        188MB
+18092004/javahelloworld              1.1                 a6121ec6a6c4        46 hours ago        584MB
+18092004/javahelloworld              1.0                 91473d3b8a90        47 hours ago        584MB
+tranchant/mynewjava                  1.0                 91473d3b8a90        47 hours ago        584MB
+<none>                               <none>              0b4cf47b7c50        47 hours ago        584MB
+<none>                               <none>              3d7b25481bda        47 hours ago        584MB
+<none>                               <none>              bf1fe4d91e25        2 days ago          584MB
+<none>                               <none>              73facd5d728a        2 days ago          584MB
+tranchant/mynewimage                 1.0                 1cb383192409        2 days ago          259MB
+<none>                               <none>              29d150b1bfed        2 days ago          259MB
+<none>                               <none>              227336e84e7a        2 days ago          259MB
+<none>                               <none>              5e3ec5deaf88        2 days ago          260MB
+<none>                               <none>              d02c8732fe4c        2 days ago          260MB
+tranchant/myimage                    1.1                 2bb7abf1ab43        2 days ago          259MB
+18092004/myimage                     1.0                 06bf6c7e7ce0        2 days ago          259MB
+tranchant/myimage                    1.0                 06bf6c7e7ce0        2 days ago          259MB
+redis                                latest              e32ef7250bc1        3 days ago          184MB
+node                                 slim                754e0c30495a        3 days ago          220MB
+node                                 4-slim              112daf73658e        3 days ago          210MB
+tomcat                               latest              1f6eab5f63d3        3 days ago          367MB
+18092004/trustedubuntu               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               latest              f7b3f317ec73        3 days ago          117MB
+ubuntu                               14.04               302fa07d8117        2 weeks ago         188MB
+centos                               7                   a8493f5f50ff        3 weeks ago         192MB
+nginx                                latest              5766334bdaa0        3 weeks ago         183MB
+ruby                                 alpine              5eadd5d1419a        5 weeks ago         56.3MB
+busybox                              latest              00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.0                 00f017a8c2a6        7 weeks ago         1.11MB
+localhost:5000/tranchant/mybusybox   1.1                 00f017a8c2a6        7 weeks ago         1.11MB
+alpine                               <none>              4a415e366388        7 weeks ago         3.99MB
+java                                 7                   5dc48a6b75af        3 months ago        584MB
+registry                             2.5                 182810e6ba8c        4 months ago        37.6MB
+trainingteam/nginx                   latest              7a1b7351fc6b        7 months ago        183MB
+robtec/webdis                        <none>              9ed2bcc42ba8        10 months ago       300MB
+root@ird-6-0:~/orchestration-workshop/dockercoins#
 ```
 ## Url
 
