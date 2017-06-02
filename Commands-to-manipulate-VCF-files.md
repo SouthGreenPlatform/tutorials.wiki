@@ -10,21 +10,16 @@ We need, in this tutorial:
 * a vcf file
 * a reference file used for the mapping step.
 
-### Author(s)
-
 | Authors  | Christine Tranchant-Dubreuil  | 
 | :------------- | :------------- |
 | Research Unit | UMR DIADE   |  
 | Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
 
-### Keywords 
- `gatk`, `bcftools`
+#### Keywords : `gatk`, `bcftools`
 
-### Files format
-vcf
+#### Files format : vcf
 
-### Date 
-10/03/2017
+#### Date : 10/03/2017
 
 ***
 
