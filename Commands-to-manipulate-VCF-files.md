@@ -1,22 +1,23 @@
 ![](http://www.southgreen.fr/sites/southgreen.fr/themes/southgreen/logo.png)
 
 ***
-This page describes some tools to manipulate and to extract easily informations from _vcf_ file.  
-
-We need, in this tutorial:
-* a vcf file
-* a reference file used for the mapping step.
-
-#### Keywords : `gatk`, `bcftools`
-
-#### Files format : vcf
-
-#### Date : 10/03/2017
 
 | Authors  | Christine Tranchant-Dubreuil  | 
 | :------------- | :------------- |
 | Research Unit | UMR DIADE   |  
 | Institut | <img src="https://www.ird.fr/extension/ird/design/ird/images/picto/logo_ird.png" width=20%>  |
+
+### Description
+This page describes some tools to manipulate and to extract easily informations from _vcf_ file.  We need, in this tutorial:
+* a vcf file
+* a reference file used for the mapping step.
+
+#### _Keywords_ : `gatk`,`bcftools`
+
+#### _Files format_ : vcf
+
+#### _Date_ : 10/03/2017
+
 
 ***
 
