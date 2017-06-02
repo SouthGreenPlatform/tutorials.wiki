@@ -30,7 +30,7 @@
 
 #### SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
 
-#### Linux ---> Christine, ?
+#### Linux  [[Some commands]]
 
 ## Dev
 
