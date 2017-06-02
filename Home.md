@@ -30,7 +30,7 @@
 
 #### SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
 
-#### Linux  [[Some commands]]
+#### [[Linux commands]] - _C. Dubreuil-Tranchant_
 
 ## Dev
 
