@@ -28,6 +28,8 @@
 
 #### SGE (how to start on SGE (command qstat, qhost, qacct)) ---> Ndomassi
 
+#### [[Job submission for cc2-login cluster]] - _S. RAVEL_
+
 #### [[Linux commands]] - _C. Dubreuil-Tranchant_
 
 ## Dev
