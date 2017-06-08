@@ -104,10 +104,8 @@ total bases	2165016672
 DV.UNMAPPED_1.fastq              DV.UNMAPPED_2.fastq
 DT.UNMAPPED_1.fastq              DT.UNMAPPED_2.fastq
 
+# you can execute every fastq-stats command by using for loop (bash)
 [tranchant@node2 tranchant]$ for file in *fastq; do fastq-stats -D $file > $file.fastq-stats ; done;
-
-# If you have the same print on your terminal, you can execute every fastq-stats command by adding _| sh_
-[tranchant@node11 FASTQ]$ ls *fq.gz  | cut -f1 | sed 's/^\(.*\)$/fastq-stats -D \1 > \1.fastq-stats/'  | sh
 
 #Check that the files have been created
 [tranchant@node2 tranchant]$ ls -l *stats
