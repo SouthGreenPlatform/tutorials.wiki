@@ -244,4 +244,4 @@ qdel echo `seq -f "%.0f" 876775 876778`
 <a name="7-more-infos"></a>
 ## 7 - More infos
 
-http://cc.in2p3.fr/docenligne/1007
+https://doc.cc.in2p3.fr/en:ge_submit_a_job_qsub
