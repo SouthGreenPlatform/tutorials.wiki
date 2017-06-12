@@ -17,6 +17,7 @@ This page describes how run script on cc2-login cluster
 
 ***
 
+<a name="summary"></a>
 ## Summary
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:1 orderedList:0 -->
 
@@ -28,21 +29,26 @@ This page describes how run script on cc2-login cluster
 	- [C - Loading in Job Script](#c-loading-in-job-script)
 - [2 - Run Job](#2-run-job)
 	- [A - qsub mode](#a-qsub-mode)
+	- [B - qrsh mode (for test script)](#b-qrsh-mode-for-test-script)
 - [3 - Knowing / asking for resources](#3-knowing-asking-for-resources)
+- [4 - Jobs Resources](#4-jobs-resources)
+	- [A - Request more RAM](#a-request-more-ram)
+	- [B - Request more Threads](#b-request-more-threads)
 - [5 - Get information about running jobs](#5-get-information-about-running-jobs)
 - [6 - Delete job](#6-delete-job)
-- [7 - Plus d'infos](#7-plus-dinfos)
+- [7 - More infos](#7-more-infos)
 
 <!-- /TOC -->
 
 ***
 
+<a name="how-to-run-correctly-jobs"></a>
 ## How to run correctly Jobs
 
 **!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! WARNING !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!    
 Not starting a program on the master node of the cluster: (cf: cc2-admin)**
 
-<a name="module-load"></a>
+<a name="1-use-module-load"></a>
 ## 1 - Use Module load
 
 On the cluster the tools do not load by default.
@@ -51,6 +57,7 @@ This system allows you to have different versions of the same tools without crea
 The disadvantage is that if you forget to load the module the program does not work ...
 Here are 3 methods to manage modules:
 
+<a name="a-load-modules-by-default-on-connection"></a>
 ### A - Load modules by default on connection
 
 If you often use the same program you can add to the .bashrc file
@@ -65,6 +72,7 @@ module load system/git/2.8.3 system/python/2.7.9
 source ~/.bashrc
 ```
 
+<a name="b-loading-before-job-submission-before-qsub"></a>
 ### B - Loading before job submission (before qsub)
 
 This method loads modules before qsub.    
@@ -77,6 +85,7 @@ module load mpi/openmpi/1.6.5 compiler/gcc/4.9.2 bioinfo/RAxML/8.2.4
 qsub -V -N raxmlALL -cwd -q long.q -pe parallel_smp 24 ./run_raxml.sh
 ```
 
+<a name="c-loading-in-job-script"></a>
 ### C - Loading in Job Script
 
 The best way for the job to work. (We always forget to load before qsub ....)
@@ -96,8 +105,10 @@ qsub -V -N raxmlALL -cwd -q long.q -pe parallel_smp 24 ./run_raxml.sh
 
 PS: leave the -V argument in your job, because sometimes it is necessary despite the loading of the modules in the script.
 
+<a name="2-run-job"></a>
 ## 2 - Run Job
 
+<a name="a-qsub-mode"></a>
 ### A - qsub mode
 
 To submit a job you must use the command **qsub**
@@ -132,7 +143,8 @@ With the following arguments:
 | **-l mem_free=nG** | run job with "n" Go de RAM (see below) |
 | **-pe parallel_smp n** | run job with "n" threads (see below) |
 
-#### B - qrsh mode (for test script)
+<a name="b-qrsh-mode-for-test-script"></a>
+### B - qrsh mode (for test script)
 
 There is a method for not running tests on the master node:    
 Request an **interactive job**
@@ -148,7 +160,7 @@ The command is similar to the * qrsh * and takes at least the -q argument:
 # For interactive job
 qrsh -q normal.q
 ```
-
+<a name="3-knowing-asking-for-resources"></a>
 ## 3 - Knowing / asking for resources
 
 In computer science there are 2 types of resources to make a program:
@@ -177,6 +189,7 @@ On the Cluster the available resources are quite important:
 |  long.q and normal.q | 48 | 200Go |
 |  bigmem.q | 96 | 2.6To |
 
+<a name="4-jobs-resources"></a>
 ## 4 - Jobs Resources
 
 By default a job uses 1 thread and 10GB of RAM
@@ -187,20 +200,23 @@ qsub -V -N NomJob -cwd -q long.q script.sh
 ```
 To boost the job you have to ask for more resources.
 
-#### A - Request more RAM
+<a name="a-request-more-ram"></a>
+### A - Request more RAM
 
 ```bash
 # for a job with 20Go of RAM:
 qsub -V -N NomJob -cwd -q long.q -l mem_free=20G script.sh
 ```
 
-#### B - Request more Threads
+<a name="b-request-more-threads"></a>
+### B - Request more Threads
 
 ```bash
 # for a parallele job with 24 threads:
 qsub -V -N NomJob -cwd -q long.q -pe parallel_smp 24 script.sh
 ```
 
+<a name="5-get-information-about-running-jobs"></a>
 ## 5 - Get information about running jobs
 
 | Jobs status||
@@ -211,6 +227,7 @@ qsub -V -N NomJob -cwd -q long.q -pe parallel_smp 24 script.sh
 | ** qstat -g c ** | Resources available |
 | ** qstat -j jobid ** | Displays the status of a particular job (jobid = 1st qstat column) |
 
+<a name="6-delete-job"></a>
 ## 6 - Delete job
 
 
@@ -224,6 +241,7 @@ qdel echo `seq -f "%.0f" 876775 876778`
 # where 876775 is the first job to delete and 876778 the last
 ```
 
+<a name="7-more-infos"></a>
 ## 7 - More infos
 
 http://cc.in2p3.fr/docenligne/1007
