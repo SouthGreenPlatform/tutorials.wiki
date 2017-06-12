@@ -185,7 +185,7 @@ These are the famous parameters to increase the computing power.
 On the Cluster the available resources are quite important:
 
 | queue | NB Threads | NB RAM |
-| :------------- | :------------- |
+| :------------- | :------------- | :------------- |
 |  long.q and normal.q | 48 | 200Go |
 |  bigmem.q | 96 | 2.6To |
 
