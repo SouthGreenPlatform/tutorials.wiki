@@ -13,7 +13,7 @@ This page describes how run script on cc2-login cluster
 
 #### _Keywords_ : `qsub, qrsh, job, cc2-login`
 
-#### _Date_ : 02/07/2017
+#### _Date_ : 02/06/2017
 
 ***
 
