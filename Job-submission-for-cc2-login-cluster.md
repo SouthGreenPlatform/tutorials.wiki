@@ -127,7 +127,7 @@ qsub -V -N Lorma -cwd -q long.q /work/sravel/lorma.sh -s /work/sravel/MinION/Min
 With the following arguments:
 
 | Arguments submission Jobs ||
-| :------------- ||
+| :------------- | :------------- |
 | **-i file** | Use file as standard input for this job |
 | **-o file** | Set the job's standard output to a file (which should be displayed in the terminal) |
 | **-e file** | Set the standard error output of the job to the file (when returns error) |
@@ -185,7 +185,7 @@ These are the famous parameters to increase the computing power.
 On the Cluster the available resources are quite important:
 
 | queue | NB Threads | NB RAM |
-| :------------- |:-------------|
+| :------------- | :------------- |
 |  long.q and normal.q | 48 | 200Go |
 |  bigmem.q | 96 | 2.6To |
 
@@ -221,11 +221,11 @@ qsub -V -N NomJob -cwd -q long.q -pe parallel_smp 24 script.sh
 
 | Jobs status||
 | :------------- |:-------------|
-| ** qstat** | Displays the status of all jobs |
-| ** qstat -f ** | Displays the status of all queues (long list) |
-| ** qstat -u "*" ** | Displays the status of all jobs belonging to all users |
-| ** qstat -g c ** | Resources available |
-| ** qstat -j jobid ** | Displays the status of a particular job (jobid = 1st qstat column) |
+| **qstat** | Displays the status of all jobs |
+| **qstat -f** | Displays the status of all queues (long list) |
+| **qstat -u "*"** | Displays the status of all jobs belonging to all users |
+| **qstat -g c** | Resources available |
+| **qstat -j jobid** | Displays the status of a particular job (jobid = 1st qstat column) |
 
 <a name="6-delete-job"></a>
 ## 6 - Delete job
