@@ -2,46 +2,59 @@
 
 ***
 
-| Authors  | Sébastien RAVEL  | 
+| Authors  | Sébastien RAVEL  |
 | :------------- | :------------- |
-| Research Unit | UMR BGPI   |  
+| Research Unit | UMR BGPI   |
 | Institut | <img src="http://printemps-baillarguet.e-monsite.com/medias/images/bgpi.jpg" width=20%>  |
 
-### Description
+#### Description
+
 This page describes how run script on cc2-login cluster
 
 #### _Keywords_ : `qsub, qrsh, job, cc2-login`
 
 #### _Date_ : 02/07/2017
 
-
 ***
 
 ## Summary
-<!-- TOC depthFrom:2 depthTo:2 withLinks:1 updateOnSave:1 orderedList:0 -->
-- [1 - Use module load](#module-load)
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+- [Summary](#summary)
+- [How to run correctly Jobs](#how-to-run-correctly-jobs)
+- [1 - Use Module load](#1-use-module-load)
+	- [A - Load modules by default on connection](#a-load-modules-by-default-on-connection)
+	- [B - Loading before job submission (before qsub)](#b-loading-before-job-submission-before-qsub)
+	- [C - Loading in Job Script](#c-loading-in-job-script)
+- [2 - Run Job](#2-run-job)
+	- [A - qsub mode](#a-qsub-mode)
+- [3 - Knowing / asking for resources](#3-knowing-asking-for-resources)
+- [5 - Get information about running jobs](#5-get-information-about-running-jobs)
+- [6 - Delete job](#6-delete-job)
+- [7 - Plus d'infos](#7-plus-dinfos)
+
 <!-- /TOC -->
 
 ***
 
 ## How to run correctly Jobs
 
-**!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! WARNING !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!     
-Before anything else think about not starting a program on the master node of the cluster: (cf: cc2-admin)**
+**!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! WARNING !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!    
+Not starting a program on the master node of the cluster: (cf: cc2-admin)**
 
 <a name="module-load"></a>
 ## 1 - Use Module load
 
-On the cluster the tools do not load by default.    
-Each user must "load" programs to use them.     
-This system allows you to have different versions of the same tools without creating conflicts.    
-The disadvantage is that if you forget to load the module the program does not work ...     
+On the cluster the tools do not load by default.
+Each user must "load" programs to use them.
+This system allows you to have different versions of the same tools without creating conflicts.
+The disadvantage is that if you forget to load the module the program does not work ...
 Here are 3 methods to manage modules:
 
-#### A - Load modules by default on connection
+### A - Load modules by default on connection
 
-Si on utilise souvent le même programme on peux l'ajouter au fichier .bashrc 
-Par exemple le programme GIT ou python2.7 que j'utilise souvent:
+If you often use the same program you can add to the .bashrc file
+For example the program GIT or python2.7 that I often use:
 
 ```bash
 gedit /homedir/{YourName}/.bashrc
@@ -52,165 +65,165 @@ module load system/git/2.8.3 system/python/2.7.9
 source ~/.bashrc
 ```
 
-h2. B - Chargement avant la soumission du job (avant qsub) (pas bien)
+### B - Loading before job submission (before qsub)
 
-Cette méthode charge les modules avant le qsub.
-Il sera **{color:blue}*OBLIGATOIRE*** de mettre le paramètre **{color:blue}_*-V*_** dans le qsub pour passer les modules au nœud de calcul.
+This method loads modules before qsub.    
+It will be **MANDATORY** to put the **-V** parameter in the qsub to pass the modules to the compute node.
 
-<pre><code class="ruby">
-# Chargement des modules
+```bash
+##### load modules
 module load mpi/openmpi/1.6.5 compiler/gcc/4.9.2 bioinfo/RAxML/8.2.4
-# Soumission du job
+##### run job
 qsub -V -N raxmlALL -cwd -q long.q -pe parallel_smp 24 ./run_raxml.sh
-</code></pre>
+```
 
-h2. C - Chargement dans le script du job (bien)
+### C - Loading in Job Script
 
-**{color:blue}*La meilleur méthode*** pour que le job fonctionne. (et oui on oubli toujours de charger avant le qsub....)
-C'est simple il suffit de faire charger les modules par le nœud de calcul.
-il suffit d'ajouter dans le script.sh le module load avant la commande du programme.
-Exemple dans le fichier *_run_raxml.sh_*:
-<pre><code class="ruby">
+The best way for the job to work. (We always forget to load before qsub ....)
+It's simple enough to have the modules loaded by the compute node.
+It is enough to add in the script.sh the module load before the control of the program.
+Example in file **__run_raxml.sh__**:
+
+```bash
 module load mpi/openmpi/1.6.5 compiler/gcc/4.9.2 bioinfo/RAxML/8.1.17
 raxmlHPC-PTHREADS -T 24 -n 2241Ortho-82souches -f d -m GTRGAMMA -p 12345 -s /work/sravel/phylogenomique3/raxmlConcat/2241Ortho-82souches.fasta
-</code></pre>
-<pre><code class="ruby">
-# Soumission du job
+```
+
+```bash
+##### run job
 qsub -V -N raxmlALL -cwd -q long.q -pe parallel_smp 24 ./run_raxml.sh
-</code></pre>
-PS: laisser l'argument -V dans vos job, car parfois il est nécessaire malgré le chargement des modules dans le script.
+```
 
-h1. 2 - Soumission d'un Jobs
+PS: leave the -V argument in your job, because sometimes it is necessary despite the loading of the modules in the script.
 
-h2. A - En mode qsub
+## 2 - Run Job
 
-Pour soumettre un job il faut utiliser la commander *qsub*
-<pre><code class="ruby">
-# Pour un job normal
+### A - qsub mode
+
+To submit a job you must use the command **qsub**
+
+```bash
+# For normal job
 qsub -V -N NomJob -cwd -q long.q script.sh
 
-# exemple si la commande du programme est dans un script.sh (ici run_Lorma.sh)
+# example if the program command is in a script.sh (here run_Lorma.sh)
 qsub -V -N Lorma -cwd -q long.q run_Lorma.sh
 
-# OU on peut lancer directement la commande ( à éviter car pas de trace des paramettres)
-qsub -V -N Lorma -cwd -q long.q /work/chabannes/lorma.sh -s /work/chabannes/MinION/pENTR1A_Minion_Sanger/eBSMYV_29H14_SeqMinion2D_pENTR1A_SeqSanger_pENTR1A_SeqSangerBAC29H14.fasta
-</code></pre>
+# OR you can run the command directly (to avoid because no trace of the parameters)
+qsub -V -N Lorma -cwd -q long.q /work/sravel/lorma.sh -s /work/sravel/MinION/Minion_Sanger/eBSMYV_SeqSangerBAC29H14.fasta
+```
 
-Avec les arguments suivants:
+With the following arguments:
 
-|_\2. Arguments soumission Jobs|
-|=.*-i file*|<. Utiliser fichier comme entrée standard pour ce travail|
-|=.*-o file*|<. Mettre la sortie standard du job dans un fichier (ce qui doit s'afficher dans le terminal)|
-|=.*-e file*|<. Mettre la sortie d'erreur standard du job dans le fichier (quand retourne erreur)|
-|=.*-N name*|<. Nomme le job pour les fichiers de sortie (remplace STDIN par défaut)|
-|=.*-cwd*|<. Utilise le répertoire de travail courant pour l'entrée et la sortie, plutôt que /homedir/username/|
-|=.*-q queue*|<. Spécifie une file d'attente particulière|
-|=.*-M my address@work*|<. Reçevoir par mail les infos sur les job:
-                           *-m beas*: permet de sélectionner les événements à recevoir:
-                                   -b: averti au début 
-                                   -e: fin du job 
-                                   -a: job interrompu 
-                                   -s: job suspendu|
-|-l mem_free=nG|Demande "n" Go de RAM pour le job (voir ci-dessous)|
-|-pe parallel_smp n|Demande "n" threads pour le job (voir ci-dessous)|
+| Arguments submission Jobs ||
+| :------------- ||
+| **-i file** | Use file as standard input for this job |
+| **-o file** | Set the job's standard output to a file (which should be displayed in the terminal) |
+| **-e file** | Set the standard error output of the job to the file (when returns error) |
+| **-N name** | Name the job for output files (replaces STDIN by default) |
+| **-cwd** | Uses the current working directory for input and output, rather than /homedir/username/ |
+| **-q queue** | Specifies a queue |
+| **-M my address@work** | Receive by e-mail job info:    
+||**-m beas**: Allows you to select events to receive:    |
+||-b: warned at first   |
+||-e: end of the job    |
+||-a: job interrupted   |
+||-s: job suspended   |
+| **-l mem_free=nG** | run job with "n" Go de RAM (see below) |
+| **-pe parallel_smp n** | run job with "n" threads (see below) |
 
-h2. B - En mode qrsh
+#### B - qrsh mode (for test script)
 
-Il existe un méthode pour ne pas lancer des tests sur le nœud maître:
-Demander un *job interactif*
-Ce type de job apporte des avantages mais aussi des inconvénients:
-* avantages: permet de tester les scripts pour débugger les programmes
-* inconvénients: le job et tuer si le terminal et fermé
+There is a method for not running tests on the master node:    
+Request an **interactive job**
+This type of job brings advantages but also disadvantages:    
+* **Benefits**: allows you to test scripts to debug programs    
+* **Disadvantages**: the job and kill if the terminal and closed
 
-Il faut donc l'utiliser UNIQUEMENT pour le debug.
+It is therefore necessary to use it ONLY for the debug.
 
-La commande est similaire au *qrsh* et prend au minimum l'argument -q:
+The command is similar to the * qrsh * and takes at least the -q argument:
 
-<pre><code class="ruby">
-# Pour un job interactif
+```bash
+# For interactive job
 qrsh -q normal.q
-</code></pre>
-On peux demander plus de ressource sur un _qrsh_ (cf ci-dessous)
+```
 
-h1. 3 - Connaître les ressources à demander:
+## 3 - Knowing / asking for resources
 
-En informatique il existe 2 types de ressources pour faire tournée un programme/
-* Le CPU / Thread
-* La RAM
+In computer science there are 2 types of resources to make a program:
+* CPU / Thread
+* RAM
 
-Le CPU correspond au nombre de cœur d'une machine, et chaque cœur se divise en threads.
-Un programme utilise du CPU quand il à besoin de faire beaucoup de calculs.
+The CPU is the number of cores of a machine, and each core divides into threads.
+A program uses the CPU when it needs to do a lot of calculations.
 
-La RAM, exprimer en Go ou To correspond à la mémoire active de l'ordinateur. Elle permet de précharger les informations pour effectuer les calcul plus rapidement.
-(Le temps d'accès est beaucoup plus rapide que de lire sur le disque)
-Un programme qui doit charger des fichiers en mémoire utilise donc plus de RAM
+RAM, express in Go or To corresponds to the active memory of the computer. It preloads information to perform the calculation more quickly.
+(The access time is much faster than reading from disk)
+A program that needs to load files in memory uses more RAM
 
-Une fois cette théorie comprise on peux voir dans le programmes des paramètres tels
+Once this theory is understood, one can see in the programs parameters such as
 * CPU
-* thread
-* java -Xmx18G
+* Thread
+* Java -Xmx18G
 * ...
 
-Ce sont ces fameux paramètres pour augmenter la puissance de calcul.
+These are the famous parameters to increase the computing power.
 
-Sur le Cluster les ressources disponible sont assez importante:
+On the Cluster the available resources are quite important:
 
-|_. queue |_. NB Threads |_. NB RAM |
-|_.  long.q et normal.q | 48 | 200Go |
-|_.  bigmem.q | 96 | 2.6To |
+| queue | NB Threads | NB RAM |
+| :------------- |:-------------|
+|  long.q and normal.q | 48 | 200Go |
+|  bigmem.q | 96 | 2.6To |
 
-h1. 4 - Ressources des jobs
+## 4 - Jobs Resources
 
-Par défauts un job utilise 1 thread et 10Go de RAM
+By default a job uses 1 thread and 10GB of RAM
 
-<pre><code class="ruby">
-# Pour un job normal
+```bash
+# for njob with default parameters
 qsub -V -N NomJob -cwd -q long.q script.sh
-</code></pre>
-pour booster les job il faut donc demander plus de ressources.
+```
+To boost the job you have to ask for more resources.
 
-h2. A - Demander plus de RAM
+#### A - Request more RAM
 
-<pre><code class="ruby">
-# Pour un job avec 20Go de RAM:
+```bash
+# for a job with 20Go of RAM:
 qsub -V -N NomJob -cwd -q long.q -l mem_free=20G script.sh
-</code></pre>
+```
 
-h2. B - Demander plus de Threads
+#### B - Request more Threads
 
-<pre><code class="ruby">
-# Pour un job en parallele avec 24 threads:
+```bash
+# for a parallele job with 24 threads:
 qsub -V -N NomJob -cwd -q long.q -pe parallel_smp 24 script.sh
-</code></pre>
+```
 
-h1. 5 - Obtenir des informations sur les jobs en cours
+## 5 - Get information about running jobs
 
-|_\2. Status des Jobs|
-|=.*qstat*|<. Affiche l'état de tous les jobs|
-|=.*qstat -f*|<. Affiche l'état de toutes les files d'attente (longue liste)|
-|=.*qstat -u "**"|<. Affiche l'état de tous les jobs appartenant à tous les utilisateurs|
-|=.*qstat -g c*|<. Ressources disponibles|
-|=.*qstat -j jobid*|<. Affiche l'état d'un jobs particulier (jobid = 1ère colonne du qstat)|
+| Jobs status||
+| :------------- |:-------------|
+| ** qstat** | Displays the status of all jobs |
+| ** qstat -f ** | Displays the status of all queues (long list) |
+| ** qstat -u "*" ** | Displays the status of all jobs belonging to all users |
+| ** qstat -g c ** | Resources available |
+| ** qstat -j jobid ** | Displays the status of a particular job (jobid = 1st qstat column) |
+
+## 6 - Delete job
 
 
-pour avoir le nom complet des jobs qui tournent: (merci Pierre)
-
-<pre><code class="ruby">
-qstat -xml | tr '\n' ' ' | sed 's#<job_list[^>]*>#\n#g'   | sed 's#<[^>]*>##g' | grep " " | column -t
-</code></pre>
-
-h1. 6 - Suppression de job
-
-<pre><code class="ruby">
-# suppression d'un seul job
+```bashrc
+# delete one job
 qdel jobID
 
-# supprimer de multiple jobs:
+# delete  multiple jobs:
 qdel echo `seq -f "%.0f" 876775 876778`
-# ou 876775 et le numéro du 1er job à supprimer et 876778 le dernier
-</code></pre>
 
-h1. 7 - Plus d'infos
+# where 876775 is the first job to delete and 876778 the last
+```
 
-visiter le site suivant:
+## 7 - More infos
+
 http://cc.in2p3.fr/docenligne/1007
